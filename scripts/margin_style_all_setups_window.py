@@ -5,14 +5,16 @@ the data files differ. Data: data/margin_live_{daily,hourly}_to_2026-11-16.json 
 official daily closes and 17:00 UTC hourly bars for Nov 12, 13 and 16 from the broker (fetched 2026-11-17).
 HINDSIGHT TABLE on a short window: the top rows are not validated improvements.
 MEASURED. Reproduce: python3 scripts/margin_style_all_setups_window.py 2026-11-04 2026-11-16
+           python3 scripts/margin_style_all_setups_window.py 2026-11-02 2026-11-27 2026-11-27
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 START, END = sys.argv[1], sys.argv[2]
+DATA_TO = sys.argv[3] if len(sys.argv) > 3 else '2026-11-16'   # data file suffix; 2026-11-27 = extended via extend_to_2026_11_27.py
 import margin_style_all_setups_since_sep1 as A
 ROOT = A.ROOT
-A.D = os.path.join(ROOT, 'data', 'margin_live_daily_to_2026-11-16.json')
-A.HR = os.path.join(ROOT, 'data', 'margin_live_hourly_to_2026-11-16.json')
+A.D = os.path.join(ROOT, 'data', f'margin_live_daily_to_{DATA_TO}.json')
+A.HR = os.path.join(ROOT, 'data', f'margin_live_hourly_to_{DATA_TO}.json')
 import margin_style_6mo_all_setups as M
 M.START, M.END = START, END
 M.MONTHS = sorted({f'2026-{m:02d}' for m in range(int(START[5:7]), int(END[5:7]) + 1)})
