@@ -1,0 +1,170 @@
+rank,setup,base,study,2026-10 P&L $,2026-11 P&L $,total P&L $,return %,max drawdown %,trades
+1,PAUSE_15,v2 pre-reset engine,v2_pause,-1522.5,3330.91,1808.41,12.06,-10.19,49
+2,kill -12%/5d noSMA cb1,v1 engine,crash_grid,-1819.34,3279.53,1460.19,9.73,-14.31,130
+3,PAUSE_3,v2 pre-reset engine,v2_pause,-1245.1,2675.86,1430.75,9.54,-19.98,101
+4,NO-MARGIN combo (1+3+5),v1 engine,top5_combined,-1411.86,508.36,-903.49,-6.02,-14.39,90
+5,PAUSE_7,v2 pre-reset engine,v2_pause,-1296.98,333.46,-963.52,-6.42,-10.19,68
+6,K12/5,v2 pre-reset engine,v2_steady,-2204.49,1181.19,-1023.31,-6.82,-25.26,141
+7,PAUSE_5,v2 pre-reset engine,v2_pause,-1495.3,141.03,-1354.27,-9.03,-12.71,93
+8,"K2 fast kill-switch, no SMA-50 lock-out",v1 engine,protect_rules,-1496.55,136.22,-1360.33,-9.07,-12.78,109
+9,ALL-5 with kill #3 (1+2+3+5),v1 engine,top5_combined,-1411.86,42.2,-1369.66,-9.13,-9.45,57
+10,PAUSE_20,v2 pre-reset engine,v2_pause,-1522.5,9.69,-1512.81,-10.09,-10.19,26
+11,kill -10%/20d noSMA cb1,v1 engine,crash_grid,-1528.01,12.2,-1515.81,-10.11,-10.23,35
+12,kill -10%/20d cb1,v1 engine,crash_grid,-1528.01,0.0,-1528.01,-10.19,-10.19,21
+13,C+time only (as is),v1 engine,reentry_rules,-1545.8,-2.03,-1547.83,-10.32,-10.35,72
+14,#3 alone (kill -8%/10d),v1 engine,top5_combined,-1545.8,-2.03,-1547.83,-10.32,-10.35,72
+15,PAIR 1+3,v1 engine,top5_combined,-1540.3,-29.63,-1569.93,-10.47,-10.47,58
+16,PAUSE_10,v2 pre-reset engine,v2_pause,-1540.3,-29.63,-1569.93,-10.47,-10.47,58
+17,v2 live (-8/10),v2 pre-reset engine,v2_steady,-1540.3,-29.63,-1569.93,-10.47,-10.47,58
+18,v2 before peak reset,v2 pre-reset engine,reference,-1540.3,-29.63,-1569.93,-10.47,-10.47,58
+19,"K1 fast kill-switch (-8%, 5 days)",v1 engine,protect_rules,-1657.11,0.0,-1657.11,-11.05,-11.05,23
+20,kill -10%/5d cb1,v1 engine,crash_grid,-1657.11,0.0,-1657.11,-11.05,-11.05,23
+21,"D Volatility sizing: buy x min(1, 3% / 20-day vol)",v2,sizing_rules,-544.6,-1237.82,-1782.43,-11.88,-11.88,114
+22,K15/5,v2 pre-reset engine,v2_steady,-2995.68,1125.9,-1869.78,-12.47,-29.78,137
+23,A+B,v2,user_derived,-327.71,-1558.56,-1886.27,-12.58,-12.58,74
+24,E2 rebound (live +1%),v2,rebound_addons,-615.82,-1313.11,-1928.93,-12.86,-12.86,97
+25,E2 + X1,v2,rebound_addons,-615.82,-1313.11,-1928.93,-12.86,-12.86,97
+26,A  dip must be 10%+ below 20-day high,v2,user_derived,-590.92,-1365.46,-1956.39,-13.04,-13.04,87
+27,3 Buy only once the bounce has started,v2,rule_ideas,-594.52,-1367.95,-1962.46,-13.08,-13.08,83
+28,streak pause,v2,lower_risk,-812.45,-1163.41,-1975.85,-13.17,-13.76,80
+29,Smaller tranches only,v2,candidate_pdf,-674.12,-1306.28,-1980.4,-13.2,-13.2,103
+30,2a Equal split across qualifiers,v2,rule_ideas,-606.6,-1394.33,-2000.93,-13.34,-13.34,134
+31,grid#1 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers wider | hold 6d,v2,grid_entry_exit,-784.18,-1238.49,-2022.66,-13.48,-13.48,103
+32,grid#2 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers live | hold 6d,v2,grid_entry_exit,-784.18,-1238.49,-2022.66,-13.48,-13.48,103
+33,grid#3 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers wider | hold 6d,v2,grid_entry_exit,-784.18,-1238.49,-2022.66,-13.48,-13.48,103
+34,grid#4 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers live | hold 6d,v2,grid_entry_exit,-784.18,-1238.49,-2022.66,-13.48,-13.48,103
+35,grid#5 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers none | hold 6d,v2,grid_entry_exit,-784.18,-1238.49,-2022.66,-13.48,-13.48,103
+36,C Drawdown throttle: size x (1 + dd/15%),v2,drawdown_rules,-821.92,-1203.95,-2025.87,-13.51,-13.51,100
+37,grid#6 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers live | hold 10d,v2,grid_entry_exit,-802.33,-1260.57,-2062.89,-13.75,-13.75,89
+38,grid#7 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers wider | hold 10d,v2,grid_entry_exit,-802.33,-1260.57,-2062.89,-13.75,-13.75,89
+39,grid#10 dip 0.4% | tranche live x5 | cap 25% | peak 50.0% | tiers live | hold 6d,v2,grid_entry_exit,-802.33,-1260.57,-2062.89,-13.75,-13.75,89
+40,grid#8 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers wider | hold 6d,v2,grid_entry_exit,-783.74,-1296.28,-2080.02,-13.87,-13.87,103
+41,grid#9 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers live | hold 6d,v2,grid_entry_exit,-783.74,-1296.28,-2080.02,-13.87,-13.87,103
+42,B  no profit-taking before day 3,v2,user_derived,-553.28,-1534.6,-2087.88,-13.92,-13.92,76
+43,Symbol cap 25% (was 50%),v2,rank_admissible0,-884.66,-1217.64,-2102.29,-14.02,-14.02,93
+44,Intraday stop -1.0% (tighter),v2,rank_admissible0,-753.78,-1350.03,-2103.81,-14.03,-14.03,91
+45,C+time + reset high-water mark,v1 engine,reentry_rules,-813.08,-1341.06,-2154.14,-14.36,-14.36,111
+46,X1 no hold-limit sell on up day,v2,rebound_addons,-812.45,-1344.47,-2156.92,-14.38,-14.38,89
+47,1 Regime: trim 30% / hold 10d in rising market,v2,rule_ideas,-812.45,-1344.47,-2156.92,-14.38,-14.38,89
+48,4 Skip buys under $500,v2,rule_ideas,-812.45,-1344.47,-2156.92,-14.38,-14.38,89
+49,RS (10d + peak reset),v2 pre-reset engine,v2_pause,-812.45,-1344.47,-2156.92,-14.38,-14.38,89
+50,K8/10,v2 pre-reset engine,v2_steady,-812.45,-1344.47,-2156.92,-14.38,-14.38,89
+51,v2 LIVE (current rules),v2,reference,-812.45,-1344.47,-2156.92,-14.38,-14.38,89
+52,E1 rebound (yday +2%),v2,rebound_addons,-917.03,-1285.62,-2202.64,-14.68,-14.68,103
+53,E1 + X1,v2,rebound_addons,-917.03,-1285.62,-2202.64,-14.68,-14.68,103
+54,Max 1 tranche per symbol,v2,rank_admissible0,-976.84,-1245.94,-2222.78,-14.82,-14.82,93
+55,E Exposure cap: at most 60% of equity in stocks,v2,sizing_rules,-977.99,-1265.19,-2243.18,-14.95,-14.95,65
+56,C Drawdown throttle: size x (1 + dd/15%),v1,drawdown_rules,-2112.18,-150.37,-2262.56,-15.08,-15.08,168
+57,A Whipsaw pause: no buys the run after a circuit breaker,v2,drawdown_rules,-958.03,-1312.82,-2270.85,-15.14,-15.14,107
+58,Smaller tranches only,v1,candidate_pdf,-2276.44,0.0,-2276.44,-15.18,-15.18,54
+59,A  dip must be 10%+ below 20-day high,v1,user_derived,-2279.37,0.0,-2279.37,-15.2,-15.2,30
+60,A+B,v1,user_derived,-2279.37,0.0,-2279.37,-15.2,-15.2,30
+61,CANDIDATE (both rule changes),v1,candidate_pdf,-2294.93,0.0,-2294.93,-15.3,-15.3,54
+62,3 Buy only once the bounce has started,v1,rule_ideas,-2313.86,0.0,-2313.86,-15.43,-15.43,43
+63,L1 bank 50% of gains,v1 engine,protect_rules,-1447.09,-868.65,-2315.75,-15.44,-15.44,129
+64,S2+D cool-off 2 days + vol sizing,v1 engine,protect_rules2,-2318.39,0.0,-2318.39,-15.46,-15.46,41
+65,B Breadth gate: no dip buys when 6+ of 8 fell,v1,drawdown_rules,-1498.06,-834.3,-2332.37,-15.55,-15.55,85
+66,E Exposure cap: at most 60% of equity in stocks,v1,sizing_rules,-2333.24,0.0,-2333.24,-15.55,-15.55,46
+67,grid#1 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers wider | hold 6d,v1,grid_entry_exit,-2344.47,0.0,-2344.47,-15.63,-15.63,54
+68,grid#2 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers live | hold 6d,v1,grid_entry_exit,-2344.47,0.0,-2344.47,-15.63,-15.63,54
+69,grid#3 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers wider | hold 6d,v1,grid_entry_exit,-2344.47,0.0,-2344.47,-15.63,-15.63,54
+70,grid#4 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers live | hold 6d,v1,grid_entry_exit,-2344.47,0.0,-2344.47,-15.63,-15.63,54
+71,grid#5 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers none | hold 6d,v1,grid_entry_exit,-2344.47,0.0,-2344.47,-15.63,-15.63,54
+72,grid#8 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers wider | hold 6d,v1,grid_entry_exit,-2347.43,0.0,-2347.43,-15.65,-15.65,54
+73,grid#9 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers live | hold 6d,v1,grid_entry_exit,-2347.43,0.0,-2347.43,-15.65,-15.65,54
+74,F At most 2 new buys per run,v2,sizing_rules,-1268.08,-1084.26,-2352.34,-15.68,-15.68,47
+75,F At most 2 new buys per run,v1,sizing_rules,-1250.56,-1136.07,-2386.63,-15.91,-15.91,73
+76,B Breadth gate: no dip buys when 6+ of 8 fell,v2,drawdown_rules,-1113.32,-1295.24,-2408.56,-16.06,-16.06,72
+77,Trade cap 10% (was 25%),v2,rank_admissible0,-909.3,-1512.62,-2421.92,-16.15,-16.15,111
+78,Intraday stop -1.0% (tighter),v1,rank_admissible0,-2430.4,0.0,-2430.4,-16.2,-16.2,42
+79,PAUSE_2,v2 pre-reset engine,v2_pause,-1598.82,-848.68,-2447.5,-16.32,-16.32,127
+80,4 Skip buys under $500,v1,rule_ideas,-2469.36,0.0,-2469.36,-16.46,-16.46,30
+81,#1 alone (skip < $500),v1 engine,top5_combined,-2469.36,0.0,-2469.36,-16.46,-16.46,30
+82,"$500 + v1 switch (-15/20, SMA lock)",v2 pre-reset engine,v2_steady,-2469.36,0.0,-2469.36,-16.46,-16.46,30
+83,K8/20,v2 pre-reset engine,v2_steady,-1522.5,-946.87,-2469.37,-16.46,-16.46,49
+84,Best grid-search config (rejected),v1,rank_admissible1,-2475.48,0.0,-2475.48,-16.5,-16.5,22
+85,Max 1 tranche per symbol,v1,rank_admissible0,-2479.26,0.0,-2479.26,-16.53,-16.53,40
+86,B  no profit-taking before day 3,v1,user_derived,-2480.54,0.0,-2480.54,-16.54,-16.54,40
+87,1 Regime: trim 30% / hold 10d in rising market,v1,rule_ideas,-2481.68,0.0,-2481.68,-16.54,-16.54,41
+88,grid#6 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers live | hold 10d,v1,grid_entry_exit,-2482.83,0.0,-2482.83,-16.55,-16.55,41
+89,grid#7 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers wider | hold 10d,v1,grid_entry_exit,-2482.83,0.0,-2482.83,-16.55,-16.55,41
+90,grid#10 dip 0.4% | tranche live x5 | cap 25% | peak 50.0% | tiers live | hold 6d,v1,grid_entry_exit,-2482.83,0.0,-2482.83,-16.55,-16.55,41
+91,Symbol cap 25% (was 50%),v1,rank_admissible0,-2484.73,0.0,-2484.73,-16.56,-16.56,41
+92,R1 kill-switch cool-off 5 days,v1 engine,after_october,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+93,PRODUCTION,v1 engine,after_october,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+94,PRODUCTION,v1 engine,protect_rules,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+95,PRODUCTION,v1 engine,protect_rules2,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+96,EQ10 equity-curve filter,v1 engine,protect_rules2,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+97,LIVE v2,v1,rebound_addons,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+98,E1 rebound (yday +2%),v1,rebound_addons,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+99,E2 rebound (live +1%),v1,rebound_addons,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+100,X1 no hold-limit sell on up day,v1,rebound_addons,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+101,E1 + X1,v1,rebound_addons,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+102,E2 + X1,v1,rebound_addons,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+103,P+time only (as is),v1 engine,reentry_rules,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+104,P+time + reset high-water mark,v1 engine,reentry_rules,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+105,CURRENT RULES,v1 engine,top5_combined,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+106,"LIVE (sell all, 10d no buys)",v1,ks_throttle,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+107,v1 old rules,v2 pre-reset engine,choppy,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+108,PRODUCTION (current rules),v1,rank_admissible0,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+109,Trade cap 10% (was 25%),v1,rank_admissible0,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+110,v1 (old rules),v1 engine,reference,-2484.75,0.0,-2484.75,-16.56,-16.56,41
+111,Full exit on new high only,v1,candidate_pdf,-2487.96,0.0,-2487.96,-16.59,-16.59,39
+112,EQ10+D equity filter + vol sizing,v1 engine,protect_rules2,-2187.55,-309.99,-2497.54,-16.65,-16.65,59
+113,S2 stop cool-off 2 days,v1 engine,protect_rules2,-2505.73,0.0,-2505.73,-16.7,-16.7,33
+114,HOLD-0.25,v1,ks_throttle,-2505.84,-24.79,-2530.62,-16.87,-16.87,50
+115,SELL+REENTER-0.25,v1,ks_throttle,-2506.15,-24.78,-2530.93,-16.87,-16.87,47
+116,D volatility sizing 3%,v1 engine,protect_rules,-2538.62,0.0,-2538.62,-16.92,-16.92,63
+117,D volatility sizing 3%,v1 engine,protect_rules2,-2538.62,0.0,-2538.62,-16.92,-16.92,63
+118,"D Volatility sizing: buy x min(1, 3% / 20-day vol)",v1,sizing_rules,-2538.62,0.0,-2538.62,-16.92,-16.92,63
+119,Quality filter 3+ down days,v1,rank_admissible2,-1582.57,-962.53,-2545.1,-16.97,-16.97,66
+120,2b Rank by yesterday's drop,v1,rule_ideas,-2559.35,0.0,-2559.35,-17.06,-17.06,53
+121,2a Equal split across qualifiers,v1,rule_ideas,-2566.65,0.0,-2566.65,-17.11,-17.11,70
+122,K10/10,v2 pre-reset engine,v2_steady,-812.45,-1756.45,-2568.9,-17.13,-17.13,89
+123,HOLD-0.5,v1,ks_throttle,-2526.96,-49.49,-2576.45,-17.18,-17.18,50
+124,SELL+REENTER-0.5,v1,ks_throttle,-2527.58,-49.49,-2577.07,-17.18,-17.18,47
+125,P+early: basket up 2 days,v1 engine,reentry_rules,-2486.31,-99.31,-2585.62,-17.24,-17.24,43
+126,P+early: basket above 5-day avg,v1 engine,reentry_rules,-2486.31,-99.31,-2585.62,-17.24,-17.24,43
+127,P+early: basket +5% off low,v1 engine,reentry_rules,-2486.31,-99.31,-2585.62,-17.24,-17.24,43
+128,Intraday stop -2.5% (looser),v1,rank_admissible0,-2600.63,0.0,-2600.63,-17.34,-17.34,50
+129,No intraday stop at all,v1,rank_admissible0,-2602.18,0.0,-2602.18,-17.35,-17.35,30
+130,ALL-5 with kill #4 (1+2+4+5),v1 engine,top5_combined,-1593.74,-1016.32,-2610.06,-17.4,-26.06,71
+131,2b Rank by yesterday's drop,v2,rule_ideas,-1430.17,-1232.17,-2662.34,-17.75,-17.75,95
+132,streak pause,v1,lower_risk,-2720.44,0.0,-2720.44,-18.14,-18.14,59
+133,A Whipsaw pause: no buys the run after a circuit breaker,v1,drawdown_rules,-1530.6,-1247.9,-2778.5,-18.52,-18.52,153
+134,Best grid-search config (rejected),v2,rank_admissible1,-663.6,-2118.02,-2781.62,-18.54,-18.54,56
+135,S5 stop cool-off 5 days,v1 engine,protect_rules2,-2800.1,0.0,-2800.1,-18.67,-18.67,39
+136,K10/20,v2 pre-reset engine,v2_steady,-1522.5,-1297.87,-2820.37,-18.8,-18.8,59
+137,C1 K2 + volatility sizing 3%,v1 engine,protect_rules,-931.37,-1890.91,-2822.28,-18.82,-18.82,119
+138,C1 fast switch + vol sizing (round 1),v1 engine,protect_rules2,-931.37,-1890.91,-2822.28,-18.82,-18.82,119
+139,Quality filter 3+ down days,v2,rank_admissible2,-1623.08,-1232.3,-2855.37,-19.04,-19.04,33
+140,CANDIDATE (both rule changes),v2,candidate_pdf,-812.67,-2144.12,-2956.79,-19.71,-19.71,97
+141,R3 hold through sector-wide drops,v1 engine,after_october,-2965.03,0.0,-2965.03,-19.77,-19.77,45
+142,K8/15,v2 pre-reset engine,v2_steady,-1529.15,-1467.23,-2996.38,-19.98,-19.98,67
+143,K10/15,v2 pre-reset engine,v2_steady,-1529.15,-1467.23,-2996.38,-19.98,-19.98,67
+144,Full exit on new high only,v2,candidate_pdf,-945.7,-2107.95,-3053.65,-20.36,-20.36,87
+145,R2 bounce: above 5d avg,v2 pre-reset engine,v2_pause,-812.45,-2290.69,-3103.13,-20.69,-20.69,101
+146,R3 bounce: +5% off low,v2 pre-reset engine,v2_pause,-812.45,-2290.69,-3103.13,-20.69,-20.69,101
+147,Intraday stop -2.5% (looser),v2,rank_admissible0,-523.66,-2627.64,-3151.3,-21.01,-21.01,58
+148,K12/10,v2 pre-reset engine,v2_steady,-1732.67,-1642.53,-3375.19,-22.5,-22.5,88
+149,SELL+REENTER-0.25,v2,ks_throttle,-1734.15,-1782.56,-3516.71,-23.44,-27.69,229
+150,HOLD-0.25,v2,ks_throttle,-1780.69,-1835.73,-3616.42,-24.11,-28.32,223
+151,K12/20,v2 pre-reset engine,v2_steady,-2130.65,-1561.31,-3691.96,-24.61,-24.61,56
+152,K12/15,v2 pre-reset engine,v2_steady,-2130.65,-1587.63,-3718.28,-24.79,-24.79,67
+153,R1 bounce: 2 up days,v2 pre-reset engine,v2_pause,-2597.69,-1175.28,-3772.97,-25.15,-25.15,81
+154,C+early: basket up 2 days,v1 engine,reentry_rules,-2602.76,-1171.89,-3774.64,-25.16,-25.16,99
+155,R2 R1 + no 50-day re-entry gate,v1 engine,after_october,-3580.37,-329.07,-3909.44,-26.06,-26.06,89
+156,kill -10%/5d noSMA cb1,v1 engine,crash_grid,-1247.43,-2666.28,-3913.71,-26.09,-26.09,103
+157,C+early: basket above 5-day avg,v1 engine,reentry_rules,-1552.52,-2363.0,-3915.52,-26.1,-26.1,108
+158,C+early: basket +5% off low,v1 engine,reentry_rules,-1552.52,-2363.0,-3915.52,-26.1,-26.1,108
+159,R4 R3 + R2,v1 engine,after_october,-2965.03,-1006.26,-3971.28,-26.48,-26.48,104
+160,K15/15,v2 pre-reset engine,v2_steady,-2469.36,-1903.79,-4373.15,-29.15,-29.15,80
+161,HOLD-0.5,v2,ks_throttle,-2576.82,-1917.82,-4494.64,-29.96,-36.47,222
+162,K15/10,v2 pre-reset engine,v2_steady,-2475.55,-2024.73,-4500.28,-30.0,-30.0,93
+163,K10/5,v2 pre-reset engine,v2_steady,-1975.49,-2564.84,-4540.33,-30.27,-30.27,127
+164,No intraday stop at all,v2,rank_admissible0,-589.57,-4046.23,-4635.8,-30.91,-30.91,59
+165,K8/5,v2 pre-reset engine,v2_steady,-1975.49,-2665.57,-4641.06,-30.94,-30.94,112
+166,SELL+REENTER-0.5,v2,ks_throttle,-2560.74,-2203.68,-4764.42,-31.76,-38.09,227
+167,$500 only (no switch),v2 pre-reset engine,v2_steady,-2890.53,-1882.41,-4772.94,-31.82,-39.66,174
+168,K15/20,v2 pre-reset engine,v2_steady,-2469.36,-2560.11,-5029.47,-33.53,-33.53,79
+169,HOLD 8 chips equal weight,-,reference,-4061.06,-2190.22,-6251.28,-41.68,-47.44,0
