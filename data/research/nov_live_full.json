@@ -1,0 +1,468 @@
+{
+ "start": "2026-11-02",
+ "end": "2026-11-27",
+ "capital": 15000.0,
+ "cost_bps": 5.0,
+ "trades": 52,
+ "gate": 13370.467189513764,
+ "live_daily_equity": {
+  "2026-11-02": 14992.52,
+  "2026-11-03": 14811.35,
+  "2026-11-04": 14143.16,
+  "2026-11-05": 14136.12,
+  "2026-11-06": 14155.88,
+  "2026-11-09": 14505.89,
+  "2026-11-10": 14068.41,
+  "2026-11-11": 14083.53,
+  "2026-11-12": 13585.31,
+  "2026-11-13": 13585.31,
+  "2026-11-16": 13585.31,
+  "2026-11-17": 13585.31,
+  "2026-11-18": 13585.31,
+  "2026-11-19": 13585.31,
+  "2026-11-20": 13585.31,
+  "2026-11-23": 13585.31,
+  "2026-11-24": 13585.31,
+  "2026-11-25": 13585.31,
+  "2026-11-27": 13578.54
+ },
+ "hold_daily_equity": {
+  "2026-11-02": 15000.0,
+  "2026-11-03": 14929.24,
+  "2026-11-04": 14400.0,
+  "2026-11-05": 12238.35,
+  "2026-11-06": 12447.77,
+  "2026-11-09": 13514.87,
+  "2026-11-10": 13264.36,
+  "2026-11-11": 14906.24,
+  "2026-11-12": 14600.87,
+  "2026-11-13": 13751.4,
+  "2026-11-16": 13176.47,
+  "2026-11-17": 12761.48,
+  "2026-11-18": 12980.19,
+  "2026-11-19": 12993.96,
+  "2026-11-20": 11494.84,
+  "2026-11-23": 12930.12,
+  "2026-11-24": 11897.58,
+  "2026-11-25": 11058.48,
+  "2026-11-27": 12300.96
+ },
+ "trade_log": [
+  {
+   "date": "2026-11-02",
+   "side": "buy",
+   "symbol": "INTC",
+   "shares": 60.473044,
+   "price": 62.0111,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-02",
+   "side": "buy",
+   "symbol": "SNDK",
+   "shares": 26.859126,
+   "price": 139.6173,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-02",
+   "side": "buy",
+   "symbol": "STX",
+   "shares": 4.952334,
+   "price": 605.775,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-02",
+   "side": "buy",
+   "symbol": "WDC",
+   "shares": 10.769209,
+   "price": 348.215,
+   "reason": "NORMAL_DIP"
+  },
+  {
+   "date": "2026-11-02",
+   "side": "buy",
+   "symbol": "LRCX",
+   "shares": 3.067946,
+   "price": 232.24,
+   "reason": "NORMAL_DIP"
+  },
+  {
+   "date": "2026-11-04",
+   "side": "sell",
+   "symbol": "INTC",
+   "shares": 60.473044,
+   "price": 59.065,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-04",
+   "side": "sell",
+   "symbol": "SNDK",
+   "shares": 26.859126,
+   "price": 130.6631,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-04",
+   "side": "sell",
+   "symbol": "STX",
+   "shares": 4.952334,
+   "price": 566.92,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-04",
+   "side": "sell",
+   "symbol": "WDC",
+   "shares": 10.769209,
+   "price": 328.91,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-04",
+   "side": "sell",
+   "symbol": "LRCX",
+   "shares": 3.067946,
+   "price": 224.64,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-05",
+   "side": "buy",
+   "symbol": "INTC",
+   "shares": 65.435172,
+   "price": 54.035,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-05",
+   "side": "buy",
+   "symbol": "SNDK",
+   "shares": 33.930279,
+   "price": 104.2075,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-05",
+   "side": "buy",
+   "symbol": "STX",
+   "shares": 5.9672,
+   "price": 474.03,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-05",
+   "side": "buy",
+   "symbol": "WDC",
+   "shares": 6.288759,
+   "price": 269.875,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-05",
+   "side": "buy",
+   "symbol": "LRCX",
+   "shares": 5.342221,
+   "price": 190.615,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-05",
+   "side": "buy",
+   "symbol": "MU",
+   "shares": 2.148709,
+   "price": 675.33,
+   "reason": "NORMAL_DIP"
+  },
+  {
+   "date": "2026-11-06",
+   "side": "sell",
+   "symbol": "STX",
+   "shares": 5.9672,
+   "price": 457.465,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-06",
+   "side": "sell",
+   "symbol": "WDC",
+   "shares": 6.288759,
+   "price": 262.3301,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-06",
+   "side": "sell",
+   "symbol": "INTC",
+   "shares": 48.618333,
+   "price": 55.88,
+   "reason": "PEAK"
+  },
+  {
+   "date": "2026-11-06",
+   "side": "sell",
+   "symbol": "LRCX",
+   "shares": 3.96927,
+   "price": 199.865,
+   "reason": "PEAK"
+  },
+  {
+   "date": "2026-11-06",
+   "side": "sell",
+   "symbol": "MU",
+   "shares": 1.596491,
+   "price": 686.835,
+   "reason": "PEAK"
+  },
+  {
+   "date": "2026-11-09",
+   "side": "sell",
+   "symbol": "SNDK",
+   "shares": 3.077144,
+   "price": 111.3085,
+   "reason": "PEAK-NET(vs HUGE_DIP)"
+  },
+  {
+   "date": "2026-11-09",
+   "side": "buy",
+   "symbol": "INTC",
+   "shares": 49.609896,
+   "price": 58.295,
+   "reason": "HUGE_DIP-NET(vs PEAK)"
+  },
+  {
+   "date": "2026-11-09",
+   "side": "buy",
+   "symbol": "STX",
+   "shares": 4.840214,
+   "price": 508.985,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-09",
+   "side": "buy",
+   "symbol": "WDC",
+   "shares": 5.082199,
+   "price": 290.85,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-09",
+   "side": "buy",
+   "symbol": "LRCX",
+   "shares": 3.048641,
+   "price": 217.9775,
+   "reason": "HUGE_DIP-NET(vs PEAK)"
+  },
+  {
+   "date": "2026-11-09",
+   "side": "buy",
+   "symbol": "MU",
+   "shares": 0.441512,
+   "price": 729.13,
+   "reason": "HUGE_DIP-NET(vs PEAK)"
+  },
+  {
+   "date": "2026-11-10",
+   "side": "sell",
+   "symbol": "INTC",
+   "shares": 66.42673500000001,
+   "price": 57.495,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-10",
+   "side": "sell",
+   "symbol": "SNDK",
+   "shares": 30.853135,
+   "price": 104.8375,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-10",
+   "side": "sell",
+   "symbol": "MU",
+   "shares": 0.99373,
+   "price": 707.09,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-10",
+   "side": "sell",
+   "symbol": "STX",
+   "shares": 4.840214,
+   "price": 485.425,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-10",
+   "side": "sell",
+   "symbol": "WDC",
+   "shares": 5.082199,
+   "price": 279.275,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-10",
+   "side": "sell",
+   "symbol": "LRCX",
+   "shares": 3.285243,
+   "price": 221.64,
+   "reason": "PEAK"
+  },
+  {
+   "date": "2026-11-11",
+   "side": "buy",
+   "symbol": "SNDK",
+   "shares": 28.080554,
+   "price": 125.4463,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-11",
+   "side": "buy",
+   "symbol": "INTC",
+   "shares": 55.627322,
+   "price": 63.325,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-11",
+   "side": "buy",
+   "symbol": "STX",
+   "shares": 4.807018,
+   "price": 563.455,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-11",
+   "side": "buy",
+   "symbol": "WDC",
+   "shares": 5.105713,
+   "price": 318.295,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-11",
+   "side": "buy",
+   "symbol": "LRCX",
+   "shares": 3.201727,
+   "price": 240.995,
+   "reason": "HUGE_DIP-NET(vs PEAK)"
+  },
+  {
+   "date": "2026-11-11",
+   "side": "buy",
+   "symbol": "MU",
+   "shares": 1.924236,
+   "price": 822.55,
+   "reason": "NORMAL_DIP"
+  },
+  {
+   "date": "2026-11-12",
+   "side": "sell",
+   "symbol": "SNDK",
+   "shares": 28.080554,
+   "price": 118.21,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-12",
+   "side": "sell",
+   "symbol": "MU",
+   "shares": 1.924236,
+   "price": 794.4161,
+   "reason": "STOP"
+  },
+  {
+   "date": "2026-11-12",
+   "side": "sell",
+   "symbol": "LRCX",
+   "shares": 4.338076,
+   "price": 234.53,
+   "reason": "KILL_SWITCH"
+  },
+  {
+   "date": "2026-11-12",
+   "side": "sell",
+   "symbol": "INTC",
+   "shares": 55.627322,
+   "price": 61.9,
+   "reason": "KILL_SWITCH"
+  },
+  {
+   "date": "2026-11-12",
+   "side": "sell",
+   "symbol": "STX",
+   "shares": 4.807018,
+   "price": 545.91,
+   "reason": "KILL_SWITCH"
+  },
+  {
+   "date": "2026-11-12",
+   "side": "sell",
+   "symbol": "WDC",
+   "shares": 5.105713,
+   "price": 309.975,
+   "reason": "KILL_SWITCH"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "SNDK",
+   "shares": 39.970894,
+   "price": 84.97,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "INTC",
+   "shares": 58.714269,
+   "price": 57.845,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "STX",
+   "shares": 5.333219,
+   "price": 509.46,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "LRCX",
+   "shares": 8.460851,
+   "price": 192.68,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "MU",
+   "shares": 1.514715,
+   "price": 645.76,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "WDC",
+   "shares": 2.009537,
+   "price": 292.05,
+   "reason": "HUGE_DIP"
+  },
+  {
+   "date": "2026-11-27",
+   "side": "buy",
+   "symbol": "TSM",
+   "shares": 2.36684,
+   "price": 353.345,
+   "reason": "NORMAL_DIP"
+  }
+ ]
+}
