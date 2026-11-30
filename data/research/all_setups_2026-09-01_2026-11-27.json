@@ -1,0 +1,2712 @@
+{
+ "start": "2026-09-01",
+ "end": "2026-11-27",
+ "capital": 15000.0,
+ "cost_bps": 5.0,
+ "gate_failed": [],
+ "rows": [
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_15",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 18338.65195821864,
+   "max_dd": -10.734857994417869,
+   "trades": 147,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1704.18,
+    "2026-11": 3634.16
+   },
+   "pnl": 3338.65,
+   "ret": 22.26
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_3",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 17926.60863989966,
+   "max_dd": -20.461031651965843,
+   "trades": 199,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1401.54,
+    "2026-11": 2919.47
+   },
+   "pnl": 2926.61,
+   "ret": 19.51
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_7",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 15314.359647033132,
+   "max_dd": -10.734444491186046,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1458.14,
+    "2026-11": 363.81
+   },
+   "pnl": 314.36,
+   "ret": 2.1
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E2 rebound (live +1%)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 15057.145062076388,
+   "max_dd": -13.383636847282022,
+   "trades": 211,
+   "monthly": {
+    "2026-09": 2324.66,
+    "2026-10": -754.88,
+    "2026-11": -1512.63
+   },
+   "pnl": 57.15,
+   "ret": 0.38
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_5",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14888.036455200905,
+   "max_dd": -13.236927319017544,
+   "trades": 191,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1674.51,
+    "2026-11": 153.87
+   },
+   "pnl": -111.96,
+   "ret": -0.75
+  },
+  {
+   "study": "top5_combined",
+   "label": "NO-MARGIN combo (1+3+5)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14858.715458872966,
+   "max_dd": -14.691584468843544,
+   "trades": 169,
+   "monthly": {
+    "2026-09": 833.04,
+    "2026-10": -1459.19,
+    "2026-11": 484.87
+   },
+   "pnl": -141.28,
+   "ret": -0.94
+  },
+  {
+   "study": "protect_rules",
+   "label": "K2 fast kill-switch, no SMA-50 lock-out",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14838.676801691607,
+   "max_dd": -13.372949692350256,
+   "trades": 234,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -1679.77,
+    "2026-11": 148.19
+   },
+   "pnl": -161.32,
+   "ret": -1.08
+  },
+  {
+   "study": "user_derived",
+   "label": "A+B",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14799.905889597063,
+   "max_dd": -12.57510263987507,
+   "trades": 114,
+   "monthly": {
+    "2026-09": 1928.71,
+    "2026-10": -369.84,
+    "2026-11": -1758.96
+   },
+   "pnl": -200.09,
+   "ret": -1.33
+  },
+  {
+   "study": "protect_rules2",
+   "label": "EQ10+D equity filter + vol sizing",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14793.638010199526,
+   "max_dd": -7.101717883613434,
+   "trades": 218,
+   "monthly": {
+    "2026-09": 592.05,
+    "2026-10": -59.18,
+    "2026-11": -739.23
+   },
+   "pnl": -206.36,
+   "ret": -1.38
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E1 rebound (yday +2%)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14756.208809938686,
+   "max_dd": -15.197395442987084,
+   "trades": 211,
+   "monthly": {
+    "2026-09": 2341.53,
+    "2026-10": -1102.92,
+    "2026-11": -1482.4
+   },
+   "pnl": -243.79,
+   "ret": -1.63
+  },
+  {
+   "study": "top5_combined",
+   "label": "ALL-5 with kill #3 (1+2+3+5)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14740.259465602556,
+   "max_dd": -9.515035234168801,
+   "trades": 144,
+   "monthly": {
+    "2026-09": 1176.46,
+    "2026-10": -1481.83,
+    "2026-11": 45.63
+   },
+   "pnl": -259.74,
+   "ret": -1.73
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_20",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14715.065918448548,
+   "max_dd": -10.734761540001303,
+   "trades": 124,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1704.18,
+    "2026-11": 10.57
+   },
+   "pnl": -284.93,
+   "ret": -1.9
+  },
+  {
+   "study": "top5_combined",
+   "label": "PAIR 1+3",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14652.742232165236,
+   "max_dd": -11.00468309776268,
+   "trades": 156,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1723.61,
+    "2026-11": -32.33
+   },
+   "pnl": -347.26,
+   "ret": -2.32
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_10",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14652.742232165236,
+   "max_dd": -11.00468309776268,
+   "trades": 156,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1723.61,
+    "2026-11": -32.33
+   },
+   "pnl": -347.26,
+   "ret": -2.32
+  },
+  {
+   "study": "v2_steady",
+   "label": "v2 live (-8/10)",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14652.742232165236,
+   "max_dd": -11.00468309776268,
+   "trades": 156,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1723.61,
+    "2026-11": -32.33
+   },
+   "pnl": -347.26,
+   "ret": -2.32
+  },
+  {
+   "study": "reference",
+   "label": "v2 before peak reset",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14652.742232165236,
+   "max_dd": -11.00468309776268,
+   "trades": 156,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1723.61,
+    "2026-11": -32.33
+   },
+   "pnl": -347.26,
+   "ret": -2.32
+  },
+  {
+   "study": "crash_grid",
+   "label": "kill -10%/5d cb1",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14650.840583472786,
+   "max_dd": -12.273875918839316,
+   "trades": 161,
+   "monthly": {
+    "2026-09": 1639.11,
+    "2026-10": -1988.27,
+    "2026-11": 0.0
+   },
+   "pnl": -349.16,
+   "ret": -2.33
+  },
+  {
+   "study": "crash_grid",
+   "label": "kill -10%/20d cb1",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14650.840583472786,
+   "max_dd": -12.273875918839316,
+   "trades": 161,
+   "monthly": {
+    "2026-09": 1639.11,
+    "2026-10": -1988.27,
+    "2026-11": 0.0
+   },
+   "pnl": -349.16,
+   "ret": -2.33
+  },
+  {
+   "study": "reentry_rules",
+   "label": "C+time only (as is)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14634.700883393722,
+   "max_dd": -10.962368309487813,
+   "trades": 197,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -1733.35,
+    "2026-11": -2.21
+   },
+   "pnl": -365.3,
+   "ret": -2.44
+  },
+  {
+   "study": "top5_combined",
+   "label": "#3 alone (kill -8%/10d)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14634.700883393722,
+   "max_dd": -10.962368309487813,
+   "trades": 197,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -1733.35,
+    "2026-11": -2.21
+   },
+   "pnl": -365.3,
+   "ret": -2.44
+  },
+  {
+   "study": "protect_rules2",
+   "label": "EQ10 equity-curve filter",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14547.707187813818,
+   "max_dd": -9.094483848366753,
+   "trades": 133,
+   "monthly": {
+    "2026-09": 729.85,
+    "2026-10": -1182.14,
+    "2026-11": 0.0
+   },
+   "pnl": -452.29,
+   "ret": -3.02
+  },
+  {
+   "study": "protect_rules",
+   "label": "K1 fast kill-switch (-8%, 5 days)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14515.807787719685,
+   "max_dd": -11.654929631210308,
+   "trades": 148,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -1854.45,
+    "2026-11": 0.0
+   },
+   "pnl": -484.19,
+   "ret": -3.23
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Intraday stop -1.0% (tighter)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14489.480445181202,
+   "max_dd": -14.619348842532332,
+   "trades": 187,
+   "monthly": {
+    "2026-09": 1912.79,
+    "2026-10": -906.49,
+    "2026-11": -1516.82
+   },
+   "pnl": -510.52,
+   "ret": -3.4
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E2 + X1",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14469.456541430733,
+   "max_dd": -14.174718923380325,
+   "trades": 209,
+   "monthly": {
+    "2026-09": 1821.2,
+    "2026-10": -898.15,
+    "2026-11": -1453.59
+   },
+   "pnl": -530.54,
+   "ret": -3.54
+  },
+  {
+   "study": "sizing_rules",
+   "label": "D Volatility sizing: buy x min(1, 3% / 20-day vol)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14427.317846941341,
+   "max_dd": -12.507409585717088,
+   "trades": 250,
+   "monthly": {
+    "2026-09": 1410.1,
+    "2026-10": -631.67,
+    "2026-11": -1351.12
+   },
+   "pnl": -572.68,
+   "ret": -3.82
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E1 rebound (yday +2%)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14422.77847329061,
+   "max_dd": -17.13481689036542,
+   "trades": 182,
+   "monthly": {
+    "2026-09": 2340.97,
+    "2026-10": -2918.19,
+    "2026-11": 0.0
+   },
+   "pnl": -577.22,
+   "ret": -3.85
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#10 dip 0.4% | tranche live x5 | cap 25% | peak 50.0% | tiers live | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14410.42360967713,
+   "max_dd": -15.041542671074914,
+   "trades": 190,
+   "monthly": {
+    "2026-09": 1842.56,
+    "2026-10": -1028.01,
+    "2026-11": -1404.12
+   },
+   "pnl": -589.58,
+   "ret": -3.93
+  },
+  {
+   "study": "protect_rules",
+   "label": "C1 K2 + volatility sizing 3%",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14382.329513186212,
+   "max_dd": -12.30269869701578,
+   "trades": 272,
+   "monthly": {
+    "2026-09": 1321.2,
+    "2026-10": -1271.02,
+    "2026-11": -667.85
+   },
+   "pnl": -617.67,
+   "ret": -4.12
+  },
+  {
+   "study": "protect_rules2",
+   "label": "C1 fast switch + vol sizing (round 1)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14382.329513186212,
+   "max_dd": -12.30269869701578,
+   "trades": 272,
+   "monthly": {
+    "2026-09": 1321.2,
+    "2026-10": -1271.02,
+    "2026-11": -667.85
+   },
+   "pnl": -617.67,
+   "ret": -4.12
+  },
+  {
+   "study": "user_derived",
+   "label": "A+B",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14381.977209340996,
+   "max_dd": -15.195771438326444,
+   "trades": 78,
+   "monthly": {
+    "2026-09": 1959.03,
+    "2026-10": -2577.06,
+    "2026-11": 0.0
+   },
+   "pnl": -618.02,
+   "ret": -4.12
+  },
+  {
+   "study": "user_derived",
+   "label": "A  dip must be 10%+ below 20-day high",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14371.097213584013,
+   "max_dd": -13.042579851360781,
+   "trades": 147,
+   "monthly": {
+    "2026-09": 1526.59,
+    "2026-10": -651.06,
+    "2026-11": -1504.43
+   },
+   "pnl": -628.9,
+   "ret": -4.19
+  },
+  {
+   "study": "v2_steady",
+   "label": "K15/5",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14306.228572995638,
+   "max_dd": -30.300586574092858,
+   "trades": 235,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -3311.49,
+    "2026-11": 1209.03
+   },
+   "pnl": -693.77,
+   "ret": -4.63
+  },
+  {
+   "study": "after_october",
+   "label": "R4 R3 + R2",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14284.964615995405,
+   "max_dd": -21.008073205957466,
+   "trades": 171,
+   "monthly": {
+    "2026-09": 1827.81,
+    "2026-10": -3479.37,
+    "2026-11": 936.52
+   },
+   "pnl": -715.04,
+   "ret": -4.77
+  },
+  {
+   "study": "after_october",
+   "label": "R3 hold through sector-wide drops",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 14245.914617143728,
+   "max_dd": -15.655015263224058,
+   "trades": 136,
+   "monthly": {
+    "2026-09": 1827.81,
+    "2026-10": -2581.9,
+    "2026-11": 0.0
+   },
+   "pnl": -754.09,
+   "ret": -5.03
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#10 dip 0.4% | tranche live x5 | cap 25% | peak 50.0% | tiers live | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14242.728064687954,
+   "max_dd": -15.532841917107486,
+   "trades": 156,
+   "monthly": {
+    "2026-09": 1743.15,
+    "2026-10": -2500.42,
+    "2026-11": 0.0
+   },
+   "pnl": -757.27,
+   "ret": -5.05
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E2 rebound (live +1%)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14225.97532603856,
+   "max_dd": -17.18958445553289,
+   "trades": 182,
+   "monthly": {
+    "2026-09": 2117.26,
+    "2026-10": -2891.29,
+    "2026-11": 0.0
+   },
+   "pnl": -774.02,
+   "ret": -5.16
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E1 + X1",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14192.256847623932,
+   "max_dd": -15.821150205320079,
+   "trades": 159,
+   "monthly": {
+    "2026-09": 1806.55,
+    "2026-10": -2614.29,
+    "2026-11": 0.0
+   },
+   "pnl": -807.74,
+   "ret": -5.38
+  },
+  {
+   "study": "drawdown_rules",
+   "label": "C Drawdown throttle: size x (1 + dd/15%)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14189.144313775523,
+   "max_dd": -13.862594543600181,
+   "trades": 235,
+   "monthly": {
+    "2026-09": 1416.77,
+    "2026-10": -910.92,
+    "2026-11": -1316.7
+   },
+   "pnl": -810.86,
+   "ret": -5.41
+  },
+  {
+   "study": "rule_ideas",
+   "label": "2a Equal split across qualifiers",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14184.074753849114,
+   "max_dd": -13.614835188877816,
+   "trades": 296,
+   "monthly": {
+    "2026-09": 1332.3,
+    "2026-10": -626.79,
+    "2026-11": -1521.44
+   },
+   "pnl": -815.93,
+   "ret": -5.44
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E1 + X1",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14120.25842015365,
+   "max_dd": -16.25270418665874,
+   "trades": 206,
+   "monthly": {
+    "2026-09": 1807.36,
+    "2026-10": -1268.58,
+    "2026-11": -1418.51
+   },
+   "pnl": -879.74,
+   "ret": -5.86
+  },
+  {
+   "study": "drawdown_rules",
+   "label": "A Whipsaw pause: no buys the run after a circuit breaker",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14107.769894005749,
+   "max_dd": -12.27214765610174,
+   "trades": 176,
+   "monthly": {
+    "2026-09": 1016.55,
+    "2026-10": -453.78,
+    "2026-11": -1455.0
+   },
+   "pnl": -892.23,
+   "ret": -5.95
+  },
+  {
+   "study": "rebound_addons",
+   "label": "E2 + X1",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14058.5593848523,
+   "max_dd": -15.565815581205623,
+   "trades": 164,
+   "monthly": {
+    "2026-09": 1611.45,
+    "2026-10": -2552.89,
+    "2026-11": 0.0
+   },
+   "pnl": -941.44,
+   "ret": -6.28
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Intraday stop -1.0% (tighter)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 14034.112531770743,
+   "max_dd": -16.804167149082318,
+   "trades": 170,
+   "monthly": {
+    "2026-09": 1806.6,
+    "2026-10": -2772.49,
+    "2026-11": 0.0
+   },
+   "pnl": -965.89,
+   "ret": -6.44
+  },
+  {
+   "study": "rule_ideas",
+   "label": "4 Skip buys under $500",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14012.314550236217,
+   "max_dd": -14.894403097144405,
+   "trades": 187,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -1466.87
+   },
+   "pnl": -987.69,
+   "ret": -6.58
+  },
+  {
+   "study": "v2_pause",
+   "label": "RS (10d + peak reset)",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14012.314550236217,
+   "max_dd": -14.894403097144405,
+   "trades": 187,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -1466.87
+   },
+   "pnl": -987.69,
+   "ret": -6.58
+  },
+  {
+   "study": "v2_steady",
+   "label": "K8/10",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 14012.314550236217,
+   "max_dd": -14.894403097144405,
+   "trades": 187,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -1466.87
+   },
+   "pnl": -987.69,
+   "ret": -6.58
+  },
+  {
+   "study": "reference",
+   "label": "v2 LIVE (current rules)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 14012.314550236217,
+   "max_dd": -14.894403097144405,
+   "trades": 187,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -1466.87
+   },
+   "pnl": -987.69,
+   "ret": -6.58
+  },
+  {
+   "study": "crash_grid",
+   "label": "kill -10%/20d noSMA cb1",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13986.32030774864,
+   "max_dd": -16.252882299427853,
+   "trades": 173,
+   "monthly": {
+    "2026-09": 1639.11,
+    "2026-10": -1988.27,
+    "2026-11": -664.52
+   },
+   "pnl": -1013.68,
+   "ret": -6.76
+  },
+  {
+   "study": "candidate_pdf",
+   "label": "Smaller tranches only",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13985.591061283229,
+   "max_dd": -13.836628865224787,
+   "trades": 227,
+   "monthly": {
+    "2026-09": 1165.55,
+    "2026-10": -776.76,
+    "2026-11": -1403.19
+   },
+   "pnl": -1014.41,
+   "ret": -6.76
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#2 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers live | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13982.611510405577,
+   "max_dd": -16.633288704550676,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1642.08,
+    "2026-10": -2659.46,
+    "2026-11": 0.0
+   },
+   "pnl": -1017.39,
+   "ret": -6.78
+  },
+  {
+   "study": "rank_admissible1",
+   "label": "Best grid-search config (rejected)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13976.97483100159,
+   "max_dd": -15.690280153150294,
+   "trades": 153,
+   "monthly": {
+    "2026-09": 1360.43,
+    "2026-10": -2383.46,
+    "2026-11": 0.0
+   },
+   "pnl": -1023.03,
+   "ret": -6.82
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#1 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers wider | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13975.442626975175,
+   "max_dd": -16.6332886218175,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1633.54,
+    "2026-10": -2658.1,
+    "2026-11": 0.0
+   },
+   "pnl": -1024.56,
+   "ret": -6.83
+  },
+  {
+   "study": "reentry_rules",
+   "label": "C+time + reset high-water mark",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13975.09329511771,
+   "max_dd": -14.945787473703831,
+   "trades": 236,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -936.21,
+    "2026-11": -1458.95
+   },
+   "pnl": -1024.91,
+   "ret": -6.83
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#5 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers none | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13969.507145425398,
+   "max_dd": -16.633288472860585,
+   "trades": 220,
+   "monthly": {
+    "2026-09": 1626.48,
+    "2026-10": -2656.97,
+    "2026-11": 0.0
+   },
+   "pnl": -1030.49,
+   "ret": -6.87
+  },
+  {
+   "study": "sizing_rules",
+   "label": "F At most 2 new buys per run",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13956.536556083392,
+   "max_dd": -14.380312015853791,
+   "trades": 130,
+   "monthly": {
+    "2026-09": 1251.59,
+    "2026-10": -1038.01,
+    "2026-11": -1257.04
+   },
+   "pnl": -1043.46,
+   "ret": -6.96
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Symbol cap 25% (was 50%)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13935.669052164554,
+   "max_dd": -14.532422558154057,
+   "trades": 189,
+   "monthly": {
+    "2026-09": 1249.81,
+    "2026-10": -998.52,
+    "2026-11": -1315.63
+   },
+   "pnl": -1064.33,
+   "ret": -7.1
+  },
+  {
+   "study": "rule_ideas",
+   "label": "2a Equal split across qualifiers",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13934.97067545989,
+   "max_dd": -15.142652599721728,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1330.18,
+    "2026-10": -2395.21,
+    "2026-11": 0.0
+   },
+   "pnl": -1065.03,
+   "ret": -7.1
+  },
+  {
+   "study": "drawdown_rules",
+   "label": "C Drawdown throttle: size x (1 + dd/15%)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13930.183104842912,
+   "max_dd": -15.07014921982205,
+   "trades": 321,
+   "monthly": {
+    "2026-09": 1339.8,
+    "2026-10": -2257.0,
+    "2026-11": -152.62
+   },
+   "pnl": -1069.82,
+   "ret": -7.13
+  },
+  {
+   "study": "protect_rules",
+   "label": "D volatility sizing 3%",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13915.294642825382,
+   "max_dd": -15.150477821216946,
+   "trades": 207,
+   "monthly": {
+    "2026-09": 1321.2,
+    "2026-10": -2405.91,
+    "2026-11": 0.0
+   },
+   "pnl": -1084.71,
+   "ret": -7.23
+  },
+  {
+   "study": "protect_rules2",
+   "label": "D volatility sizing 3%",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13915.294642825382,
+   "max_dd": -15.150477821216946,
+   "trades": 207,
+   "monthly": {
+    "2026-09": 1321.2,
+    "2026-10": -2405.91,
+    "2026-11": 0.0
+   },
+   "pnl": -1084.71,
+   "ret": -7.23
+  },
+  {
+   "study": "sizing_rules",
+   "label": "D Volatility sizing: buy x min(1, 3% / 20-day vol)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13915.294642825382,
+   "max_dd": -15.150477821216946,
+   "trades": 207,
+   "monthly": {
+    "2026-09": 1321.2,
+    "2026-10": -2405.91,
+    "2026-11": 0.0
+   },
+   "pnl": -1084.71,
+   "ret": -7.23
+  },
+  {
+   "study": "user_derived",
+   "label": "A  dip must be 10%+ below 20-day high",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13867.890810990519,
+   "max_dd": -15.195771203552544,
+   "trades": 105,
+   "monthly": {
+    "2026-09": 1352.83,
+    "2026-10": -2484.94,
+    "2026-11": 0.0
+   },
+   "pnl": -1132.11,
+   "ret": -7.55
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#9 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers live | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13850.90167890409,
+   "max_dd": -14.563093767353486,
+   "trades": 218,
+   "monthly": {
+    "2026-09": 1163.61,
+    "2026-10": -923.03,
+    "2026-11": -1389.68
+   },
+   "pnl": -1149.1,
+   "ret": -7.66
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#8 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers wider | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13844.284821317058,
+   "max_dd": -14.563093682902817,
+   "trades": 218,
+   "monthly": {
+    "2026-09": 1155.89,
+    "2026-10": -922.59,
+    "2026-11": -1389.02
+   },
+   "pnl": -1155.72,
+   "ret": -7.7
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#4 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers live | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13819.72582857046,
+   "max_dd": -16.63328873914588,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1448.21,
+    "2026-10": -2628.48,
+    "2026-11": 0.0
+   },
+   "pnl": -1180.27,
+   "ret": -7.87
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Trade cap 10% (was 25%)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13812.64712464514,
+   "max_dd": -16.650456399537582,
+   "trades": 224,
+   "monthly": {
+    "2026-09": 1515.65,
+    "2026-10": -1041.91,
+    "2026-11": -1661.09
+   },
+   "pnl": -1187.35,
+   "ret": -7.92
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#3 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers wider | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13812.556909188093,
+   "max_dd": -16.63328893912377,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1439.68,
+    "2026-10": -2627.12,
+    "2026-11": 0.0
+   },
+   "pnl": -1187.44,
+   "ret": -7.92
+  },
+  {
+   "study": "rank_admissible2",
+   "label": "Quality filter 3+ down days",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13792.944256184739,
+   "max_dd": -16.967352339629503,
+   "trades": 116,
+   "monthly": {
+    "2026-09": 1611.47,
+    "2026-10": -1752.59,
+    "2026-11": -1065.94
+   },
+   "pnl": -1207.06,
+   "ret": -8.05
+  },
+  {
+   "study": "sizing_rules",
+   "label": "F At most 2 new buys per run",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13745.391024769973,
+   "max_dd": -15.853840944543462,
+   "trades": 148,
+   "monthly": {
+    "2026-09": 1286.01,
+    "2026-10": -1592.77,
+    "2026-11": -947.85
+   },
+   "pnl": -1254.61,
+   "ret": -8.36
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Trade cap 10% (was 25%)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13739.49914502753,
+   "max_dd": -17.134816970129563,
+   "trades": 180,
+   "monthly": {
+    "2026-09": 1519.44,
+    "2026-10": -2779.94,
+    "2026-11": 0.0
+   },
+   "pnl": -1260.5,
+   "ret": -8.4
+  },
+  {
+   "study": "rule_ideas",
+   "label": "3 Buy only once the bounce has started",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13702.593392860823,
+   "max_dd": -15.889366644491233,
+   "trades": 159,
+   "monthly": {
+    "2026-09": 1159.44,
+    "2026-10": -2456.85,
+    "2026-11": 0.0
+   },
+   "pnl": -1297.41,
+   "ret": -8.65
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_2",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13695.281544519854,
+   "max_dd": -16.8199438843331,
+   "trades": 225,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1787.46,
+    "2026-11": -925.94
+   },
+   "pnl": -1304.72,
+   "ret": -8.7
+  },
+  {
+   "study": "drawdown_rules",
+   "label": "A Whipsaw pause: no buys the run after a circuit breaker",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13694.611462103336,
+   "max_dd": -14.641040939396177,
+   "trades": 235,
+   "monthly": {
+    "2026-09": 979.59,
+    "2026-10": -886.65,
+    "2026-11": -1398.32
+   },
+   "pnl": -1305.39,
+   "ret": -8.7
+  },
+  {
+   "study": "rule_ideas",
+   "label": "4 Skip buys under $500",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13671.428947494165,
+   "max_dd": -16.96481570406543,
+   "trades": 128,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2737.25,
+    "2026-11": 0.0
+   },
+   "pnl": -1328.57,
+   "ret": -8.86
+  },
+  {
+   "study": "top5_combined",
+   "label": "#1 alone (skip < $500)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13671.428947494165,
+   "max_dd": -16.96481570406543,
+   "trades": 128,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2737.25,
+    "2026-11": 0.0
+   },
+   "pnl": -1328.57,
+   "ret": -8.86
+  },
+  {
+   "study": "v2_steady",
+   "label": "$500 + v1 switch (-15/20, SMA lock)",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13671.428947494165,
+   "max_dd": -16.96481570406543,
+   "trades": 128,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2737.25,
+    "2026-11": 0.0
+   },
+   "pnl": -1328.57,
+   "ret": -8.86
+  },
+  {
+   "study": "v2_steady",
+   "label": "K8/20",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13671.421419467677,
+   "max_dd": -16.964861426503752,
+   "trades": 147,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1704.18,
+    "2026-11": -1033.07
+   },
+   "pnl": -1328.58,
+   "ret": -8.86
+  },
+  {
+   "study": "protect_rules2",
+   "label": "S2 stop cool-off 2 days",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13666.15236824223,
+   "max_dd": -16.874170054521432,
+   "trades": 183,
+   "monthly": {
+    "2026-09": 1376.25,
+    "2026-10": -2710.1,
+    "2026-11": 0.0
+   },
+   "pnl": -1333.85,
+   "ret": -8.89
+  },
+  {
+   "study": "candidate_pdf",
+   "label": "Smaller tranches only",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13663.806951109473,
+   "max_dd": -15.826490611308863,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1169.12,
+    "2026-10": -2505.31,
+    "2026-11": 0.0
+   },
+   "pnl": -1336.19,
+   "ret": -8.91
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#7 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers wider | hold 10d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13630.558851959067,
+   "max_dd": -17.281332857139255,
+   "trades": 141,
+   "monthly": {
+    "2026-09": 1414.48,
+    "2026-10": -2783.92,
+    "2026-11": 0.0
+   },
+   "pnl": -1369.44,
+   "ret": -9.13
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#6 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers live | hold 10d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13625.817416375881,
+   "max_dd": -17.310106822759053,
+   "trades": 141,
+   "monthly": {
+    "2026-09": 1405.51,
+    "2026-10": -2779.7,
+    "2026-11": 0.0
+   },
+   "pnl": -1374.18,
+   "ret": -9.16
+  },
+  {
+   "study": "after_october",
+   "label": "PRODUCTION",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "after_october",
+   "label": "R1 kill-switch cool-off 5 days",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "protect_rules",
+   "label": "PRODUCTION",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "protect_rules2",
+   "label": "PRODUCTION",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "rebound_addons",
+   "label": "LIVE v2",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "reentry_rules",
+   "label": "P+time only (as is)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "reentry_rules",
+   "label": "P+time + reset high-water mark",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "top5_combined",
+   "label": "CURRENT RULES",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "ks_throttle",
+   "label": "LIVE (sell all, 10d no buys)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "choppy",
+   "label": "v1 old rules",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "PRODUCTION (current rules)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "reference",
+   "label": "v1 (old rules)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13615.417960870478,
+   "max_dd": -17.134817748744513,
+   "trades": 166,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2754.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1384.58,
+   "ret": -9.23
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#9 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers live | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13600.080014016632,
+   "max_dd": -16.23886472197692,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1170.72,
+    "2026-10": -2570.64,
+    "2026-11": 0.0
+   },
+   "pnl": -1399.92,
+   "ret": -9.33
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#8 dip 0.2% | tranche half x5 | cap 35% | peak 74.3% | tiers wider | hold 6d",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13595.846344532965,
+   "max_dd": -16.23886440070763,
+   "trades": 223,
+   "monthly": {
+    "2026-09": 1165.69,
+    "2026-10": -2569.84,
+    "2026-11": 0.0
+   },
+   "pnl": -1404.15,
+   "ret": -9.36
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "No intraday stop at all",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13571.991472987598,
+   "max_dd": -15.191637580855355,
+   "trades": 101,
+   "monthly": {
+    "2026-09": -248.07,
+    "2026-10": -1179.94,
+    "2026-11": 0.0
+   },
+   "pnl": -1428.01,
+   "ret": -9.52
+  },
+  {
+   "study": "protect_rules2",
+   "label": "S2+D cool-off 2 days + vol sizing",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13565.648997161277,
+   "max_dd": -18.271150760406396,
+   "trades": 194,
+   "monthly": {
+    "2026-09": 1584.35,
+    "2026-10": -3018.7,
+    "2026-11": 0.0
+   },
+   "pnl": -1434.35,
+   "ret": -9.56
+  },
+  {
+   "study": "ks_throttle",
+   "label": "HOLD-0.25",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13565.514062534356,
+   "max_dd": -17.438539282857924,
+   "trades": 175,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2777.78,
+    "2026-11": -26.96
+   },
+   "pnl": -1434.49,
+   "ret": -9.56
+  },
+  {
+   "study": "ks_throttle",
+   "label": "SELL+REENTER-0.25",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13565.177405628827,
+   "max_dd": -17.44058822001967,
+   "trades": 172,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2778.11,
+    "2026-11": -26.96
+   },
+   "pnl": -1434.82,
+   "ret": -9.57
+  },
+  {
+   "study": "v2_steady",
+   "label": "K10/10",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13562.829969253995,
+   "max_dd": -17.624405583598513,
+   "trades": 187,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -1916.36
+   },
+   "pnl": -1437.17,
+   "ret": -9.58
+  },
+  {
+   "study": "rule_ideas",
+   "label": "2b Rank by yesterday's drop",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13532.04895034303,
+   "max_dd": -17.147485521919513,
+   "trades": 189,
+   "monthly": {
+    "2026-09": 1206.71,
+    "2026-10": -2674.66,
+    "2026-11": 0.0
+   },
+   "pnl": -1467.95,
+   "ret": -9.79
+  },
+  {
+   "study": "ks_throttle",
+   "label": "HOLD-0.5",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13515.653213845653,
+   "max_dd": -17.74199881128855,
+   "trades": 175,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2800.76,
+    "2026-11": -53.84
+   },
+   "pnl": -1484.35,
+   "ret": -9.9
+  },
+  {
+   "study": "ks_throttle",
+   "label": "SELL+REENTER-0.5",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13514.982788348094,
+   "max_dd": -17.746079106965173,
+   "trades": 172,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2801.44,
+    "2026-11": -53.84
+   },
+   "pnl": -1485.02,
+   "ret": -9.9
+  },
+  {
+   "study": "protect_rules2",
+   "label": "S5 stop cool-off 5 days",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13507.131904972004,
+   "max_dd": -17.222716863223976,
+   "trades": 128,
+   "monthly": {
+    "2026-09": 1281.54,
+    "2026-10": -2774.4,
+    "2026-11": 0.0
+   },
+   "pnl": -1492.87,
+   "ret": -9.95
+  },
+  {
+   "study": "top5_combined",
+   "label": "ALL-5 with kill #4 (1+2+4+5)",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13506.172961849408,
+   "max_dd": -26.107299511153904,
+   "trades": 154,
+   "monthly": {
+    "2026-09": 1298.5,
+    "2026-10": -1683.39,
+    "2026-11": -1108.93
+   },
+   "pnl": -1493.83,
+   "ret": -9.96
+  },
+  {
+   "study": "reentry_rules",
+   "label": "P+early: basket up 2 days",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13505.680837312178,
+   "max_dd": -17.80269197556007,
+   "trades": 168,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2756.54,
+    "2026-11": -108.04
+   },
+   "pnl": -1494.32,
+   "ret": -9.96
+  },
+  {
+   "study": "reentry_rules",
+   "label": "P+early: basket above 5-day avg",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13505.680837312178,
+   "max_dd": -17.80269197556007,
+   "trades": 168,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2756.54,
+    "2026-11": -108.04
+   },
+   "pnl": -1494.32,
+   "ret": -9.96
+  },
+  {
+   "study": "reentry_rules",
+   "label": "P+early: basket +5% off low",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13505.680837312178,
+   "max_dd": -17.80269197556007,
+   "trades": 168,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2756.54,
+    "2026-11": -108.04
+   },
+   "pnl": -1494.32,
+   "ret": -9.96
+  },
+  {
+   "study": "sizing_rules",
+   "label": "E Exposure cap: at most 60% of equity in stocks",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13496.329608497103,
+   "max_dd": -13.5005346847067,
+   "trades": 137,
+   "monthly": {
+    "2026-09": 518.43,
+    "2026-10": -683.58,
+    "2026-11": -1338.53
+   },
+   "pnl": -1503.67,
+   "ret": -10.02
+  },
+  {
+   "study": "rebound_addons",
+   "label": "X1 no hold-limit sell on up day",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13480.255189256372,
+   "max_dd": -15.956828866068197,
+   "trades": 137,
+   "monthly": {
+    "2026-09": 970.48,
+    "2026-10": -2490.22,
+    "2026-11": 0.0
+   },
+   "pnl": -1519.74,
+   "ret": -10.13
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Intraday stop -2.5% (looser)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13469.991719364072,
+   "max_dd": -16.859522332839283,
+   "trades": 184,
+   "monthly": {
+    "2026-09": 1095.46,
+    "2026-10": -2625.47,
+    "2026-11": 0.0
+   },
+   "pnl": -1530.01,
+   "ret": -10.2
+  },
+  {
+   "study": "user_derived",
+   "label": "B  no profit-taking before day 3",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13466.619129307588,
+   "max_dd": -18.84551687325259,
+   "trades": 114,
+   "monthly": {
+    "2026-09": 1408.97,
+    "2026-10": -2942.35,
+    "2026-11": 0.0
+   },
+   "pnl": -1533.38,
+   "ret": -10.22
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Symbol cap 25% (was 50%)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13455.88775946758,
+   "max_dd": -17.1348171647127,
+   "trades": 170,
+   "monthly": {
+    "2026-09": 1178.45,
+    "2026-10": -2722.56,
+    "2026-11": 0.0
+   },
+   "pnl": -1544.11,
+   "ret": -10.29
+  },
+  {
+   "study": "rank_admissible2",
+   "label": "Quality filter 3+ down days",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13436.933196361322,
+   "max_dd": -19.03581882075477,
+   "trades": 74,
+   "monthly": {
+    "2026-09": 1596.15,
+    "2026-10": -1795.79,
+    "2026-11": -1363.42
+   },
+   "pnl": -1563.07,
+   "ret": -10.42
+  },
+  {
+   "study": "rule_ideas",
+   "label": "2b Rank by yesterday's drop",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13413.669898851238,
+   "max_dd": -17.82480205425753,
+   "trades": 201,
+   "monthly": {
+    "2026-09": 1191.42,
+    "2026-10": -1438.12,
+    "2026-11": -1339.64
+   },
+   "pnl": -1586.33,
+   "ret": -10.58
+  },
+  {
+   "study": "candidate_pdf",
+   "label": "Full exit on new high only",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13409.801804428602,
+   "max_dd": -16.586408782463767,
+   "trades": 118,
+   "monthly": {
+    "2026-09": 1054.45,
+    "2026-10": -2644.65,
+    "2026-11": 0.0
+   },
+   "pnl": -1590.2,
+   "ret": -10.6
+  },
+  {
+   "study": "lower_risk",
+   "label": "streak pause",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13322.29027317011,
+   "max_dd": -16.993542667635342,
+   "trades": 147,
+   "monthly": {
+    "2026-09": 389.71,
+    "2026-10": -639.5,
+    "2026-11": -1427.91
+   },
+   "pnl": -1677.71,
+   "ret": -11.18
+  },
+  {
+   "study": "candidate_pdf",
+   "label": "CANDIDATE (both rule changes)",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13297.479952718135,
+   "max_dd": -15.299542430251334,
+   "trades": 157,
+   "monthly": {
+    "2026-09": 664.77,
+    "2026-10": -2367.29,
+    "2026-11": 0.0
+   },
+   "pnl": -1702.52,
+   "ret": -11.35
+  },
+  {
+   "study": "v2_steady",
+   "label": "K10/20",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13288.467886740316,
+   "max_dd": -19.290779023626904,
+   "trades": 157,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1704.18,
+    "2026-11": -1416.03
+   },
+   "pnl": -1711.53,
+   "ret": -11.41
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Intraday stop -2.5% (looser)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13280.340183375525,
+   "max_dd": -18.329319038001714,
+   "trades": 203,
+   "monthly": {
+    "2026-09": 1157.1,
+    "2026-10": -1402.28,
+    "2026-11": -1474.47
+   },
+   "pnl": -1719.66,
+   "ret": -11.46
+  },
+  {
+   "study": "rule_ideas",
+   "label": "1 Regime: trim 30% / hold 10d in rising market",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13209.085591365518,
+   "max_dd": -18.424141853407505,
+   "trades": 141,
+   "monthly": {
+    "2026-09": 1110.75,
+    "2026-10": -2901.67,
+    "2026-11": 0.0
+   },
+   "pnl": -1790.91,
+   "ret": -11.94
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#2 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers live | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13201.717723958467,
+   "max_dd": -21.200520423470337,
+   "trades": 177,
+   "monthly": {
+    "2026-09": 1656.52,
+    "2026-10": -2549.81,
+    "2026-11": -904.99
+   },
+   "pnl": -1798.28,
+   "ret": -11.99
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#1 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers wider | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13190.869792979924,
+   "max_dd": -21.265270430512228,
+   "trades": 176,
+   "monthly": {
+    "2026-09": 1656.52,
+    "2026-10": -2549.81,
+    "2026-11": -915.84
+   },
+   "pnl": -1809.13,
+   "ret": -12.06
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#5 dip 0.2% | tranche half x5 | cap 35% | peak 50.0% | tiers none | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13177.567786096406,
+   "max_dd": -21.265270084412602,
+   "trades": 174,
+   "monthly": {
+    "2026-09": 1639.72,
+    "2026-10": -2547.24,
+    "2026-11": -914.91
+   },
+   "pnl": -1822.43,
+   "ret": -12.15
+  },
+  {
+   "study": "protect_rules",
+   "label": "L1 bank 50% of gains",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 13158.46350582086,
+   "max_dd": -15.03642081976283,
+   "trades": 213,
+   "monthly": {
+    "2026-09": 460.0,
+    "2026-10": -1589.59,
+    "2026-11": -711.95
+   },
+   "pnl": -1841.54,
+   "ret": -12.28
+  },
+  {
+   "study": "v2_steady",
+   "label": "K8/15",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13096.431923444456,
+   "max_dd": -20.45713417676851,
+   "trades": 165,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1711.45,
+    "2026-11": -1600.8
+   },
+   "pnl": -1903.57,
+   "ret": -12.69
+  },
+  {
+   "study": "v2_steady",
+   "label": "K10/15",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 13096.431923444456,
+   "max_dd": -20.45713417676851,
+   "trades": 165,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1711.45,
+    "2026-11": -1600.8
+   },
+   "pnl": -1903.57,
+   "ret": -12.69
+  },
+  {
+   "study": "drawdown_rules",
+   "label": "B Breadth gate: no dip buys when 6+ of 8 fell",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13079.70909726079,
+   "max_dd": -17.75933139813376,
+   "trades": 110,
+   "monthly": {
+    "2026-09": 451.31,
+    "2026-10": -2371.6,
+    "2026-11": 0.0
+   },
+   "pnl": -1920.29,
+   "ret": -12.8
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Max 1 tranche per symbol",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 13054.087813074937,
+   "max_dd": -16.453081376000465,
+   "trades": 155,
+   "monthly": {
+    "2026-09": 265.04,
+    "2026-10": -2210.95,
+    "2026-11": 0.0
+   },
+   "pnl": -1945.91,
+   "ret": -12.97
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#6 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers live | hold 10d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13033.45390401878,
+   "max_dd": -20.22631803460956,
+   "trades": 148,
+   "monthly": {
+    "2026-09": 211.74,
+    "2026-10": -908.33,
+    "2026-11": -1269.95
+   },
+   "pnl": -1966.55,
+   "ret": -13.11
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#7 dip 0.4% | tranche live x3 | cap 25% | peak 50.0% | tiers wider | hold 10d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 13033.45390401878,
+   "max_dd": -20.22631803460956,
+   "trades": 148,
+   "monthly": {
+    "2026-09": 211.74,
+    "2026-10": -908.33,
+    "2026-11": -1269.95
+   },
+   "pnl": -1966.55,
+   "ret": -13.11
+  },
+  {
+   "study": "rule_ideas",
+   "label": "3 Buy only once the bounce has started",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12993.872484161315,
+   "max_dd": -19.39992324110659,
+   "trades": 141,
+   "monthly": {
+    "2026-09": -90.18,
+    "2026-10": -552.58,
+    "2026-11": -1363.37
+   },
+   "pnl": -2006.13,
+   "ret": -13.37
+  },
+  {
+   "study": "v2_pause",
+   "label": "R2 bounce: above 5d avg",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 12979.956044348277,
+   "max_dd": -21.164565428024428,
+   "trades": 199,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -2499.23
+   },
+   "pnl": -2020.04,
+   "ret": -13.47
+  },
+  {
+   "study": "v2_pause",
+   "label": "R3 bounce: +5% off low",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 12979.956044348277,
+   "max_dd": -21.164565428024428,
+   "trades": 199,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -929.49,
+    "2026-11": -2499.23
+   },
+   "pnl": -2020.04,
+   "ret": -13.47
+  },
+  {
+   "study": "sizing_rules",
+   "label": "E Exposure cap: at most 60% of equity in stocks",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 12958.050715562847,
+   "max_dd": -16.950423490031007,
+   "trades": 121,
+   "monthly": {
+    "2026-09": 529.87,
+    "2026-10": -2571.82,
+    "2026-11": 0.0
+   },
+   "pnl": -2041.95,
+   "ret": -13.61
+  },
+  {
+   "study": "user_derived",
+   "label": "B  no profit-taking before day 3",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12947.466324088702,
+   "max_dd": -21.87283285437459,
+   "trades": 118,
+   "monthly": {
+    "2026-09": 1388.28,
+    "2026-10": -2729.52,
+    "2026-11": -711.3
+   },
+   "pnl": -2052.53,
+   "ret": -13.68
+  },
+  {
+   "study": "lower_risk",
+   "label": "streak pause",
+   "base": "v1",
+   "eng": "origin/main",
+   "end": 12915.573501408115,
+   "max_dd": -19.293338779641665,
+   "trades": 221,
+   "monthly": {
+    "2026-09": 349.57,
+    "2026-10": -873.41,
+    "2026-11": -1560.59
+   },
+   "pnl": -2084.43,
+   "ret": -13.9
+  },
+  {
+   "study": "candidate_pdf",
+   "label": "Full exit on new high only",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12841.404193599075,
+   "max_dd": -20.35768462962002,
+   "trades": 154,
+   "monthly": {
+    "2026-09": 1102.54,
+    "2026-10": -995.25,
+    "2026-11": -2265.89
+   },
+   "pnl": -2158.6,
+   "ret": -14.39
+  },
+  {
+   "study": "rebound_addons",
+   "label": "X1 no hold-limit sell on up day",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12783.427387635813,
+   "max_dd": -20.367976371330386,
+   "trades": 151,
+   "monthly": {
+    "2026-09": -10.92,
+    "2026-10": -867.42,
+    "2026-11": -1338.23
+   },
+   "pnl": -2216.57,
+   "ret": -14.78
+  },
+  {
+   "study": "candidate_pdf",
+   "label": "CANDIDATE (both rule changes)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12739.58926573727,
+   "max_dd": -19.71190268508969,
+   "trades": 174,
+   "monthly": {
+    "2026-09": 833.04,
+    "2026-10": -825.35,
+    "2026-11": -2268.1
+   },
+   "pnl": -2260.41,
+   "ret": -15.07
+  },
+  {
+   "study": "v2_steady",
+   "label": "K12/10",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 12683.131439098692,
+   "max_dd": -22.967367892574774,
+   "trades": 186,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1933.49,
+    "2026-11": -1792.06
+   },
+   "pnl": -2316.87,
+   "ret": -15.45
+  },
+  {
+   "study": "rule_ideas",
+   "label": "1 Regime: trim 30% / hold 10d in rising market",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12650.571091337992,
+   "max_dd": -21.191523580220316,
+   "trades": 151,
+   "monthly": {
+    "2026-09": -47.42,
+    "2026-10": -977.69,
+    "2026-11": -1324.32
+   },
+   "pnl": -2349.43,
+   "ret": -15.66
+  },
+  {
+   "study": "ks_throttle",
+   "label": "SELL+REENTER-0.25",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12528.725608387585,
+   "max_dd": -28.12652188459568,
+   "trades": 327,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1935.11,
+    "2026-11": -1944.84
+   },
+   "pnl": -2471.27,
+   "ret": -16.48
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#3 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers wider | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12508.371450856615,
+   "max_dd": -21.85976364960045,
+   "trades": 172,
+   "monthly": {
+    "2026-09": -13.32,
+    "2026-10": -1284.57,
+    "2026-11": -1193.73
+   },
+   "pnl": -2491.63,
+   "ret": -16.61
+  },
+  {
+   "study": "grid_entry_exit",
+   "label": "grid#4 dip 0.2% | tranche half x3 | cap 35% | peak 50.0% | tiers live | hold 6d",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12508.371450856615,
+   "max_dd": -21.85976364960045,
+   "trades": 172,
+   "monthly": {
+    "2026-09": -13.32,
+    "2026-10": -1284.57,
+    "2026-11": -1193.73
+   },
+   "pnl": -2491.63,
+   "ret": -16.61
+  },
+  {
+   "study": "drawdown_rules",
+   "label": "B Breadth gate: no dip buys when 6+ of 8 fell",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12476.910194691525,
+   "max_dd": -22.136212643665942,
+   "trades": 153,
+   "monthly": {
+    "2026-09": 547.88,
+    "2026-10": -1201.75,
+    "2026-11": -1869.22
+   },
+   "pnl": -2523.09,
+   "ret": -16.82
+  },
+  {
+   "study": "ks_throttle",
+   "label": "HOLD-0.25",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12419.94197411855,
+   "max_dd": -28.750579921814857,
+   "trades": 321,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -1985.88,
+    "2026-11": -2002.85
+   },
+   "pnl": -2580.06,
+   "ret": -17.2
+  },
+  {
+   "study": "crash_grid",
+   "label": "kill -10%/5d noSMA cb1",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 12408.253549524563,
+   "max_dd": -25.702011136205183,
+   "trades": 233,
+   "monthly": {
+    "2026-09": 1639.11,
+    "2026-10": -1246.64,
+    "2026-11": -2984.22
+   },
+   "pnl": -2591.75,
+   "ret": -17.28
+  },
+  {
+   "study": "crash_grid",
+   "label": "kill -12%/5d noSMA cb1",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 12408.253549524563,
+   "max_dd": -25.702011136205183,
+   "trades": 233,
+   "monthly": {
+    "2026-09": 1639.11,
+    "2026-10": -1246.64,
+    "2026-11": -2984.22
+   },
+   "pnl": -2591.75,
+   "ret": -17.28
+  },
+  {
+   "study": "v2_steady",
+   "label": "K12/20",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 12337.525125168955,
+   "max_dd": -25.066452346819347,
+   "trades": 154,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2367.7,
+    "2026-11": -1703.45
+   },
+   "pnl": -2662.47,
+   "ret": -17.75
+  },
+  {
+   "study": "v2_steady",
+   "label": "K12/15",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 12308.808976677083,
+   "max_dd": -25.24086357270141,
+   "trades": 165,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2367.7,
+    "2026-11": -1732.17
+   },
+   "pnl": -2691.19,
+   "ret": -17.94
+  },
+  {
+   "study": "v2_pause",
+   "label": "R1 bounce: 2 up days",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 12249.124672099804,
+   "max_dd": -25.603363882594575,
+   "trades": 180,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2877.26,
+    "2026-11": -1282.29
+   },
+   "pnl": -2750.88,
+   "ret": -18.34
+  },
+  {
+   "study": "reentry_rules",
+   "label": "C+early: basket up 2 days",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 12212.132667488935,
+   "max_dd": -25.6753922592558,
+   "trades": 224,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -2883.22,
+    "2026-11": -1274.9
+   },
+   "pnl": -2787.87,
+   "ret": -18.59
+  },
+  {
+   "study": "rank_admissible1",
+   "label": "Best grid-search config (rejected)",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 12089.697833584078,
+   "max_dd": -26.002752828501784,
+   "trades": 120,
+   "monthly": {
+    "2026-09": -60.5,
+    "2026-10": -754.09,
+    "2026-11": -2095.71
+   },
+   "pnl": -2910.3,
+   "ret": -19.4
+  },
+  {
+   "study": "after_october",
+   "label": "R2 R1 + no 50-day re-entry gate",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 12065.487575490462,
+   "max_dd": -26.567893121853537,
+   "trades": 214,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -3946.77,
+    "2026-11": -358.0
+   },
+   "pnl": -2934.51,
+   "ret": -19.56
+  },
+  {
+   "study": "reentry_rules",
+   "label": "C+early: basket above 5-day avg",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 12058.86973375908,
+   "max_dd": -26.608170156517986,
+   "trades": 233,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -1740.66,
+    "2026-11": -2570.72
+   },
+   "pnl": -2941.13,
+   "ret": -19.61
+  },
+  {
+   "study": "reentry_rules",
+   "label": "C+early: basket +5% off low",
+   "base": "v1 engine",
+   "eng": "1cb91a2",
+   "end": 12058.86973375908,
+   "max_dd": -26.608170156517986,
+   "trades": 233,
+   "monthly": {
+    "2026-09": 1370.26,
+    "2026-10": -1740.66,
+    "2026-11": -2570.72
+   },
+   "pnl": -2941.13,
+   "ret": -19.61
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Max 1 tranche per symbol",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 11802.397174773816,
+   "max_dd": -26.215469373821676,
+   "trades": 174,
+   "monthly": {
+    "2026-09": 575.92,
+    "2026-10": -1248.19,
+    "2026-11": -2525.33
+   },
+   "pnl": -3197.6,
+   "ret": -21.32
+  },
+  {
+   "study": "v2_steady",
+   "label": "K15/15",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 11581.421291103736,
+   "max_dd": -29.65874635277809,
+   "trades": 181,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2737.25,
+    "2026-11": -2090.01
+   },
+   "pnl": -3418.58,
+   "ret": -22.79
+  },
+  {
+   "study": "ks_throttle",
+   "label": "HOLD-0.5",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 11457.60892432748,
+   "max_dd": -36.87257965285126,
+   "trades": 321,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2859.41,
+    "2026-11": -2091.66
+   },
+   "pnl": -3542.39,
+   "ret": -23.62
+  },
+  {
+   "study": "v2_steady",
+   "label": "K15/10",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 11455.615412103814,
+   "max_dd": -30.422844559950878,
+   "trades": 191,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2744.0,
+    "2026-11": -2209.06
+   },
+   "pnl": -3544.38,
+   "ret": -23.63
+  },
+  {
+   "study": "v2_steady",
+   "label": "K10/5",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 11375.501160614329,
+   "max_dd": -30.909428783349092,
+   "trades": 227,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2243.77,
+    "2026-11": -2789.41
+   },
+   "pnl": -3624.5,
+   "ret": -24.16
+  },
+  {
+   "study": "ks_throttle",
+   "label": "SELL+REENTER-0.5",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 11169.308145027706,
+   "max_dd": -38.46101616263336,
+   "trades": 325,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2836.95,
+    "2026-11": -2402.42
+   },
+   "pnl": -3830.69,
+   "ret": -25.54
+  },
+  {
+   "study": "v2_steady",
+   "label": "$500 only (no switch)",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 11158.130275402014,
+   "max_dd": -40.01871565874823,
+   "trades": 272,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -3196.76,
+    "2026-11": -2053.79
+   },
+   "pnl": -3841.87,
+   "ret": -25.61
+  },
+  {
+   "study": "v2_steady",
+   "label": "K15/20",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 10874.89487042182,
+   "max_dd": -33.94992555405849,
+   "trades": 179,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2737.25,
+    "2026-11": -2796.53
+   },
+   "pnl": -4125.11,
+   "ret": -27.5
+  },
+  {
+   "study": "v2_steady",
+   "label": "K8/5",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 10654.751768609018,
+   "max_dd": -35.286993032572155,
+   "trades": 213,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2923.79,
+    "2026-11": -2830.14
+   },
+   "pnl": -4345.25,
+   "ret": -28.97
+  },
+  {
+   "study": "reference",
+   "label": "HOLD 8 chips equal weight",
+   "base": "-",
+   "end": 10322.399032018227,
+   "max_dd": -47.57453250157548,
+   "trades": 0,
+   "monthly": {
+    "2026-09": 2491.5,
+    "2026-10": -4626.11,
+    "2026-11": -2542.99
+   },
+   "pnl": -4677.6,
+   "ret": -31.18
+  },
+  {
+   "study": "v2_steady",
+   "label": "K12/5",
+   "base": "v2 pre-reset engine",
+   "eng": "979412d",
+   "end": 10219.560250118382,
+   "max_dd": -37.93018476334738,
+   "trades": 233,
+   "monthly": {
+    "2026-09": 1408.68,
+    "2026-10": -2492.82,
+    "2026-11": -3696.3
+   },
+   "pnl": -4780.44,
+   "ret": -31.87
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "No intraday stop at all",
+   "base": "v2",
+   "eng": "origin/main",
+   "end": 9556.4803978415,
+   "max_dd": -40.457091299669976,
+   "trades": 104,
+   "monthly": {
+    "2026-09": -339.45,
+    "2026-10": -1210.99,
+    "2026-11": -3893.08
+   },
+   "pnl": -5443.52,
+   "ret": -36.29
+  }
+ ]
+}
