@@ -161,6 +161,7 @@ v2 = the v1 rules below, unchanged, **plus** two of the "top 5" candidates:
   now manages only WDC/STX/INTC/LRCX, and `equity_peak` was re-based 11,396.53 → 2,723.13
   (SNDK leaving is a withdrawal from the system). Never sell, size or count an
   owner-held symbol; only the owner moves it back. Replay unchanged (all windows match).
+- 💵 **$1,000.54 CASH IS THE SYSTEM'S (user-confirmed 2026-12-01).** It appeared on 2026-11-24 with no system order; the user confirmed it belongs to Margin-Style Live. It is counted in system equity and in `equity_peak` 4,394.65 (re-based on the 2026-12-01 kill-switch release, after the MAX_HOLD liquidation of WDC/STX/INTC/LRCX, $3,394.10 proceeds, −$876.30 vs entry). Do not exclude it.
 - **The trigger prompt's KILL-SWITCH paragraph still says −15% / 20 days /
   permanent SMA-50 gate.** It was deliberately not re-sent (same reasoning as
   the cron-time note below). **This file and the engine are authoritative**;

@@ -5063,6 +5063,13 @@
     "kill_switch_active": false,
     "kill_switch_triggered_date": "2026-11-16",
     "trend_gate_active": false
+   },
+   "cash_ownership_confirmed": {
+    "amount": 1000.54,
+    "owner": "system",
+    "confirmed_by": "user",
+    "confirmed_utc": "2026-12-01",
+    "note": "User confirmed the $1,000.54 that appeared 2026-11-24 is the system's money; equity_peak 4394.65 (which includes it) stands."
    }
   }
  ]
