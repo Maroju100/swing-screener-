@@ -157,7 +157,7 @@ v2 = the v1 rules below, unchanged, **plus** two of the "top 5" candidates:
 - 👤 **OWNER HOLDINGS — SNDK is the owner's, not the system's (2026-11-06, option C, `7d097d2`).**
   `state['owner_holdings']` lists symbols the owner holds in this account as their own
   investment: `cmd_plan` never buys them and `reconcile` ignores them (as it does CGC).
-  SNDK 10.314058 sh, avg cost $1,155.79, moved there at the owner's request; the system
+  SNDK 10.314058 sh, avg cost $1,155.79 (pre-split; **updated 2026-12-01 to the broker's 62.325972 sh @ $140.20 after SNDK's 8:1 split**), moved there at the owner's request; the system
   now manages only WDC/STX/INTC/LRCX, and `equity_peak` was re-based 11,396.53 → 2,723.13
   (SNDK leaving is a withdrawal from the system). Never sell, size or count an
   owner-held symbol; only the owner moves it back. Replay unchanged (all windows match).
