@@ -1,37 +1,29 @@
 {
- "pending_settlement": [],
- "open_positions": {
-  "WDC": {
-   "shares": 3.982649,
-   "entry": 376.9977,
-   "peak": 376.9977,
-   "tranches": 1,
-   "opened": "2026-10-13"
+ "pending_settlement": [
+  {
+   "amount": 1328.23,
+   "settle_date": "2026-12-02",
+   "symbol": "WDC"
   },
-  "STX": {
-   "shares": 2.452369,
-   "entry": 734.4299,
-   "peak": 734.4299,
-   "tranches": 1,
-   "opened": "2026-10-13"
+  {
+   "amount": 1450.81,
+   "settle_date": "2026-12-02",
+   "symbol": "STX"
   },
-  "INTC": {
-   "shares": 7.407151,
-   "entry": 102.0287,
-   "peak": 102.0287,
-   "tranches": 1,
-   "opened": "2026-10-13"
+  {
+   "amount": 466.13,
+   "settle_date": "2026-12-02",
+   "symbol": "INTC"
   },
-  "LRCX": {
-   "shares": 0.717105,
-   "entry": 295.7963,
-   "peak": 295.7963,
-   "tranches": 1,
-   "opened": "2026-10-13"
+  {
+   "amount": 148.92,
+   "settle_date": "2026-12-02",
+   "symbol": "LRCX"
   }
- },
- "equity_peak": 3177.56,
- "kill_switch_active": true,
+ ],
+ "open_positions": {},
+ "equity_peak": 4394.65,
+ "kill_switch_active": false,
  "kill_switch_triggered_date": "2026-11-16",
  "trend_gate_active": false,
  "_last_commit": {
