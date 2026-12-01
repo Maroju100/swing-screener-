@@ -97,6 +97,11 @@
     "note": "owner long-term hold (option C); system never trades or counts it. Updated to broker (get_equity_positions 2026-12-01) after the 8:1 split; previous record 10.314058 sh @ 1155.79 (pre-split)."
    },
    "reason": "user asked to update the stale pre-split record to broker reality; record-only, engine reads the symbol key only"
+  },
+  {
+   "date": "2026-12-01",
+   "field": "cash_source",
+   "note": "$1,000.54 cash (appeared 2026-11-24) = proceeds of the owner selling ~20 owner-held SNDK shares (82.51 post-split -> 62.325972); owner assigned it to the system. Treated as a deposit; included in equity_peak 4394.65."
   }
  ],
  "owner_holdings": {
