@@ -5071,6 +5071,71 @@
     "confirmed_utc": "2026-12-01",
     "note": "User confirmed the $1,000.54 that appeared 2026-11-24 is the system's money; equity_peak 4394.65 (which includes it) stands."
    }
+  },
+  {
+   "timestamp": "2026-12-02T18:48:30Z",
+   "date": "2026-12-02",
+   "engine": "v2 + peak reset",
+   "executed": true,
+   "run_completed": true,
+   "orders_placed": [
+    {
+     "symbol": "INTC",
+     "side": "buy",
+     "shares": 17.992835,
+     "price": 61.04,
+     "reason": "HUGE_DIP",
+     "drawdown_vs_60d_high": -0.5091,
+     "order_id": "6b1067f7-923d-4f14-9abc-e4ac51dd8f00",
+     "status": "filled",
+     "fees": 0.0
+    },
+    {
+     "symbol": "LRCX",
+     "side": "buy",
+     "shares": 5.447454,
+     "price": 201.395,
+     "reason": "HUGE_DIP",
+     "drawdown_vs_60d_high": -0.4039,
+     "order_id": "6b1067fa-14b2-40a1-a208-80cf86c12979",
+     "status": "filled",
+     "fees": 0.0
+    },
+    {
+     "symbol": "STX",
+     "side": "buy",
+     "shares": 1.486083,
+     "price": 590.765,
+     "reason": "HUGE_DIP",
+     "drawdown_vs_60d_high": -0.3722,
+     "order_id": "6b1067fe-e806-4c36-bbb8-7415ad10e9fc",
+     "status": "filled",
+     "fees": 0.0
+    }
+   ],
+   "total_cost": 3073.3,
+   "buying_power_used": 4394.57,
+   "cash": 4394.57,
+   "total_value_before": 9965.89,
+   "account_type": "limited_margin",
+   "plan_quotes_utc": "2026-12-02T18:46Z",
+   "approved_by_user_utc": "2026-12-02T18:47Z",
+   "unowned_excess": {},
+   "skipped": [],
+   "netted": [],
+   "note": "Scheduled run; plan shown 18:46 UTC, user approved 'Go ahead with the plan' 18:47 UTC; all three reviews clean; all filled. INTC and LRCX capped by the 25% per-trade notional limit. Owner SNDK 62.325972 sh untouched (reported as ORPHANED by plan, expected).",
+   "guardrails": {
+    "verify": "pass",
+    "reconcile": "pass",
+    "freshness": "pass (bars to 2026-12-01, live quotes)",
+    "precommit": "pass"
+   },
+   "risk_state": {
+    "equity_peak": 4394.65,
+    "kill_switch_active": false,
+    "kill_switch_triggered_date": "2026-11-16",
+    "trend_gate_active": false
+   }
   }
  ]
 }
