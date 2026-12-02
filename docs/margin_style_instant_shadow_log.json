@@ -627,6 +627,73 @@
    "shadow_equity": 10783.49,
    "live_broker_total_value_pre_run": null,
    "live_run_found": true
+  },
+  {
+   "date": "2026-12-02",
+   "timestamp": "2026-12-02T19:14:09+00:00",
+   "engine": "origin/main + patch_instant",
+   "cost_bps_estimated": 5.0,
+   "cash_before": 10783.49,
+   "same_run_proceeds_credited": 0,
+   "sells": [],
+   "buys": [
+    {
+     "symbol": "SNDK",
+     "shares": 30.182655,
+     "price": 89.3186,
+     "notional": 2695.87,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.602,
+     "day_return": 0.045,
+     "capped_by_trade_notional_limit": true,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "INTC",
+     "shares": 44.151204,
+     "price": 61.06,
+     "notional": 2695.87,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.5091,
+     "day_return": 0.0564,
+     "capped_by_trade_notional_limit": true,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "LRCX",
+     "shares": 10.693663,
+     "price": 201.68,
+     "notional": 2156.7,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.4039,
+     "day_return": 0.0457,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "STX",
+     "shares": 2.187949,
+     "price": 591.4301,
+     "notional": 1294.02,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.3722,
+     "day_return": 0.0533,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    }
+   ],
+   "realized_estimated": 0.0,
+   "cash_after": 1936.61,
+   "positions": {
+    "SNDK": 30.182655,
+    "INTC": 44.151204,
+    "LRCX": 10.693663,
+    "STX": 2.187949
+   },
+   "shadow_equity_pre_run": 10783.49,
+   "shadow_equity": 10779.07,
+   "live_broker_total_value_pre_run": null,
+   "live_run_found": true
   }
  ]
 }
