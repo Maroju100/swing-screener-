@@ -5136,6 +5136,82 @@
     "kill_switch_triggered_date": "2026-11-16",
     "trend_gate_active": false
    }
+  },
+  {
+   "timestamp": "2026-12-03T19:20:25Z",
+   "date": "2026-12-03",
+   "engine": "v2 + peak reset",
+   "executed": true,
+   "run_completed": true,
+   "orders_placed": [
+    {
+     "symbol": "INTC",
+     "side": "sell",
+     "shares": 4.82169,
+     "price": 61.975,
+     "reason": "PEAK-NET(vs HUGE_DIP)",
+     "order_id": "6b11c089-ec80-4f34-9522-8605dc84b2f5",
+     "status": "filled",
+     "fees": 0.0,
+     "realized_vs_entry": 4.51
+    },
+    {
+     "symbol": "LRCX",
+     "side": "sell",
+     "shares": 1.524024,
+     "price": 209.075,
+     "reason": "PEAK-NET(vs HUGE_DIP)",
+     "order_id": "6b11c08e-ef83-4f4e-a1e9-dc3e237def65",
+     "status": "filled",
+     "fees": 0.0,
+     "realized_vs_entry": 11.7
+    },
+    {
+     "symbol": "STX",
+     "side": "buy",
+     "shares": 0.898854,
+     "price": 583.9538,
+     "reason": "HUGE_DIP",
+     "order_id": "6b11c09f-d348-4b38-80c7-9cd7c018647b",
+     "status": "filled",
+     "fees": 0.0
+    },
+    {
+     "symbol": "MU",
+     "side": "buy",
+     "shares": 0.994026,
+     "price": 757.74,
+     "reason": "NORMAL_DIP",
+     "order_id": "6b11c0f8-2ca2-438f-a34d-bf64b3b9b889",
+     "status": "filled",
+     "fees": 0.0
+    }
+   ],
+   "buying_power_used": 1321.27,
+   "cash": 1321.27,
+   "total_value_before": 10765.22,
+   "account_type": "limited_margin",
+   "plan_quotes_utc": "2026-12-03T19:03Z",
+   "approved_by_user_utc": "2026-12-03T19:13Z",
+   "netted": [
+    "INTC PEAK sell netted vs HUGE_DIP buy",
+    "LRCX PEAK sell netted vs HUGE_DIP buy"
+   ],
+   "unowned_excess": {},
+   "skipped": [],
+   "note": "Scheduled run; positions read needed approval and a worker restart delayed the run to 19:03 UTC. Plan shown, user approved 'Proceed with the plan' 19:13 UTC (10 min after quotes); all four reviews clean; all filled. Owner SNDK untouched.",
+   "guardrails": {
+    "verify": "pass",
+    "reconcile": "pass",
+    "freshness": "pass (bars to 2026-12-02, live quotes)",
+    "precommit": "pass"
+   },
+   "risk_state": {
+    "equity_peak": 4448.57,
+    "kill_switch_active": false,
+    "kill_switch_triggered_date": "2026-11-16",
+    "trend_gate_active": false
+   }
   }
  ]
 }
