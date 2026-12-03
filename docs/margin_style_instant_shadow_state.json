@@ -1,36 +1,49 @@
 {
- "pending_settlement": [],
+ "pending_settlement": [
+  {
+   "amount": 387.53,
+   "settle_date": "2026-12-04",
+   "symbol": "LRCX"
+  }
+ ],
  "open_positions": {
   "SNDK": {
-   "shares": 30.182655,
-   "entry": 89.3186,
-   "peak": 89.3186,
-   "tranches": 1,
+   "shares": 33.256564,
+   "entry": 90.3909,
+   "peak": 100.92,
+   "tranches": 2,
    "opened": "2026-12-02"
   },
   "INTC": {
-   "shares": 44.151204,
-   "entry": 61.06,
-   "peak": 61.06,
-   "tranches": 1,
+   "shares": 45.753902,
+   "entry": 61.0872,
+   "peak": 61.8356,
+   "tranches": 2,
    "opened": "2026-12-02"
   },
   "LRCX": {
-   "shares": 10.693663,
+   "shares": 8.843325,
    "entry": 201.68,
-   "peak": 201.68,
+   "peak": 209.44,
    "tranches": 1,
    "opened": "2026-12-02"
   },
   "STX": {
-   "shares": 2.187949,
-   "entry": 591.4301,
+   "shares": 3.490593,
+   "entry": 590.1426,
    "peak": 591.4301,
-   "tranches": 1,
+   "tranches": 2,
    "opened": "2026-12-02"
+  },
+  "MU": {
+   "shares": 1.440571,
+   "entry": 757.65,
+   "peak": 757.65,
+   "tranches": 1,
+   "opened": "2026-12-03"
   }
  },
- "equity_peak": 10783.49,
+ "equity_peak": 11238.91,
  "kill_switch_active": false,
  "kill_switch_triggered_date": "2026-11-05",
  "trend_gate_active": false,
@@ -40,7 +53,7 @@
   "buys_count": 0,
   "ported_from": "ca55e21 (development branch) on 2026-09-22"
  },
- "shadow_cash": 1936.61,
+ "shadow_cash": 56.12,
  "shadow_started_from": {
   "rev": "c3a77e4~1",
   "cash": 85.15,

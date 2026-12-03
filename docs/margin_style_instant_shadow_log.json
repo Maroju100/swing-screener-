@@ -694,6 +694,82 @@
    "shadow_equity": 10779.07,
    "live_broker_total_value_pre_run": null,
    "live_run_found": true
+  },
+  {
+   "date": "2026-12-03",
+   "timestamp": "2026-12-03T19:21:08+00:00",
+   "engine": "origin/main + patch_instant",
+   "cost_bps_estimated": 5.0,
+   "cash_before": 1936.61,
+   "same_run_proceeds_credited": 387.53,
+   "sells": [
+    {
+     "symbol": "LRCX",
+     "shares": 1.850338,
+     "price": 209.44,
+     "reason": "PEAK-NET(vs HUGE_DIP)",
+     "entry": 201.68
+    }
+   ],
+   "buys": [
+    {
+     "symbol": "SNDK",
+     "shares": 3.073909,
+     "price": 100.92,
+     "notional": 310.22,
+     "reason": "HUGE_DIP-NET(vs PEAK)",
+     "drawdown": -0.6182,
+     "day_return": -0.0405,
+     "capped_by_trade_notional_limit": true,
+     "capped_by_concentration_limit": true
+    },
+    {
+     "symbol": "INTC",
+     "shares": 1.602698,
+     "price": 61.8356,
+     "notional": 99.1,
+     "reason": "HUGE_DIP-NET(vs PEAK)",
+     "drawdown": -0.5251,
+     "day_return": -0.0326,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "STX",
+     "shares": 1.302644,
+     "price": 587.98,
+     "notional": 765.93,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.3894,
+     "day_return": -0.0274,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "MU",
+     "shares": 1.440571,
+     "price": 757.65,
+     "notional": 1091.45,
+     "reason": "NORMAL_DIP",
+     "drawdown": -0.3443,
+     "day_return": -0.0165,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    }
+   ],
+   "realized_estimated": 13.98,
+   "cash_after": 56.12,
+   "positions": {
+    "SNDK": 33.256564,
+    "INTC": 45.753902,
+    "LRCX": 8.843325,
+    "STX": 3.490593,
+    "MU": 1.440571
+   },
+   "shadow_equity_pre_run": 11238.91,
+   "shadow_equity": 11237.58,
+   "live_broker_total_value_pre_run": null,
+   "live_run_found": true
   }
  ]
 }
