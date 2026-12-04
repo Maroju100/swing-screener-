@@ -275,6 +275,24 @@
         <div class="card-sub" style="margin-top:8px; border-left:3px solid var(--warning); padding-left:10px"><strong>Why it is here, and why it is not a signal.</strong> Added 2026-12-04, after SNDK opened 4.4% down, won the whole gap back by 9:00 AM CT (+5.0% from the open while SMH was &minus;0.7% and MU/WDC/STX kept falling), then slipped back before rising into the afternoon. That is one day. The closest idea this project has tested &mdash; the 30-minute signed-ER morning gate (TGT card below) &mdash; came out 5 of 12, and in the Margin-Style replays every check before about 10:30 AM CT lost money. Gaps that fill early often give it back. Volume versus a normal morning is not shown: this page only loads today's bars. Informational only &mdash; it places no orders, and SNDK in the real account is the owner's holding, outside the live system.</div>
       </div>
 
+      <div class="card" id="bsDayCard">
+        <div class="card-hd">
+          <div>
+            <div class="card-title">Buy / sell volume since the open &mdash; 1-minute bars</div>
+            <div class="card-sub">Top: price since the open &middot; middle: each minute's volume, up = buying, down = selling &middot; bottom: running total of buying minus selling &middot; dashed line = 30 minutes after the open</div>
+          </div>
+          <label class="card-sub" style="display:flex; align-items:center; gap:6px">Show
+            <select id="bsDaySym" style="font:inherit; font-size:12px; padding:3px 6px; border:1px solid var(--border); border-radius:6px; background:var(--surface-1); color:var(--text-primary)"></select>
+          </label>
+        </div>
+        <div id="bsDaySummary" style="margin-bottom:8px"></div>
+        <div class="chart-wrap" id="bsDayWrap">
+          <svg class="chart" id="bsDaySvg" viewBox="0 0 900 470" preserveAspectRatio="none"></svg>
+          <div class="tooltip" id="tooltipBsDay"></div>
+        </div>
+        <div class="card-sub" style="margin-top:8px"><strong>How it is counted:</strong> Robinhood's bars carry no trade-by-trade data, so each minute's whole volume goes to one side &mdash; buying if that minute closed higher than the minute before, selling if lower, neither if unchanged (the "tick rule"). It is a rough read of pressure, not a count of who initiated trades: every share bought was also sold. "Basket" adds up dollar volume across the 8 semis, because share counts are not comparable between a $60 and a $700 stock. Informational only &mdash; not tested as a signal.</div>
+      </div>
+
       <div class="card" id="erCard">
         <div class="card-hd">
           <div>
@@ -1285,6 +1303,157 @@ function renderOpeningStrength() {
   if (laggards.length) parts.push(`<span class="badge accel-down" style="font-size:13px">Lagging: ${laggards.join(', ')}</span>`);
   if (!parts.length) parts.push(`<span class="badge flat" style="font-size:13px">No stock is clearly bucking the basket</span>`);
   $('osSummary').innerHTML = parts.join(' ') + ctx;
+}
+
+// ---------- Buy/sell volume since the open, 1-minute bars (tick rule) ----------
+// Added 2026-12-04 at the user's request. Same tick-rule classification as the
+// 30-minute Buy/Sell cards further down, but over the whole session so far and
+// per minute. Read-out only; no trading logic.
+const BSDAY_LS_KEY = 'semisMomentum_bsDaySym';
+const BSDAY_SESSION_MIN = 390; // 9:30-16:00 ET
+let bsDaySel = (() => { try { return localStorage.getItem(BSDAY_LS_KEY) || 'SNDK'; } catch { return 'SNDK'; } })();
+function fmtVolShort(v, dollars) {
+  const a = Math.abs(v), s = v < 0 ? '−' : '';
+  const n = a >= 1e9 ? (a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (a / 1e3).toFixed(0) + 'K' : a.toFixed(0);
+  return dollars ? s + '$' + n : s + n;
+}
+function buildBsDayModel(sel) {
+  const syms = sel === 'BASKET' ? SYMBOLS : [sel];
+  const dollars = sel === 'BASKET';
+  const perT = new Map();
+  for (const sym of syms) {
+    const tb = osTodayBars(sym);
+    if (!tb.length) continue;
+    const open = tb[0].open > 0 ? tb[0].open : tb[0].close;
+    for (let i = 0; i < tb.length; i++) {
+      const b = tb[i];
+      const ref = i === 0 ? open : tb[i - 1].close;
+      const v = dollars ? b.volume * b.close : b.volume;
+      if (!perT.has(b.t)) perT.set(b.t, { buy: 0, sell: 0, flat: 0, pcts: [] });
+      const e = perT.get(b.t);
+      if (b.close > ref) e.buy += v; else if (b.close < ref) e.sell += v; else e.flat += v;
+      e.pcts.push((b.close / open - 1) * 100);
+    }
+  }
+  const times = [...perT.keys()].sort((a, b) => a - b);
+  if (times.length < 2) return null;
+  let cum = 0;
+  const pts = times.map(t => {
+    const e = perT.get(t);
+    cum += e.buy - e.sell;
+    return { t, buy: e.buy, sell: e.sell, flat: e.flat, net: cum, pct: e.pcts.reduce((a, b) => a + b, 0) / e.pcts.length };
+  });
+  return { pts, dollars };
+}
+function renderBsDay() {
+  const selEl = $('bsDaySym');
+  if (selEl && !selEl.options.length) {
+    selEl.innerHTML = ['BASKET', ...SYMBOLS].map(s => `<option value="${s}">${s === 'BASKET' ? 'Basket (all 8, $)' : s}</option>`).join('');
+    if (![...selEl.options].some(o => o.value === bsDaySel)) bsDaySel = 'SNDK';
+    selEl.value = bsDaySel;
+    selEl.addEventListener('change', () => {
+      bsDaySel = selEl.value;
+      try { localStorage.setItem(BSDAY_LS_KEY, bsDaySel); } catch {}
+      renderBsDay();
+    });
+  }
+  const svg = $('bsDaySvg'), tip = $('tooltipBsDay');
+  const m = buildBsDayModel(bsDaySel);
+  if (!m) {
+    svg.innerHTML = '';
+    $('bsDaySummary').innerHTML = `<span class="badge flat">Waiting for the open</span> <span style="color:var(--muted); font-size:12.5px">needs at least 2 minutes of today's bars</span>`;
+    return;
+  }
+  const { pts, dollars } = m;
+  const W = 900, PL = 58, PR = 12, PW = W - PL - PR;
+  const P1 = { top: 18, h: 92 }, P2 = { top: 136, h: 180 }, P3 = { top: 344, h: 92 };
+  const t0 = pts[0].t, tEnd = Math.max(pts[pts.length - 1].t, t0 + (BSDAY_SESSION_MIN - 1) * 60000);
+  const xOf = (t) => PL + (t - t0) / (tEnd - t0) * PW;
+  const barW = Math.max(1, PW / BSDAY_SESSION_MIN * 0.72);
+  const good = goodColor(), bad = criticalColor();
+  const priceCol = bsDaySel === 'BASKET' ? getComputedStyle(root).getPropertyValue('--text-secondary').trim() : cssColor(bsDaySel);
+
+  const rng = (arr) => { let lo = Math.min(0, ...arr), hi = Math.max(0, ...arr); if (hi - lo < 1e-9) { hi += 1; lo -= 1; } const pad = (hi - lo) * 0.08; return [lo - pad, hi + pad]; };
+  const [p1lo, p1hi] = rng(pts.map(p => p.pct));
+  const y1 = (v) => P1.top + (p1hi - v) / (p1hi - p1lo) * P1.h;
+  const maxBar = Math.max(1, ...pts.map(p => Math.max(p.buy, p.sell)));
+  const mid2 = P2.top + P2.h / 2;
+  const y2 = (v) => mid2 - v / maxBar * (P2.h / 2);
+  const [p3lo, p3hi] = rng(pts.map(p => p.net));
+  const y3 = (v) => P3.top + (p3hi - v) / (p3hi - p3lo) * P3.h;
+
+  let g = '';
+  // panel titles
+  g += `<text x="${PL}" y="${P1.top - 6}" class="axis-label">Price since open</text>`;
+  g += `<text x="${PL}" y="${P2.top - 6}" class="axis-label">${dollars ? 'Dollar volume' : 'Shares'} per minute &middot; buying &#9650; / selling &#9660;</text>`;
+  g += `<text x="${PL}" y="${P3.top - 6}" class="axis-label">Running buying &minus; selling</text>`;
+  // panel 1 grid + line
+  g += `<line x1="${PL}" x2="${W - PR}" y1="${y1(0)}" y2="${y1(0)}" class="baseline"/>`;
+  const axisLabels = (vals, yf, fmt) => { const used = []; let out = ''; for (const v of vals) { const y = yf(v); if (used.some(u => Math.abs(u - y) < 10)) continue; used.push(y); out += `<text x="${PL - 6}" y="${y + 3}" text-anchor="end" class="axis-label">${fmt(v)}</text>`; } return out; };
+  g += axisLabels([0, p1hi, p1lo], y1, v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%');
+  g += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + xOf(p.t).toFixed(1) + ',' + y1(p.pct).toFixed(1)).join('')}" fill="none" stroke="${priceCol}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // panel 2 bars
+  g += `<line x1="${PL}" x2="${W - PR}" y1="${mid2}" y2="${mid2}" class="baseline"/>`;
+  g += `<text x="${PL - 6}" y="${P2.top + 4}" text-anchor="end" class="axis-label">${fmtVolShort(maxBar, dollars)}</text>`;
+  g += `<text x="${PL - 6}" y="${mid2 + 3}" text-anchor="end" class="axis-label">0</text>`;
+  g += `<text x="${PL - 6}" y="${P2.top + P2.h}" text-anchor="end" class="axis-label">${fmtVolShort(maxBar, dollars)}</text>`;
+  for (const p of pts) {
+    const x = (xOf(p.t) - barW / 2).toFixed(1);
+    if (p.buy > 0) g += `<rect x="${x}" y="${y2(p.buy).toFixed(1)}" width="${barW.toFixed(2)}" height="${Math.max(0.5, mid2 - y2(p.buy)).toFixed(1)}" fill="${good}"/>`;
+    if (p.sell > 0) g += `<rect x="${x}" y="${mid2}" width="${barW.toFixed(2)}" height="${Math.max(0.5, y2(-p.sell) - mid2).toFixed(1)}" fill="${bad}"/>`;
+  }
+  // panel 3 running net
+  g += `<line x1="${PL}" x2="${W - PR}" y1="${y3(0)}" y2="${y3(0)}" class="baseline"/>`;
+  g += axisLabels([0, p3hi, p3lo], y3, v => v === 0 ? '0' : fmtVolShort(v, dollars));
+  const netPath = pts.map((p, i) => (i ? 'L' : 'M') + xOf(p.t).toFixed(1) + ',' + y3(p.net).toFixed(1)).join('');
+  const lastNet = pts[pts.length - 1].net;
+  g += `<path d="${netPath}" fill="none" stroke="${lastNet >= 0 ? good : bad}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // time axis every 30 min + 30-minute marker
+  for (let k = 0; k <= BSDAY_SESSION_MIN; k += 30) {
+    const t = t0 + k * 60000, x = xOf(t);
+    g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${P1.top}" y2="${P3.top + P3.h}" class="gridline" opacity="0.5"/>`;
+    if (k % 60 === 0 || k === 30) g += `<text x="${x.toFixed(1)}" y="${P3.top + P3.h + 16}" text-anchor="middle" class="axis-label">${fmtTime(t)}</text>`;
+  }
+  const x30 = xOf(t0 + 30 * 60000).toFixed(1);
+  g += `<line x1="${x30}" x2="${x30}" y1="${P1.top}" y2="${P3.top + P3.h}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 3"/>`;
+  // hover layer
+  g += `<line id="bsDayCross" x1="0" x2="0" y1="${P1.top}" y2="${P3.top + P3.h}" class="crosshair"/>`;
+  g += `<rect id="bsDayHit" x="${PL}" y="${P1.top}" width="${PW}" height="${P3.top + P3.h - P1.top}" class="hover-capture"/>`;
+  svg.innerHTML = g;
+
+  const hit = svg.querySelector('#bsDayHit'), cross = svg.querySelector('#bsDayCross');
+  const wrap = $('bsDayWrap');
+  const onMove = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const vx = (ev.clientX - r.left) / r.width * W;
+    const tAt = t0 + (vx - PL) / PW * (tEnd - t0);
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(p.t - tAt) < Math.abs(best.t - tAt)) best = p;
+    const bx = xOf(best.t);
+    cross.setAttribute('x1', bx); cross.setAttribute('x2', bx); cross.style.opacity = 1;
+    tip.innerHTML = `<div class="tooltip-time">${fmtTime(best.t)}</div>
+      <div class="tooltip-row"><span class="sym">Price since open</span><span class="val">${(best.pct >= 0 ? '+' : '') + best.pct.toFixed(2)}%</span></div>
+      <div class="tooltip-row"><span class="swatch" style="background:${good}"></span><span class="sym">Buying</span><span class="val">${fmtVolShort(best.buy, dollars)}</span></div>
+      <div class="tooltip-row"><span class="swatch" style="background:${bad}"></span><span class="sym">Selling</span><span class="val">${fmtVolShort(best.sell, dollars)}</span></div>
+      <div class="tooltip-row"><span class="sym">Running net</span><span class="val">${fmtVolShort(best.net, dollars)}</span></div>`;
+    const wr = wrap.getBoundingClientRect();
+    tip.style.left = Math.min(Math.max(ev.clientX - wr.left, 90), wr.width - 90) + 'px';
+    tip.style.top = (ev.clientY - wr.top) + 'px';
+    tip.classList.add('show');
+  };
+  hit.addEventListener('mousemove', onMove);
+  hit.addEventListener('mouseleave', () => { cross.style.opacity = 0; tip.classList.remove('show'); });
+
+  // summary
+  const tot = pts.reduce((a, p) => ({ buy: a.buy + p.buy, sell: a.sell + p.sell }), { buy: 0, sell: 0 });
+  const share = tot.buy + tot.sell > 0 ? tot.buy / (tot.buy + tot.sell) * 100 : null;
+  const cutoff = pts[pts.length - 1].t - 30 * 60000;
+  const recent = pts.filter(p => p.t > cutoff).reduce((a, p) => a + p.buy - p.sell, 0);
+  const first30 = pts.filter(p => p.t < t0 + 30 * 60000).reduce((a, p) => a + p.buy - p.sell, 0);
+  const label = bsDaySel === 'BASKET' ? 'Basket' : bsDaySel;
+  const colr = (v) => `<span class="num" style="color:${v >= 0 ? 'var(--good)' : 'var(--critical)'}">${v >= 0 ? '+' : ''}${fmtVolShort(v, dollars)}</span>`;
+  $('bsDaySummary').innerHTML = `<span style="font-weight:600">${label}</span>
+    <span style="color:var(--muted); font-size:12.5px; margin-left:6px">buying ${share === null ? '&mdash;' : share.toFixed(0) + '%'} of counted volume &middot; net since open ${colr(lastNet)} &middot; first 30 min ${colr(first30)} &middot; last 30 min ${colr(recent)}</span>`;
 }
 
 // ---------- Signed Efficiency Ratio: the Trend-Gated Trail (TGT) gate ----------
@@ -3665,6 +3834,7 @@ function renderAll() {
   $('emptyState').style.display = 'none';
   renderMarketRegime();
   try { renderOpeningStrength(); } catch (e) { $('osSummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
+  try { renderBsDay(); } catch (e) { $('bsDaySummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
   renderEfficiencyRatio();
   renderSignedEfficiencyRatio();
   renderGoodDaySignal();
