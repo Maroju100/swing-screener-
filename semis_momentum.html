@@ -254,6 +254,27 @@
     <div class="empty" id="emptyState" style="display:none"></div>
 
     <div id="mainContent" style="display:none">
+      <div class="card" id="openStrengthCard">
+        <div class="card-hd">
+          <div>
+            <div class="card-title">Opening strength &mdash; who is bucking the basket? <span class="badge experimental">Experimental &middot; not validated</span></div>
+            <div class="card-sub">All 8 semis &middot; each stock's move since today's open compared with the other seven and with SPY &middot; sorted strongest first &middot; the 30-minute column freezes the first half hour</div>
+          </div>
+        </div>
+        <div id="osSummary" style="margin-bottom:10px"></div>
+        <div class="table-scroll">
+          <table style="min-width:760px">
+            <thead><tr>
+              <th style="text-align:left">Symbol</th><th>Open vs prior close</th><th style="text-align:left">Opening gap</th>
+              <th>vs basket @30m</th><th>Since open</th><th>vs basket</th><th>vs SPY</th><th>vs VWAP</th><th>Steadiness</th><th style="text-align:left">Read</th>
+            </tr></thead>
+            <tbody id="osBody"></tbody>
+          </table>
+        </div>
+        <div class="card-sub" style="margin-top:10px"><strong>Reading it:</strong> "vs basket" is the stock's change since the open minus the average of the other seven, in percentage points. "Opening gap" shows how much of a gap-down has been won back (100% = back to yesterday's close) or how much of a gap-up is still held. "Steadiness" is the signed efficiency ratio since the open: near +1 = rising in a straight line, near &minus;1 = falling in a straight line, near 0 = chop. <strong>Leader</strong> = at least 2 points ahead of the basket, up since the open and above VWAP; <strong>Laggard</strong> is the mirror image.</div>
+        <div class="card-sub" style="margin-top:8px; border-left:3px solid var(--warning); padding-left:10px"><strong>Why it is here, and why it is not a signal.</strong> Added 2026-12-04, after SNDK opened 4.4% down, won the whole gap back by 9:00 AM CT (+5.0% from the open while SMH was &minus;0.7% and MU/WDC/STX kept falling), then slipped back before rising into the afternoon. That is one day. The closest idea this project has tested &mdash; the 30-minute signed-ER morning gate (TGT card below) &mdash; came out 5 of 12, and in the Margin-Style replays every check before about 10:30 AM CT lost money. Gaps that fill early often give it back. Volume versus a normal morning is not shown: this page only loads today's bars. Informational only &mdash; it places no orders, and SNDK in the real account is the owner's holding, outside the live system.</div>
+      </div>
+
       <div class="card" id="erCard">
         <div class="card-hd">
           <div>
@@ -1145,6 +1166,127 @@ function renderEfficiencyRatio() {
     : `<span class="badge ${status.cls}" style="font-size:13px">${status.label}</span> <span class="num" style="margin-left:8px">basket avg ER ${basketEr.toFixed(3)}</span> <span style="color:var(--muted); font-size:12.5px; margin-left:6px">(first ${summaryWindow} min, historical median ~0.24)</span>`;
 }
 
+// ---------- Opening strength: who is bucking the basket (experimental) ----------
+// Added 2026-12-04 at the user's request after SNDK won back its whole
+// opening gap in 30 minutes while the rest of the basket kept falling. Pure
+// read-out of today's 1-min bars + live quotes already on this page; no new
+// fetch, no trading logic. NOT validated (see the card's own note).
+const OS_SNAPSHOT_MIN = 30;   // freeze the "first half hour" column here
+const OS_LEADER_PP = 2.0;     // points ahead of the basket to be called a Leader
+const OS_GAP_MIN_PCT = 0.3;   // smaller opening moves are treated as "no gap"
+function osTodayBars(sym) {
+  const bars = state.bars[sym];
+  if (!bars || !bars.length) return [];
+  const todayStr = new Date().toISOString().slice(0, 10);
+  return bars.filter(b => new Date(b.t).toISOString().slice(0, 10) === todayStr);
+}
+function osSigned(v, digits, suffix) {
+  if (v === null || !isFinite(v)) return '<span style="color:var(--muted)">&mdash;</span>';
+  if (Math.abs(v) < 0.5 * Math.pow(10, -digits)) v = 0; // no "-0.0"
+  const col = v > 0 ? 'var(--good)' : (v < 0 ? 'var(--critical)' : 'var(--text-secondary)');
+  return `<span style="color:${col}">${v >= 0 ? '+' : ''}${v.toFixed(digits)}${suffix}</span>`;
+}
+function computeOpeningStrength() {
+  const per = {};
+  for (const sym of FETCH_SYMBOLS) {
+    const tb = osTodayBars(sym);
+    if (tb.length < 2) continue;
+    const open = tb[0].open;
+    if (!(open > 0)) continue;
+    const q = state.quotes[sym];
+    const lastBar = tb[tb.length - 1];
+    const now = (q && q.ts && q.ts >= lastBar.t) ? q.last : lastBar.close;
+    const t0 = tb[0].t;
+    const snapComplete = (lastBar.t - t0) >= (OS_SNAPSHOT_MIN - 1) * 60000;
+    let snapIdx = -1;
+    for (let i = 0; i < tb.length && tb[i].t - t0 < OS_SNAPSHOT_MIN * 60000; i++) snapIdx = i;
+    const closes = tb.map(b => b.close);
+    let path = 0;
+    for (let i = 1; i < closes.length; i++) path += Math.abs(closes[i] - closes[i - 1]);
+    const vw = dayAnchoredVwapSeries(tb);
+    const vwNow = vw[vw.length - 1];
+    per[sym] = {
+      open, now, t0,
+      prev: q && q.prevClose > 0 ? q.prevClose : null,
+      since: (now / open - 1) * 100,
+      since30: snapIdx >= 0 ? (tb[snapIdx].close / open - 1) * 100 : null,
+      snapComplete,
+      steady: path > 0 ? (closes[closes.length - 1] - closes[0]) / path : null,
+      vwapPct: vwNow > 0 ? (now / vwNow - 1) * 100 : null,
+    };
+  }
+  const semis = SYMBOLS.filter(s => per[s]);
+  const othersAvg = (sym, key) => {
+    const vals = semis.filter(s => s !== sym && per[s][key] !== null).map(s => per[s][key]);
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  };
+  const rows = semis.map(sym => {
+    const p = per[sym];
+    const oAvg = othersAvg(sym, 'since');
+    const oAvg30 = othersAvg(sym, 'since30');
+    const vsBasket = oAvg === null ? null : p.since - oAvg;
+    const vsBasket30 = (p.since30 === null || oAvg30 === null) ? null : p.since30 - oAvg30;
+    const bench = per[BENCH_SYM];
+    const vsSpy = bench ? p.since - bench.since : null;
+    const gapPct = p.prev ? (p.open / p.prev - 1) * 100 : null;
+    let gap = { kind: 'none', pct: null };
+    if (gapPct !== null && gapPct <= -OS_GAP_MIN_PCT) gap = { kind: 'down', pct: (p.now - p.open) / (p.prev - p.open) * 100 };
+    else if (gapPct !== null && gapPct >= OS_GAP_MIN_PCT) gap = { kind: 'up', pct: (p.now - p.prev) / (p.open - p.prev) * 100 };
+    let read = 'none';
+    if (vsBasket !== null && p.vwapPct !== null) {
+      if (vsBasket >= OS_LEADER_PP && p.since > 0 && p.vwapPct > 0) read = 'leader';
+      else if (vsBasket <= -OS_LEADER_PP && p.since < 0 && p.vwapPct < 0) read = 'laggard';
+    }
+    return { sym, ...p, gapPct, gap, vsBasket, vsBasket30, vsSpy, read };
+  });
+  rows.sort((a, b) => (b.vsBasket ?? -Infinity) - (a.vsBasket ?? -Infinity));
+  const basketSince = semis.length ? semis.reduce((s, k) => s + per[k].since, 0) / semis.length : null;
+  return { rows, basketSince, spySince: per[BENCH_SYM] ? per[BENCH_SYM].since : null,
+           snapComplete: rows.some(r => r.snapComplete) };
+}
+function renderOpeningStrength() {
+  const m = computeOpeningStrength();
+  if (!m.rows.length) {
+    $('osSummary').innerHTML = `<span class="badge flat">Waiting for the open</span> <span style="color:var(--muted); font-size:12.5px">needs at least 2 minutes of today's bars</span>`;
+    $('osBody').innerHTML = '';
+    return;
+  }
+  $('osBody').innerHTML = m.rows.map(r => {
+    let gapCell = '<span style="color:var(--muted)">no gap</span>';
+    if (r.gap.kind === 'down') gapCell = r.gap.pct >= 100
+      ? `<span class="badge up">Gap filled</span>`
+      : `<span class="num">${Math.max(0, r.gap.pct).toFixed(0)}% won back</span>`;
+    else if (r.gap.kind === 'up') gapCell = r.gap.pct <= 0
+      ? `<span class="badge down">Gap-up faded</span>`
+      : `<span class="num">gap-up, ${Math.min(100, r.gap.pct).toFixed(0)}% held</span>`;
+    const readCell = r.read === 'leader' ? '<span class="badge accel-up">&#9650; Leader</span>'
+      : r.read === 'laggard' ? '<span class="badge accel-down">&#9660; Laggard</span>'
+      : '<span style="color:var(--muted)">&mdash;</span>';
+    const snap30 = r.vsBasket30 === null ? '<span style="color:var(--muted)">&mdash;</span>'
+      : osSigned(r.vsBasket30, 1, ' pp') + (r.snapComplete ? '' : ' <span style="color:var(--muted)">(so far)</span>');
+    return `<tr>
+      <td style="text-align:left"><span class="sym-cell"><span class="sym-swatch" style="background:${cssColor(r.sym)}"></span>${r.sym}</span></td>
+      <td class="num">${osSigned(r.gapPct, 1, '%')}</td>
+      <td style="text-align:left">${gapCell}</td>
+      <td class="num">${snap30}</td>
+      <td class="num">${osSigned(r.since, 1, '%')}</td>
+      <td class="num" style="font-weight:700">${osSigned(r.vsBasket, 1, ' pp')}</td>
+      <td class="num">${osSigned(r.vsSpy, 1, ' pp')}</td>
+      <td class="num">${osSigned(r.vwapPct, 1, '%')}</td>
+      <td class="num">${r.steady === null ? '&mdash;' : (r.steady >= 0 ? '+' : '') + r.steady.toFixed(2)}</td>
+      <td style="text-align:left">${readCell}</td>
+    </tr>`;
+  }).join('');
+  const leaders = m.rows.filter(r => r.read === 'leader').map(r => r.sym);
+  const laggards = m.rows.filter(r => r.read === 'laggard').map(r => r.sym);
+  const ctx = `<span style="color:var(--muted); font-size:12.5px; margin-left:8px">basket ${osSigned(m.basketSince, 1, '%')} since open &middot; SPY ${osSigned(m.spySince, 1, '%')}</span>`;
+  const parts = [];
+  if (leaders.length) parts.push(`<span class="badge accel-up" style="font-size:13px">Leading: ${leaders.join(', ')}</span>`);
+  if (laggards.length) parts.push(`<span class="badge accel-down" style="font-size:13px">Lagging: ${laggards.join(', ')}</span>`);
+  if (!parts.length) parts.push(`<span class="badge flat" style="font-size:13px">No stock is clearly bucking the basket</span>`);
+  $('osSummary').innerHTML = parts.join(' ') + ctx;
+}
+
 // ---------- Signed Efficiency Ratio: the Trend-Gated Trail (TGT) gate ----------
 // Same net-move / total-distance-traveled ratio as efficiencyRatio() above,
 // but the numerator keeps its sign instead of taking Math.abs() - this is
@@ -1315,6 +1457,9 @@ function renderGoodDaySignal() {
 // it is roughly 44% of the gross edge.
 const V3_SETTINGS = { rsRequired: true, costBps: 2.5 };
 
+// Bar times are epoch ms (see ingestBars), not ISO strings: the RS code below
+// called .slice() on them, which threw and stopped renderAll on every refresh.
+const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
 let _benchCache = { key: null, map: null };
 function benchReturnByT() {
   const bb = state.bars[BENCH_SYM];
@@ -1324,7 +1469,7 @@ function benchReturnByT() {
   const m = new Map();
   let base = null, curDate = null, last = 0;
   for (const b of bb) {
-    const d = b.t.slice(0, 10);
+    const d = dayKey(b.t);
     if (d !== curDate) { curDate = d; base = b.close; last = 0; }
     if (base) last = b.close / base - 1;
     m.set(b.t, last);
@@ -1348,9 +1493,9 @@ function renderV3FilterBar() {
     const bars = state.bars[sym];
     if (!bars || !bars.length) return '';
     const last = bars[bars.length - 1];
-    const d = last.t.slice(0, 10);
+    const d = dayKey(last.t);
     let base = null;
-    for (let i = bars.length - 1; i >= 0; i--) { if (bars[i].t.slice(0, 10) === d) base = bars[i].close; else break; }
+    for (let i = bars.length - 1; i >= 0; i--) { if (dayKey(bars[i].t) === d) base = bars[i].close; else break; }
     const b = br.get(last.t);
     if (base === null || b === undefined) return '';
     const rs = (last.close / base - 1) - b;
@@ -1395,7 +1540,7 @@ function runV3SignalReplay(bars, gateBlockedDate, config = V3, opts = {}) {
   const dayOpen = [];
   { let cd = null, base = null;
     for (let i = 0; i < bars.length; i++) {
-      const d = bars[i].t.slice(0, 10);
+      const d = dayKey(bars[i].t);
       if (d !== cd) { cd = d; base = bars[i].close; }
       dayOpen[i] = base;
     } }
@@ -3519,6 +3664,7 @@ function renderAll() {
   $('mainContent').style.display = 'block';
   $('emptyState').style.display = 'none';
   renderMarketRegime();
+  try { renderOpeningStrength(); } catch (e) { $('osSummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
   renderEfficiencyRatio();
   renderSignedEfficiencyRatio();
   renderGoodDaySignal();
@@ -3565,7 +3711,7 @@ function ingestQuotes(payload) {
 function ingestBars(payload) {
   const results = payload?.data?.results || [];
   for (const r of results) {
-    const bars = (r.bars || []).filter(b => !b.interpolated).map(b => ({ t: Date.parse(b.begins_at), close: Number(b.close_price), volume: Number(b.volume) || 0, high: Number(b.high_price ?? b.close_price), low: Number(b.low_price ?? b.close_price) }));
+    const bars = (r.bars || []).filter(b => !b.interpolated).map(b => ({ t: Date.parse(b.begins_at), open: Number(b.open_price ?? b.close_price), close: Number(b.close_price), volume: Number(b.volume) || 0, high: Number(b.high_price ?? b.close_price), low: Number(b.low_price ?? b.close_price) }));
     if (bars.length) state.bars[r.symbol] = bars;
   }
 }
