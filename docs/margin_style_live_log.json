@@ -5292,6 +5292,87 @@
         "kill_switch_triggered_date": "2026-11-16",
         "trend_gate_active": false
       }
+    },
+    {
+      "timestamp": "2026-12-07T19:42:40Z",
+      "date": "2026-12-07",
+      "engine": "v2 + peak reset",
+      "executed": true,
+      "run_completed": true,
+      "orders_placed": [
+        {
+          "symbol": "INTC",
+          "side": "buy",
+          "shares": 19.318279,
+          "price": 55.24,
+          "reason": "HUGE_DIP",
+          "order_id": "6b170c1c-723a-4526-b676-4441944f53aa",
+          "status": "filled",
+          "fees": 0.0
+        },
+        {
+          "symbol": "LRCX",
+          "side": "buy",
+          "shares": 5.604244,
+          "price": 190.315,
+          "reason": "HUGE_DIP",
+          "order_id": "6b170c20-9a63-4ebf-be3d-2336a83d1de3",
+          "status": "filled",
+          "fees": 0.0
+        },
+        {
+          "symbol": "STX",
+          "side": "buy",
+          "shares": 1.687055,
+          "price": 506.6995,
+          "reason": "HUGE_DIP",
+          "order_id": "6b170c23-7754-462a-ae34-4010791e5a3e",
+          "status": "filled",
+          "fees": 0.0
+        },
+        {
+          "symbol": "MU",
+          "side": "buy",
+          "shares": 1.592852,
+          "price": 670.3595,
+          "reason": "NORMAL_DIP",
+          "order_id": "6b170c2c-2d37-4ae4-af30-66414c822ba3",
+          "status": "filled",
+          "fees": 0.0
+        }
+      ],
+      "total_cost": 4056.33,
+      "buying_power_used": 4268.08,
+      "cash": 4268.08,
+      "total_value_before": 9908.89,
+      "account_type": "limited_margin",
+      "unsettled_funds": 0.0,
+      "plan_quotes_utc": "2026-12-07T19:38Z",
+      "approved_by_user_utc": "2026-12-07T19:39Z",
+      "first_plan": {
+        "quotes_utc": "2026-12-07T18:47Z",
+        "approved_utc": "2026-12-07T18:48Z",
+        "outcome": "not placed: worker restart interrupted the first review; approval then >30 min past quotes, so re-planned and re-approved"
+      },
+      "circuit_breaker_triggered": false,
+      "plan_total_equity": 4268.08,
+      "drawdown_from_peak_at_plan": -0.0406,
+      "unowned_excess": {},
+      "skipped": [],
+      "netted": [],
+      "note": "Scheduled run fired 18:43 UTC. Four buys into a broad semis sell-off (MU -7.9%, STX -6.8%, INTC -5.6%, LRCX -3.1% vs Friday close). Reviews clean; all filled 19:42 UTC. Owner SNDK untouched.",
+      "guardrails": {
+        "verify": "pass",
+        "reconcile": "pass",
+        "freshness": "pass (bars to 2026-12-04, live quotes)",
+        "precommit": "pass"
+      },
+      "risk_state": {
+        "equity_peak": 4448.57,
+        "kill_switch_active": false,
+        "kill_switch_triggered_date": "2026-11-16",
+        "trend_gate_active": false
+      }
     }
   ]
 }

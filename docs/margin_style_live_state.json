@@ -1,27 +1,35 @@
 {
- "pending_settlement": [
-  {
-   "amount": 790.07,
-   "settle_date": "2026-12-07",
-   "symbol": "INTC"
+ "pending_settlement": [],
+ "open_positions": {
+  "INTC": {
+   "shares": 19.318279,
+   "entry": 55.24,
+   "peak": 55.24,
+   "tranches": 1,
+   "opened": "2026-12-07"
   },
-  {
-   "amount": 784.0,
-   "settle_date": "2026-12-07",
-   "symbol": "LRCX"
+  "LRCX": {
+   "shares": 5.604244,
+   "entry": 190.315,
+   "peak": 190.315,
+   "tranches": 1,
+   "opened": "2026-12-07"
   },
-  {
-   "amount": 1303.03,
-   "settle_date": "2026-12-07",
-   "symbol": "STX"
+  "STX": {
+   "shares": 1.687055,
+   "entry": 506.6995,
+   "peak": 506.6995,
+   "tranches": 1,
+   "opened": "2026-12-07"
   },
-  {
-   "amount": 730.44,
-   "settle_date": "2026-12-07",
-   "symbol": "MU"
+  "MU": {
+   "shares": 1.592852,
+   "entry": 670.3595,
+   "peak": 670.3595,
+   "tranches": 1,
+   "opened": "2026-12-07"
   }
- ],
- "open_positions": {},
+ },
  "equity_peak": 4448.57,
  "kill_switch_active": false,
  "kill_switch_triggered_date": "2026-11-16",
