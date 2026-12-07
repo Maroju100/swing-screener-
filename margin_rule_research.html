@@ -1515,3 +1515,915 @@ if (window.matchMedia) {
   if (mq.addEventListener) mq.addEventListener('change', drawAll);
 }
 </script>
+<style>
+/* colour tokens for the embedded section #msMonthly */
+#msMonthly{
+    --ground: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --ink: #11151c;
+    --ink-2: #5a6372;
+    --ink-3: #868f9e;
+    --rule: #dde2e9;
+    --rule-strong: #c3cbd6;
+    --accent: #2f5d8a;
+    --on-accent: #ffffff;
+    --gain: #16704a;
+    --loss: #a93429;
+    --warn-bg: #fbf1ec;
+    --warn-edge: #a9552e;
+    --warn-ink: #6d3418;
+    --chip-bg: #e6ecf3;
+    --chip-ink: #2f5d8a;
+  }
+@media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) #msMonthly{
+      --ground: #101319;
+      --surface: #191e26;
+      --surface-2: #212833;
+      --ink: #e9edf3;
+      --ink-2: #9aa4b3;
+      --ink-3: #757f8e;
+      --rule: #2a323d;
+      --rule-strong: #3a4450;
+      --accent: #78aadd;
+      --on-accent: #0f1319;
+      --gain: #52c08a;
+      --loss: #e8786c;
+      --warn-bg: #2a1c16;
+      --warn-edge: #c46a3c;
+      --warn-ink: #f0cdb8;
+      --chip-bg: #24303d;
+      --chip-ink: #9cc4ea;
+    }
+  }
+:root[data-theme="dark"] #msMonthly{
+    --ground: #101319;
+    --surface: #191e26;
+    --surface-2: #212833;
+    --ink: #e9edf3;
+    --ink-2: #9aa4b3;
+    --ink-3: #757f8e;
+    --rule: #2a323d;
+    --rule-strong: #3a4450;
+    --accent: #78aadd;
+    --on-accent: #0f1319;
+    --gain: #52c08a;
+    --loss: #e8786c;
+    --warn-bg: #2a1c16;
+    --warn-edge: #c46a3c;
+    --warn-ink: #f0cdb8;
+    --chip-bg: #24303d;
+    --chip-ink: #9cc4ea;
+  }
+</style>
+<section id="msMonthly-wrap">
+<div style="max-width:1100px;margin:48px auto 0;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font:15px/1.5 system-ui,sans-serif"><h2 style="margin:0 0 4px">Merged from other pages</h2><p style="margin:0;opacity:.75">These two reports used to be separate pages. They were merged here on Dec 7, 2026 so every Margin-Style result is on one page; their content is unchanged.</p></div>
+<div id="msMonthly"></div>
+<template id="msMonthlyTpl"><style>
+*{ box-sizing: border-box; }
+:host{display:block;margin-top:28px;border-top:1px solid var(--rule, #ddd);
+    margin: 0;
+    padding-block: 40px 64px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+.wrap{ max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+/* ---- masthead ---- */
+  .masthead{ display: flex; flex-direction: column; gap: 14px; }
+.kicker{
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 11px; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+  }
+.chip{
+    background: var(--chip-bg); color: var(--chip-ink);
+    padding: 3px 9px; border-radius: 3px; letter-spacing: .09em;
+  }
+h1{
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: clamp(30px, 5.2vw, 44px);
+    line-height: 1.12; font-weight: 700; margin: 0;
+    letter-spacing: -0.015em; text-wrap: balance;
+  }
+.standfirst{
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 18px; line-height: 1.55; color: var(--ink-2);
+    max-width: 62ch; margin: 0;
+  }
+.facts{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+  }
+.fact{ background: var(--surface); padding: 13px 15px; }
+.fact dt{
+    font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; margin: 0 0 4px;
+  }
+.fact dd{
+    margin: 0; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+/* ---- correction ---- */
+  .correction{
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-edge);
+    border-left-width: 4px;
+    border-radius: 4px;
+    padding: 20px 22px;
+    color: var(--warn-ink);
+  }
+.correction h2{
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    margin: 0 0 10px; font-weight: 600;
+  }
+.correction > p{ margin: 0 0 14px; max-width: 70ch; }
+.fixlist{ margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.fixlist li{
+    display: grid; grid-template-columns: 22px 1fr; gap: 10px;
+    font-size: 14px; line-height: 1.5;
+  }
+.fixlist .n{
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+    opacity: .7; padding-top: 2px;
+  }
+.was{ text-decoration: line-through; opacity: .72; }
+code, .mono{ font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .91em; }
+/* ---- sections ---- */
+  section > h2{
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 23px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em;
+  }
+.sec-note{ margin: 0 0 18px; color: var(--ink-2); font-size: 14px; max-width: 68ch; }
+.basis-bar{
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+.basis-label{
+    font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+  }
+.toggle{ display: flex; border: 1px solid var(--rule-strong); border-radius: 4px; overflow: hidden; }
+.toggle button{
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border: 0; background: var(--surface); color: var(--ink-2);
+    cursor: pointer; transition: background .12s, color .12s;
+  }
+.toggle button + button{ border-left: 1px solid var(--rule-strong); }
+.toggle button[aria-pressed="true"]{ background: var(--accent); color: var(--on-accent); }
+.toggle button:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.basis-hint{ font-size: 13px; color: var(--ink-3); }
+.table-scroll{ overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+table{ width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
+thead th{
+    text-align: right; padding: 11px 10px; background: var(--surface-2);
+    font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--ink-2); font-weight: 600; white-space: nowrap;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+thead th:first-child{ text-align: left; }
+tbody td{
+    padding: 10px 10px; text-align: right; border-bottom: 1px solid var(--rule);
+    font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+tbody td:first-child{
+    text-align: left; font-family: "IBM Plex Sans", sans-serif; font-weight: 500;
+  }
+tbody tr:last-child td{ border-bottom: 0; }
+tfoot td{
+    padding: 12px 10px; text-align: right; background: var(--surface-2);
+    font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums;
+    font-weight: 600; border-top: 1px solid var(--rule-strong); white-space: nowrap;
+  }
+tfoot td:first-child{ text-align: left; font-family: "IBM Plex Sans", sans-serif; letter-spacing: .04em; }
+.pos{ color: var(--gain); }
+.neg{ color: var(--loss); }
+.dim{ color: var(--ink-3); }
+/* ---- charts ---- */
+  .charts{ display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+.chart-card{
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; padding: 16px 16px 10px;
+  }
+.chart-card h3{
+    margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--ink);
+  }
+.chart-card p{ margin: 0 0 10px; font-size: 12px; color: var(--ink-3); }
+.chart-card svg{ display: block; width: 100%; height: auto; max-width: 100%; }
+/* ---- reading the table ---- */
+  .cols{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.defn{
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent); border-radius: 4px; padding: 15px 17px;
+  }
+.defn h3{
+    margin: 0 0 6px; font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px; font-weight: 600; color: var(--accent);
+  }
+.defn p{ margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.repro{
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
+    padding: 16px 18px;
+  }
+.repro h3{ margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.repro pre{
+    margin: 0 0 10px; padding: 11px 13px; background: var(--surface-2);
+    border-radius: 3px; overflow-x: auto;
+    font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.7;
+    color: var(--ink);
+  }
+.repro p{ margin: 0; font-size: 13px; color: var(--ink-2); }
+footer{
+    border-top: 1px solid var(--rule); padding-top: 18px;
+    font-size: 12.5px; color: var(--ink-3); max-width: 76ch;
+  }
+footer p{ margin: 0 0 8px; }
+footer p:last-child{ margin: 0; }
+@media (max-width: 560px){
+    .correction { padding: 16px 16px; }
+    .fixlist li { grid-template-columns: 18px 1fr; gap: 8px; }
+  }
+@media (prefers-reduced-motion: reduce){
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="chip">Backtest</span>
+      <span>Margin-Style Live &middot; engine 859057e</span>
+    </div>
+    <h1>Margin-Style Monthly Ledger</h1>
+    <p class="standfirst">
+      Month-by-month realized P&amp;L and equity for the 2026 six-month replay, aggregated
+      from the one backtest that reproduces to the cent. Every figure here is measured,
+      not scaled from an assumption.
+    </p>
+    <dl class="facts">
+      <div class="fact"><dt>Window</dt><dd>13 Mar &ndash; 4 Sep 2026</dd></div>
+      <div class="fact"><dt>Trading days</dt><dd>122</dd></div>
+      <div class="fact"><dt>Start capital</dt><dd>$80,000</dd></div>
+      <div class="fact"><dt>Realized</dt><dd class="pos">+$124,080.90</dd></div>
+      <div class="fact"><dt>Realized return</dt><dd class="pos">+155.10%</dd></div>
+      <div class="fact"><dt>Incl. mark-to-market</dt><dd class="pos">+158.42%</dd></div>
+    </dl>
+  </header>
+
+  <div class="correction">
+    <h2>Corrected 22 September 2026</h2>
+    <p>
+      The previous version of this page was wrong in four independent ways, and every
+      dollar figure on it was <strong>exactly 20% low</strong>. If you took numbers off
+      it, replace them with the table below.
+    </p>
+    <ol class="fixlist">
+      <li><span class="n">01</span><span>
+        It was badged <span class="was">REAL MONEY</span>. It is a <strong>backtest</strong> &mdash;
+        a replay of engine <code>859057e</code> over committed historical bars. No money
+        traded on these numbers.
+      </span></li>
+      <li><span class="n">02</span><span>
+        It said the backtest ran on <span class="was">$100,000</span>, scaled by
+        <span class="was">0.30&times;</span>. The run started on <strong>$80,000</strong>
+        ($10,000 per symbol &times; 8 symbols), so the correct scale to a $30k basis is
+        <strong>0.375&times;</strong>. That single error is the whole 20%.
+      </span></li>
+      <li><span class="n">03</span><span>
+        Its headline read <span class="was">+124.08%</span>. That is
+        <strong>$124,080.90</strong> &mdash; the realized P&amp;L in <em>dollars</em> &mdash;
+        printed as a percent. The realized return is <strong>+155.10%</strong>.
+      </span></li>
+      <li><span class="n">04</span><span>
+        It gave the window as <span class="was">6 Mar &ndash; 4 Sep</span>. The engine's
+        first traded day is <strong>13 March</strong>; the replay skips five days of
+        warm-up before it trades.
+      </span></li>
+    </ol>
+  </div>
+
+  <section>
+    <h2>Monthly breakdown</h2>
+    <p class="sec-note">
+      Realized P&amp;L is cash from closed positions. Month-end equity also carries
+      open-position mark-to-market, which is why the two right-hand columns disagree in
+      months that ended holding stock.
+    </p>
+
+    <div class="basis-bar">
+      <span class="basis-label">Capital basis</span>
+      <div class="toggle" role="group" aria-label="Capital basis">
+        <button type="button" id="basis80" aria-pressed="true">$80,000 &mdash; as run</button>
+        <button type="button" id="basis30" aria-pressed="false">$30,000 equivalent</button>
+      </div>
+      <span class="basis-hint" id="basisHint">Dollar figures as the backtest produced them.</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Days</th>
+            <th scope="col">Active</th>
+            <th scope="col">Realized</th>
+            <th scope="col">Share</th>
+            <th scope="col">Best day</th>
+            <th scope="col">Worst day</th>
+            <th scope="col">Equity end</th>
+            <th scope="col">Return</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        <tfoot id="tfoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shape of the run</h2>
+    <p class="sec-note">
+      Four months carried it; one lost money and one was flat. June and July together are
+      58% of the realized total, and July holds both the best and the worst single day.
+    </p>
+    <div class="charts">
+      <div class="chart-card">
+        <h3>Realized P&amp;L by month</h3>
+        <p id="barsUnit">Thousands of dollars, $80,000 basis</p>
+        <svg id="bars" viewBox="0 0 660 290" role="img" aria-labelledby="barsTitle">
+          <title id="barsTitle">Monthly realized profit and loss</title>
+        </svg>
+      </div>
+      <div class="chart-card">
+        <h3>Equity, month by month</h3>
+        <p id="lineUnit">Thousands of dollars, includes mark-to-market</p>
+        <svg id="line" viewBox="0 0 660 290" role="img" aria-labelledby="lineTitle">
+          <title id="lineTitle">Equity at each month end</title>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The two percentage columns are not the same thing</h2>
+    <p class="sec-note">
+      Conflating them is what produced the old page's August row. They answer different
+      questions and combine differently.
+    </p>
+    <div class="cols">
+      <div class="defn">
+        <h3>Share of start &mdash; these add up</h3>
+        <p>
+          Month's realized P&amp;L &divide; $80,000. It is the month's slice of the
+          headline <strong>+155.10%</strong>, so the column sums to it. It is a share,
+          not a rate of return.
+        </p>
+      </div>
+      <div class="defn">
+        <h3>Month return &mdash; this compounds</h3>
+        <p>
+          Equity change over the month &divide; equity at the month's start, including
+          mark-to-market. This is the return on capital actually deployed. Adding these
+          is meaningless; they chain.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reproducing this</h2>
+    <div class="repro">
+      <h3>Two commands, both in the repository</h3>
+      <pre>python3 scripts/margin_style_original_6month_backtest.py
+python3 scripts/margin_style_monthly_breakdown.py</pre>
+      <p>
+        The first prints <span class="mono">$+124,080.90</span> realized and
+        <span class="mono">+158.42%</span> including mark-to-market. The second aggregates
+        it into this table and refuses to emit anything unless both of those anchors
+        reproduce to the cent. Its output is committed at
+        <span class="mono">data/margin_style_monthly_breakdown.json</span>.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <strong>This is a backtest of the strategy, not a record of the account.</strong>
+      For what the real account did, the broker is the only source that is complete &mdash;
+      the run log has known gaps. A separate reconciliation page covers that.
+    </p>
+    <p>
+      The $30,000 basis is a linear rescale of the same run (&times;0.375). Percentages are
+      identical under either basis; only the dollars move. Position sizing at a smaller
+      account would not be exactly proportional in practice, so read the $30k dollars as
+      an equivalent, not a prediction.
+    </p>
+  </footer>
+
+</div>
+</template>
+</section>
+<script>
+// Embedded msMonthly: merged 2026-12-07 from a standalone page; shadow root keeps its styles and ids separate.
+(function(){
+const HOST=document.getElementById('msMonthly'); if(!HOST) return;
+const SR=HOST.attachShadow({mode:'open'});
+SR.appendChild(document.getElementById('msMonthlyTpl').content.cloneNode(true));
+
+(function () {
+  "use strict";
+
+  var START = 80000;
+  var MONTHS = [
+    { m: "March 2026",     s: "Mar", days: 13, traded: 9,  real: -1558.10, share: -1.95, eqEnd: 78441.90,  ret: -1.95, best: ["16 Mar", 2764.44],  worst: ["30 Mar", -6025.30] },
+    { m: "April 2026",     s: "Apr", days: 21, traded: 20, real: 26620.35, share: 33.28, eqEnd: 105914.63, ret: 35.02, best: ["1 Apr", 7575.41],   worst: ["28 Apr", -575.80] },
+    { m: "May 2026",       s: "May", days: 20, traded: 17, real: 20829.68, share: 26.04, eqEnd: 126223.67, ret: 19.17, best: ["6 May", 4835.23],   worst: ["14 May", -1772.36] },
+    { m: "June 2026",      s: "Jun", days: 21, traded: 18, real: 36661.16, share: 45.83, eqEnd: 164395.63, ret: 30.24, best: ["25 Jun", 16352.82], worst: ["9 Jun", -5381.13] },
+    { m: "July 2026",      s: "Jul", days: 22, traded: 16, real: 35631.25, share: 44.54, eqEnd: 199708.02, ret: 21.48, best: ["30 Jul", 17812.28], worst: ["28 Jul", -15544.84] },
+    { m: "August 2026",    s: "Aug", days: 21, traded: 18, real: 657.21,   share: 0.82,  eqEnd: 198931.52, ret: -0.39, best: ["14 Aug", 9722.39],  worst: ["6 Aug", -13595.23] },
+    { m: "September 2026", s: "Sep", days: 4,  traded: 4,  real: 5239.35,  share: 6.55,  eqEnd: 206737.04, ret: 3.92,  best: ["4 Sep", 3908.76],   worst: ["1 Sep", -198.59] }
+  ];
+  var TOTAL = { days: 122, real: 124080.90, share: 155.10, eqEnd: 206737.04, ret: 158.42 };
+
+  var basis = 1;           // 1 => $80,000 as run; 0.375 => $30,000 equivalent
+  try {
+    if (localStorage.getItem("msl.basis") === "30") basis = 0.375;
+  } catch (e) { /* storage unavailable; keep the default */ }
+
+  var NS = "http://www.w3.org/2000/svg";
+  var tbody = SR.getElementById("tbody");
+  var tfoot = SR.getElementById("tfoot");
+  var b80 = SR.getElementById("basis80");
+  var b30 = SR.getElementById("basis30");
+  var hint = SR.getElementById("basisHint");
+  var barsUnit = SR.getElementById("barsUnit");
+  var lineUnit = SR.getElementById("lineUnit");
+
+  function money(v) {
+    var x = v * basis;
+    var sign = x < 0 ? "−" : (x > 0 ? "+" : "");
+    return sign + "$" + Math.abs(x).toLocaleString("en-US", {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+  }
+  function plain(v) {
+    return "$" + (v * basis).toLocaleString("en-US", {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+  }
+  function pct(v) {
+    return (v < 0 ? "−" : "+") + Math.abs(v).toFixed(2) + "%";
+  }
+  function cls(v) { return v < 0 ? "neg" : (v > 0 ? "pos" : "dim"); }
+
+  function cell(row, text, klass) {
+    var td = document.createElement("td");
+    td.textContent = text;
+    if (klass) { td.className = klass; }
+    row.appendChild(td);
+    return td;
+  }
+
+  function renderTable() {
+    tbody.textContent = "";
+    MONTHS.forEach(function (r) {
+      var tr = document.createElement("tr");
+      cell(tr, r.m);
+      cell(tr, String(r.days), "dim");
+      cell(tr, String(r.traded), "dim");
+      cell(tr, money(r.real), cls(r.real));
+      cell(tr, pct(r.share), cls(r.share));
+      cell(tr, r.best[0] + " " + money(r.best[1]), cls(r.best[1]));
+      cell(tr, r.worst[0] + " " + money(r.worst[1]), cls(r.worst[1]));
+      cell(tr, plain(r.eqEnd));
+      cell(tr, pct(r.ret), cls(r.ret));
+      tbody.appendChild(tr);
+    });
+
+    tfoot.textContent = "";
+    var tr = document.createElement("tr");
+    cell(tr, "Six months");
+    cell(tr, String(TOTAL.days));
+    cell(tr, "—", "dim");
+    cell(tr, money(TOTAL.real), "pos");
+    cell(tr, pct(TOTAL.share), "pos");
+    cell(tr, "—", "dim");
+    cell(tr, "—", "dim");
+    cell(tr, plain(TOTAL.eqEnd));
+    cell(tr, pct(TOTAL.ret), "pos");
+    tfoot.appendChild(tr);
+  }
+
+  function ink(name) {
+    return getComputedStyle(HOST).getPropertyValue(name).trim();
+  }
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) { n.setAttribute(k, attrs[k]); }
+    if (text !== undefined) { n.textContent = text; }
+    return n;
+  }
+
+  function niceStep(span, target) {
+    var raw = span / target;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var norm = raw / mag;
+    var step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+    return step * mag;
+  }
+
+  function kLabel(v) {
+    var x = v * basis / 1000;
+    return (x < 0 ? "−" : "") + Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0) + "k";
+  }
+
+  function drawBars() {
+    var svg = SR.getElementById("bars");
+    while (svg.childNodes.length > 1) { svg.removeChild(svg.lastChild); }
+
+    var W = 660, H = 290, L = 62, R = 14, T = 18, B = 46;
+    var innerW = W - L - R, innerH = H - T - B;
+    var vals = MONTHS.map(function (r) { return r.real * basis; });
+    var hi = Math.max.apply(null, vals), lo = Math.min.apply(null, vals);
+    var step = niceStep(hi, 5);
+    var top = Math.ceil(hi / step) * step;
+    // Don't snap the floor to the step grid -- a single small loss would
+    // otherwise buy a whole empty band under the axis.
+    var bot = lo < 0 ? lo * 1.35 : 0;
+    var y = function (v) { return T + innerH * (top - v) / (top - bot); };
+
+    var cRule = ink("--rule"), cInk3 = ink("--ink-3"), cInk2 = ink("--ink-2");
+    var cGain = ink("--gain"), cLoss = ink("--loss");
+
+    for (var v = 0; v <= top + 1e-6; v += step) {
+      var yy = y(v);
+      svg.appendChild(el("line", {
+        x1: L, x2: W - R, y1: yy, y2: yy,
+        stroke: v === 0 ? ink("--rule-strong") : cRule,
+        "stroke-width": v === 0 ? 1.5 : 1
+      }));
+      svg.appendChild(el("text", {
+        x: L - 9, y: yy + 4, "text-anchor": "end",
+        fill: cInk3, "font-size": 11,
+        "font-family": "'IBM Plex Mono', monospace"
+      }, Math.round(v / 1000) + "k"));
+    }
+
+    var slot = innerW / MONTHS.length;
+    var bw = Math.min(46, slot * 0.56);
+    MONTHS.forEach(function (r, i) {
+      var val = r.real * basis;
+      var cx = L + slot * i + slot / 2;
+      var y0 = y(0), y1 = y(val);
+      var isNeg = val < 0;
+      svg.appendChild(el("rect", {
+        x: cx - bw / 2, y: Math.min(y0, y1), width: bw,
+        height: Math.max(2, Math.abs(y1 - y0)), rx: 3,
+        fill: isNeg ? cLoss : cGain
+      }));
+      svg.appendChild(el("text", {
+        x: cx, y: isNeg ? y1 + 15 : y1 - 7, "text-anchor": "middle",
+        fill: isNeg ? cLoss : cGain, "font-size": 11, "font-weight": 600,
+        "font-family": "'IBM Plex Mono', monospace"
+      }, kLabel(r.real)));
+      svg.appendChild(el("text", {
+        x: cx, y: H - 24, "text-anchor": "middle",
+        fill: cInk2, "font-size": 12,
+        "font-family": "'IBM Plex Sans', sans-serif"
+      }, r.s));
+    });
+
+    svg.appendChild(el("text", {
+      x: L, y: H - 6, fill: cInk3, "font-size": 10.5,
+      "font-family": "'IBM Plex Sans', sans-serif",
+      "letter-spacing": "0.06em"
+    }, "REALIZED ONLY — CLOSED POSITIONS"));
+  }
+
+  function drawLine() {
+    var svg = SR.getElementById("line");
+    while (svg.childNodes.length > 1) { svg.removeChild(svg.lastChild); }
+
+    var W = 660, H = 290, L = 62, R = 46, T = 20, B = 46;
+    var innerW = W - L - R, innerH = H - T - B;
+    var pts = [START * basis].concat(MONTHS.map(function (r) { return r.eqEnd * basis; }));
+    var hi = Math.max.apply(null, pts), lo = Math.min.apply(null, pts);
+    var span = hi - lo;
+    var step = niceStep(span, 4);
+    // Frame the series, not the origin: equity never approaches zero here, so
+    // pad by a fraction of its own range instead of snapping out to 0.
+    var top = hi + span * 0.12;
+    var bot = Math.max(0, lo - span * 0.12);
+    var x = function (i) { return L + innerW * i / (pts.length - 1); };
+    var y = function (v) { return T + innerH * (top - v) / (top - bot); };
+
+    var cRule = ink("--rule"), cInk3 = ink("--ink-3"), cInk2 = ink("--ink-2");
+    var cAcc = ink("--accent");
+
+    for (var v = Math.ceil(bot / step) * step; v <= top + 1e-6; v += step) {
+      var yy = y(v);
+      svg.appendChild(el("line", {
+        x1: L, x2: W - R, y1: yy, y2: yy, stroke: cRule, "stroke-width": 1
+      }));
+      svg.appendChild(el("text", {
+        x: L - 9, y: yy + 4, "text-anchor": "end", fill: cInk3, "font-size": 11,
+        "font-family": "'IBM Plex Mono', monospace"
+      }, Math.round(v / 1000) + "k"));
+    }
+
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p).toFixed(1); }).join(" ");
+    var area = d + " L" + x(pts.length - 1).toFixed(1) + " " + y(bot).toFixed(1) +
+               " L" + x(0).toFixed(1) + " " + y(bot).toFixed(1) + " Z";
+    svg.appendChild(el("path", { d: area, fill: cAcc, "fill-opacity": 0.1, stroke: "none" }));
+    svg.appendChild(el("path", { d: d, fill: "none", stroke: cAcc, "stroke-width": 2,
+      "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+    var labels = ["Start", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
+    pts.forEach(function (p, i) {
+      var last = i === pts.length - 1;
+      svg.appendChild(el("circle", {
+        cx: x(i), cy: y(p), r: last ? 5 : 3.5,
+        fill: cAcc, stroke: ink("--surface"), "stroke-width": 2
+      }));
+      svg.appendChild(el("text", {
+        x: x(i), y: H - 24, "text-anchor": "middle", fill: cInk2, "font-size": 11.5,
+        "font-family": "'IBM Plex Sans', sans-serif"
+      }, labels[i]));
+    });
+
+    var endV = pts[pts.length - 1];
+    svg.appendChild(el("text", {
+      x: x(pts.length - 1), y: y(endV) - 12, "text-anchor": "end",
+      fill: cAcc, "font-size": 12, "font-weight": 600,
+      "font-family": "'IBM Plex Mono', monospace"
+    }, Math.round(endV / 1000) + "k"));
+    svg.appendChild(el("text", {
+      x: x(0), y: y(pts[0]) - 12, "text-anchor": "start",
+      fill: cInk3, "font-size": 11,
+      "font-family": "'IBM Plex Mono', monospace"
+    }, Math.round(pts[0] / 1000) + "k"));
+  }
+
+  function renderAll() {
+    var thirty = basis !== 1;
+    b80.setAttribute("aria-pressed", thirty ? "false" : "true");
+    b30.setAttribute("aria-pressed", thirty ? "true" : "false");
+    hint.textContent = thirty
+      ? "Same run rescaled ×0.375. Percentages unchanged."
+      : "Dollar figures as the backtest produced them.";
+    barsUnit.textContent = thirty
+      ? "Thousands of dollars, $30,000 equivalent"
+      : "Thousands of dollars, $80,000 basis";
+    lineUnit.textContent = thirty
+      ? "Thousands of dollars, $30,000 equivalent, includes mark-to-market"
+      : "Thousands of dollars, includes mark-to-market";
+    renderTable();
+    drawBars();
+    drawLine();
+  }
+
+  function setBasis(v) {
+    basis = v;
+    try { localStorage.setItem("msl.basis", v === 1 ? "80" : "30"); } catch (e) { /* ignore */ }
+    renderAll();
+  }
+
+  b80.addEventListener("click", function () { setBasis(1); });
+  b30.addEventListener("click", function () { setBasis(0.375); });
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onTheme = function () { drawBars(); drawLine(); };
+    if (mq.addEventListener) { mq.addEventListener("change", onTheme); }
+    else if (mq.addListener) { mq.addListener(onTheme); }
+  }
+
+  renderAll();
+})();
+
+})();
+</script>
+<style>
+/* colour tokens for the embedded section #msRecon */
+#msRecon{
+    --ground:#f6f7f8; --surface:#ffffff; --sunk:#eef0f2;
+    --ink:#12171c; --ink2:#525f6b; --muted:#828d99; --rule:#dde2e7;
+    --old:#b06a0f; --new:#0a6ea6;
+    --ok:#0f7048; --bad:#a32c2c;
+    --ok-bg:#e4f0ea; --bad-bg:#f8e8e8; --warn-bg:#f3f0e6; --warn-ink:#6f5a1e;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    --serif:"IBM Plex Serif",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) #msRecon{
+    --ground:#0f1215; --surface:#191d21; --sunk:#14181c;
+    --ink:#e9edf1; --ink2:#9aa5b1; --muted:#6f7b87; --rule:#262c33;
+    --old:#c2871f; --new:#3492c6;
+    --ok:#4bab7f; --bad:#e07a7a;
+    --ok-bg:#16251f; --bad-bg:#2a1a1b; --warn-bg:#241f13; --warn-ink:#d8c085;
+  }}
+:root[data-theme="dark"] #msRecon{
+    --ground:#0f1215; --surface:#191d21; --sunk:#14181c;
+    --ink:#e9edf1; --ink2:#9aa5b1; --muted:#6f7b87; --rule:#262c33;
+    --old:#c2871f; --new:#3492c6;
+    --ok:#4bab7f; --bad:#e07a7a;
+    --ok-bg:#16251f; --bad-bg:#2a1a1b; --warn-bg:#241f13; --warn-ink:#d8c085;
+  }
+</style>
+<section id="msRecon-wrap">
+
+<div id="msRecon"></div>
+<template id="msReconTpl"><style>
+*{box-sizing:border-box}
+:host{display:block;margin-top:28px;border-top:1px solid var(--rule, #ddd);background:var(--ground);color:var(--ink);font-family:var(--sans);
+       margin:0;padding-block:40px;padding-left:20px;padding-right:20px;
+       font-size:15px;line-height:1.55}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink2);
+        margin:14px 0 0;max-width:66ch}
+h2{font-size:17px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+section{display:flex;flex-direction:column}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.tile.lift{border-left:3px solid var(--new)}
+.tile.was{border-left:3px solid var(--old)}
+.tl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);margin:0 0 6px}
+.tv{font-family:var(--mono);font-size:25px;font-weight:600;
+      font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ts{font-size:12px;color:var(--ink2);margin-top:5px;line-height:1.45}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--ok)}
+.neg{color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+     color:var(--muted);text-align:right;font-weight:600;padding:0 12px 9px 0;
+     border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th:last-child,td:last-child{text-align:left}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);text-align:right}
+tr:last-child td{border-bottom:none}
+tr.pre td{opacity:.62}
+td.d{color:var(--ink2)}
+.chip{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+        text-transform:uppercase;padding:3px 7px;border-radius:3px;display:inline-block}
+.c-ok{background:var(--ok-bg);color:var(--ok)}
+.c-bad{background:var(--bad-bg);color:var(--bad)}
+.c-warn{background:var(--warn-bg);color:var(--warn-ink)}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.gl{stroke:var(--rule);stroke-width:1}
+.ax{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--ink2)}
+.key{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:2.5px;border-radius:2px;display:inline-block}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.why .card{border-left:3px solid var(--bad)}
+.why h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.why p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.55}
+p.body{font-family:var(--serif);max-width:66ch;color:var(--ink2);margin:0 0 10px}
+code{font-family:var(--mono);font-size:12.5px;background:var(--sunk);
+       border:1px solid var(--rule);border-radius:3px;padding:1px 5px}
+footer{border-top:1px solid var(--rule);padding-top:16px;font-family:var(--mono);
+         font-size:11.5px;color:var(--muted);line-height:1.8}
+</style>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Robinhood 912291820 &middot; reconciled 22 Sep 2026</p>
+    <h1>Agentic-2 P&amp;L Reconciliation</h1>
+    <p class="lede">The dashboard&rsquo;s realized-P&amp;L series was rebuilt from the run log,
+    which records <em>runs</em> rather than trades. Thirteen days never made it in, and the
+    series stopped advancing after 4&nbsp;September. Against the broker&rsquo;s own books it
+    was understating the account by <strong>$1,463.11</strong>.</p>
+  </header>
+
+  <section>
+    <div class="tiles">
+      <div class="tile was">
+        <p class="tl">Old &mdash; from the run log</p>
+        <div class="tv">+$1,211.81</div>
+        <p class="ts">24 days. Last entry 4&nbsp;Sep &mdash; nothing after it.</p>
+      </div>
+      <div class="tile lift">
+        <p class="tl">New &mdash; from the broker</p>
+        <div class="tv">+$2,674.92</div>
+        <p class="ts">37 days, 156 closing trades, through 21&nbsp;Sep.</p>
+      </div>
+      <div class="tile">
+        <p class="tl">Understated by</p>
+        <div class="tv neg">$1,463.11</div>
+        <p class="ts">13 days absent, 22 days off, 2 exact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cumulative realized P&amp;L</h2>
+    <p class="sub">Same axis, same dollars. The old series simply stops.</p>
+    <div class="card">
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--new)"></span>Broker &mdash; actual</span>
+        <span class="key"><span class="sw" style="background:var(--old)"></span>Run log &mdash; what the dashboard drew</span>
+      </div>
+      <svg class="chart" viewBox="0 0 880 300" role="img"
+           aria-label="Cumulative realized P and L: the broker series reaches $2,674.92 by 21 September while the run-log series stops at $1,211.81 on 4 September.">
+        <line class="gl" x1="66" y1="245.9" x2="776" y2="245.9"/><text class="ax" x="56" y="249.9" text-anchor="end">$0</text><line class="gl" x1="66" y1="165.2" x2="776" y2="165.2"/><text class="ax" x="56" y="169.2" text-anchor="end">$1,000</text><line class="gl" x1="66" y1="84.5" x2="776" y2="84.5"/><text class="ax" x="56" y="88.5" text-anchor="end">$2,000</text>
+        <text class="ax" x="66.0" y="278.0" text-anchor="middle">07-02</text><text class="ax" x="184.3" y="278.0" text-anchor="middle">07-31</text><text class="ax" x="302.7" y="278.0" text-anchor="middle">08-10</text><text class="ax" x="421.0" y="278.0" text-anchor="middle">08-18</text><text class="ax" x="539.3" y="278.0" text-anchor="middle">08-28</text><text class="ax" x="657.7" y="278.0" text-anchor="middle">09-08</text><text class="ax" x="776.0" y="278.0" text-anchor="middle">09-21</text>
+        <polyline class="ln" style="stroke:var(--new)" points="66.0,251.0 85.7,248.4 105.4,263.1 125.2,260.1 144.9,259.5 164.6,251.4 184.3,251.5 204.1,250.1 223.8,232.5 243.5,230.8 263.2,230.8 282.9,232.0 302.7,229.1 322.4,229.1 342.1,213.3 361.8,200.1 381.6,196.5 401.3,196.3 421.0,199.7 440.7,198.3 460.4,199.8 480.2,207.8 499.9,194.7 519.6,187.5 539.3,189.6 559.1,189.8 578.8,186.6 598.5,185.4 618.2,182.7 637.9,164.9 657.7,128.4 677.4,129.3 697.1,134.8 716.8,127.1 736.6,110.9 756.3,73.6 776.0,30.1"/>
+        <polyline class="ln" style="stroke:var(--old)" points="66.0,245.9 85.7,245.9 105.4,245.9 125.2,245.9 144.9,245.3 164.6,237.2 184.3,237.2 204.1,235.9 223.8,218.1 243.5,216.5 263.2,216.5 282.9,216.5 302.7,213.5 322.4,213.5 342.1,197.8 361.8,184.4 381.6,180.8 401.3,180.6 421.0,183.3 440.7,181.8 460.4,183.3 480.2,191.4 499.9,178.3 519.6,171.0 539.3,173.2 559.1,173.3 578.8,170.8 598.5,169.0 618.2,166.2 637.9,148.1"/>
+        <circle cx="776.0" cy="30.1" r="4" style="fill:var(--new)"/>
+        <circle cx="637.9" cy="148.1" r="4" style="fill:var(--old)"/>
+        <text class="lbl" style="fill:var(--new)" x="785.0" y="34.1">$2,674.92</text>
+        <text class="lbl" style="fill:var(--old)" x="629.9" y="128.1" text-anchor="end">$1,211.81</text>
+        <text class="ax" x="629.9" y="141.1" text-anchor="end">stops 4 Sep</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the two disagree</h2>
+    <p class="sub">Every day either source records. Rows before 27&nbsp;Jul are dimmed &mdash;
+      the strategy went live that day, so the run log is not expected to hold them.</p>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Run log</th><th>Broker</th><th>Difference</th><th>Status</th></tr></thead>
+        <tbody><tr class=pre><td class="num d">2026-07-02</td><td class="num">&mdash;</td><td class="num">&minus;$63.04</td><td class="num neg">&minus;$63.04</td><td><span class="chip c-bad">absent</span></td></tr><tr class=pre><td class="num d">2026-07-07</td><td class="num">&mdash;</td><td class="num">+$32.33</td><td class="num pos">+$32.33</td><td><span class="chip c-bad">absent</span></td></tr><tr class=pre><td class="num d">2026-07-24</td><td class="num">&mdash;</td><td class="num">&minus;$182.02</td><td class="num neg">&minus;$182.02</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-07-27</td><td class="num">&mdash;</td><td class="num">+$36.21</td><td class="num pos">+$36.21</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-07-28</td><td class="num">+$7.35</td><td class="num">+$7.36</td><td class="num pos">+$0.01</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-07-30</td><td class="num">+$100.61</td><td class="num">+$100.93</td><td class="num pos">+$0.32</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-07-31</td><td class="num">&minus;$0.71</td><td class="num">&minus;$1.02</td><td class="num neg">&minus;$0.31</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-03</td><td class="num">+$16.75</td><td class="num">+$16.81</td><td class="num pos">+$0.06</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-04</td><td class="num">+$220.93</td><td class="num">+$218.94</td><td class="num neg">&minus;$1.99</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-05</td><td class="num">+$19.88</td><td class="num">+$20.57</td><td class="num pos">+$0.69</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-06</td><td class="num">&mdash;</td><td class="num">+$0.06</td><td class="num pos">+$0.06</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-08-07</td><td class="num">&mdash;</td><td class="num">&minus;$14.50</td><td class="num neg">&minus;$14.50</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-08-10</td><td class="num">+$37.32</td><td class="num">+$35.90</td><td class="num neg">&minus;$1.42</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-11</td><td class="num">&minus;$0.08</td><td class="num">&minus;$0.31</td><td class="num neg">&minus;$0.23</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-12</td><td class="num">+$194.25</td><td class="num">+$196.34</td><td class="num pos">+$2.09</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-13</td><td class="num">+$165.52</td><td class="num">+$163.51</td><td class="num neg">&minus;$2.01</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-14</td><td class="num">+$45.56</td><td class="num">+$44.03</td><td class="num neg">&minus;$1.53</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-17</td><td class="num">+$2.42</td><td class="num">+$2.60</td><td class="num pos">+$0.18</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-18</td><td class="num">&minus;$33.86</td><td class="num">&minus;$42.58</td><td class="num neg">&minus;$8.72</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-20</td><td class="num">+$18.09</td><td class="num">+$18.09</td><td class="num ">+$0.00</td><td><span class="chip c-ok">match</span></td></tr><tr><td class="num d">2026-08-21</td><td class="num">&minus;$18.67</td><td class="num">&minus;$18.65</td><td class="num pos">+$0.02</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-24</td><td class="num">&minus;$99.55</td><td class="num">&minus;$99.57</td><td class="num neg">&minus;$0.02</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-26</td><td class="num">+$162.30</td><td class="num">+$162.29</td><td class="num neg">&minus;$0.01</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-27</td><td class="num">+$89.94</td><td class="num">+$89.93</td><td class="num neg">&minus;$0.01</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-28</td><td class="num">&minus;$26.61</td><td class="num">&minus;$26.59</td><td class="num pos">+$0.02</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-08-31</td><td class="num">&minus;$1.72</td><td class="num">&minus;$1.72</td><td class="num ">+$0.00</td><td><span class="chip c-ok">match</span></td></tr><tr><td class="num d">2026-09-01</td><td class="num">+$31.14</td><td class="num">+$39.08</td><td class="num pos">+$7.94</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-09-02</td><td class="num">+$22.69</td><td class="num">+$14.39</td><td class="num neg">&minus;$8.30</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-09-03</td><td class="num">+$34.51</td><td class="num">+$33.48</td><td class="num neg">&minus;$1.03</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-09-04</td><td class="num">+$223.75</td><td class="num">+$220.57</td><td class="num neg">&minus;$3.18</td><td><span class="chip c-warn">differs</span></td></tr><tr><td class="num d">2026-09-08</td><td class="num">&mdash;</td><td class="num">+$452.62</td><td class="num pos">+$452.62</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-09-09</td><td class="num">&mdash;</td><td class="num">&minus;$11.34</td><td class="num neg">&minus;$11.34</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-09-10</td><td class="num">&mdash;</td><td class="num">&minus;$67.64</td><td class="num neg">&minus;$67.64</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-09-16</td><td class="num">&mdash;</td><td class="num">+$95.47</td><td class="num pos">+$95.47</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-09-17</td><td class="num">&mdash;</td><td class="num">+$200.76</td><td class="num pos">+$200.76</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-09-18</td><td class="num">&mdash;</td><td class="num">+$461.92</td><td class="num pos">+$461.92</td><td><span class="chip c-bad">absent</span></td></tr><tr><td class="num d">2026-09-21</td><td class="num">&mdash;</td><td class="num">+$539.71</td><td class="num pos">+$539.71</td><td><span class="chip c-bad">absent</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three defects, not one</h2>
+    <p class="sub">The gap decomposes exactly.</p>
+    <div class="why">
+      <div class="card">
+        <h3>The series stopped</h3>
+        <p>The last day the run log contributed was <strong>4&nbsp;Sep</strong>. Seven trading
+        days after it &mdash; 8, 9, 10, 16, 17, 18 and 21&nbsp;Sep &mdash; never entered the
+        series at all, worth <strong>+$1,671.50</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>One run logged nothing</h3>
+        <p>The 17&nbsp;Sep run placed five real orders and earned <strong>+$200.76</strong>,
+        then committed state without writing a log entry &mdash; the only run of 63 to do so.
+        It is invisible to anything built on the log.</p>
+      </div>
+      <div class="card">
+        <h3>Wrong cost basis</h3>
+        <p>Where both sources have a day they still differ, usually by a dollar or two: the
+        log prices trades against the strategy&rsquo;s own state file, the broker against its
+        actual cost basis. Over 22 days that is <strong>&minus;$208.39</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this changes</h2>
+    <p class="body">The dashboard now takes its daily series straight from
+    <code>get_pnl_trade_history</code> rather than rebuilding it. Realized P&amp;L
+    <strong>from 15&nbsp;September</strong> is <strong>+$1,297.86</strong> over 13 closing
+    trades; the old page showed nothing at all for that window in its chart, and
+    +$546.56 in its trade log.</p>
+    <p class="body">One caveat worth keeping: the broker&rsquo;s history covers the
+    <em>account</em>, not only Margin-Style Live. Excluding the two closing trades clearly
+    outside the strategy &mdash; NVDA on 7&nbsp;Jul, which this system may not trade, and MU
+    on 2&nbsp;Jul, which predates it &mdash; gives <strong>+$2,705.63</strong>. Manual trades
+    the account owner placed are still included, because they closed positions the two
+    shared.</p>
+  </section>
+
+  <footer>
+    Broker source: get_pnl_trade_history(span="all") &middot; 156 trades &middot; sums to
+    $2,674.92, matching get_realized_pnl exactly<br>
+    Committed: data/broker_realized_pnl_912291820_all.csv<br>
+    Reproduce: python3 scripts/rebuild_dashboard_pnl.py --since 2026-09-15
+  </footer>
+</div>
+</template>
+</section>
+<script>
+// Embedded msRecon: merged 2026-12-07 from a standalone page; shadow root keeps its styles and ids separate.
+(function(){
+const HOST=document.getElementById('msRecon'); if(!HOST) return;
+const SR=HOST.attachShadow({mode:'open'});
+SR.appendChild(document.getElementById('msReconTpl').content.cloneNode(true));
+
+})();
+</script>
