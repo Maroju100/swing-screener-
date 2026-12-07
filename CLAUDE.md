@@ -1447,7 +1447,9 @@ switch and schedule the second.
 > 📅 **Monthly decomposition of this same run:**
 > `python3 scripts/margin_style_monthly_breakdown.py` → committed output at
 > `data/margin_style_monthly_breakdown.json`, published as
-> [Margin-Style Monthly Ledger](https://claude.ai/artifact/FHThPEoahS5M2ynj5176Zm).
+> the Monthly Ledger section of [Margin-Style Rule Trials](https://claude.ai/artifact/4H8w99Qw8ZwmSkpMKvf8qp)
+> (merged there 2026-12-07; the standalone page was deleted). Page index:
+> [Margin-Style Dashboards](https://claude.ai/artifact/Jca944bfK2QHGoWmH6Scaz).
 > It aggregates the script above and **refuses to emit anything** unless both
 > anchors reproduce to the cent. June + July are 58% of the realized total;
 > March is the only losing month (−$1,558.10) and August is flat (+$657.21).
