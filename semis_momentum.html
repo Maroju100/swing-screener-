@@ -1,8 +1,30 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Buying-pressure study (shadow root) colour tokens */
+#bpHost{
+  --bg:#f4f6f9; --panel:#ffffff; --fg:#141922; --muted:#5b6474; --faint:#8a93a3; --grid:#e4e8ef; --line:#d5dbe5;
+  --price:#257de0; --vwap:#f47230; --band:rgba(244,114,48,.12);
+  --buy:#00a37f; --sell:#e0484a; --rsi:#6a4ce2; --mfi:#d94f8a; --neutral:#8a93a3;
+  --good-bg:#e3f5ef; --good-fg:#0b6b53; --warn-bg:#fdf1e2; --warn-fg:#9a5200; --bad-bg:#fde8e8; --bad-fg:#a32a2b; --info-bg:#eceff4; --info-fg:#3d4655;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #bpHost{
+  --bg:#0e1116; --panel:#161a21; --fg:#e7ebf1; --muted:#9aa3b2; --faint:#6f7888; --grid:#252b35; --line:#2f3642;
+  --price:#4a9af0; --vwap:#f0823f; --band:rgba(240,130,63,.14);
+  --buy:#14b892; --sell:#ef6667; --rsi:#a395f2; --mfi:#ea6aa0; --neutral:#6f7888;
+  --good-bg:#0f2e27; --good-fg:#5fd8b4; --warn-bg:#33240f; --warn-fg:#f2b366; --bad-bg:#371a1b; --bad-fg:#f59a9a; --info-bg:#212732; --info-fg:#b9c1cd;
+  color-scheme:dark}}
+:root[data-theme="dark"] #bpHost{
+  --bg:#0e1116; --panel:#161a21; --fg:#e7ebf1; --muted:#9aa3b2; --faint:#6f7888; --grid:#252b35; --line:#2f3642;
+  --price:#4a9af0; --vwap:#f0823f; --band:rgba(240,130,63,.14);
+  --buy:#14b892; --sell:#ef6667; --rsi:#a395f2; --mfi:#ea6aa0; --neutral:#6f7888;
+  --good-bg:#0f2e27; --good-fg:#5fd8b4; --warn-bg:#33240f; --warn-fg:#f2b366; --bad-bg:#371a1b; --bad-fg:#f59a9a; --info-bg:#212732; --info-fg:#b9c1cd;
+  color-scheme:dark}
+*{box-sizing:border-box}
+</style></head><body>
 <title>Semis Momentum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@600;700&display=swap">
 <style>
   .viz-root {
     color-scheme: light;
@@ -964,6 +986,219 @@
 </div>
 
 </template>
+
+    <div id="bpHost"></div>
+    <template id="bpTpl"><style>
+:host{display:block;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4.4vw,38px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.quote{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.quote .px{font-family:var(--mono);font-size:30px;font-weight:600}
+.chg{font-family:var(--mono);font-size:15px;font-weight:600;padding:2px 8px;border-radius:4px}
+.chg.up{background:var(--good-bg);color:var(--good-fg)} .chg.dn{background:var(--bad-bg);color:var(--bad-fg)}
+.sub{color:var(--muted);font-size:13.5px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);flex-wrap:wrap}
+.seg button{font:500 13px var(--mono);color:var(--muted);background:transparent;border:0;padding:6px 10px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.seg button:focus-visible,input:focus-visible{outline:2px solid var(--price);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px}
+@media (max-width:780px){.read{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:flex;flex-direction:column;gap:10px}
+.verdict .label{font-family:var(--display);font-size:22px;font-weight:800;line-height:1.2}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;width:max-content}
+.pill.good{background:var(--good-bg);color:var(--good-fg)} .pill.warn{background:var(--warn-bg);color:var(--warn-fg)} .pill.bad{background:var(--bad-bg);color:var(--bad-fg)} .pill.info{background:var(--info-bg);color:var(--info-fg)}
+.signals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.signals li{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--grid)}
+.signals li:last-child{border-bottom:0;padding-bottom:0}
+.signals .what{font-size:14px}
+.signals .what b{font-weight:600}
+.signals .val{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+@media (max-width:480px){.signals li{grid-template-columns:100px minmax(0,1fr)}.signals .val{grid-column:2;text-align:left}}
+.scrub{display:flex;flex-direction:column;gap:6px}
+.scrub-row{display:flex;gap:12px;align-items:center}
+.scrub input{flex:1;min-width:0;accent-color:var(--price)}
+.scrub .t{font-family:var(--mono);font-size:13px;min-width:120px;text-align:right}
+.readout{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:12.5px;color:var(--muted);min-height:20px}
+.readout b{color:var(--fg);font-weight:500}
+.charts{display:flex;flex-direction:column;gap:0;padding:6px 0 10px}
+.panel{padding:12px 20px 4px;border-top:1px solid var(--grid)}
+.panel:first-child{border-top:0}
+.ph{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.ph p{color:var(--muted);font-size:13px;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+.sw.blk{height:10px;width:10px;border-radius:2px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.guide{display:flex;flex-direction:column;gap:18px}
+.guide p,.guide li{max-width:68ch}
+.guide ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.book{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.book td{padding:4px 6px;border-bottom:1px solid var(--grid)}
+.book .bar{height:10px;border-radius:2px;display:block}
+.book .ask .bar{background:var(--sell);opacity:.75}
+.book .bid .bar{background:var(--buy);opacity:.75}
+.book .eaten td{color:var(--faint);text-decoration:line-through}
+.book .eaten .bar{opacity:.25}
+.book .spread td{color:var(--muted);font-size:11.5px;text-align:center;border-bottom:1px dashed var(--line)}
+.check{list-style:none;padding:0!important}
+.check li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.check li::before{content:"";width:10px;height:10px;border-radius:2px;margin-top:7px;background:var(--warn-fg)}
+.check.good li::before{background:var(--good-fg)}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.table-wrap{overflow-x:auto}
+table.steps{border-collapse:collapse;font-size:14px;min-width:560px;width:100%}
+table.steps th,table.steps td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+table.steps th{font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+footer{font-size:12.5px;color:var(--muted)}
+.bpsel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+</style>
+<div class="wrap">
+  <header>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span class="eyebrow">Intraday pressure study · minute by minute · last 7 sessions, live</span>
+      <h1><span id="bpTitle">SNDK</span> buying pressure</h1>
+      <div class="quote"><span class="px" id="qpx">–</span><span class="chg" id="qchg">–</span><span class="sub" id="qsub"></span></div>
+    </div>
+    <div class="controls">
+      <div><div class="eyebrow" style="margin-bottom:4px">Stock</div><select id="bpSym" class="bpsel" aria-label="Stock"></select></div>
+      <div><div class="eyebrow" style="margin-bottom:4px">Session</div><div class="seg" id="days" role="group" aria-label="Trading session"></div></div>
+      <div><div class="eyebrow" style="margin-bottom:4px">Bar size</div><div class="seg" id="ivs" role="group" aria-label="Bar size">
+        <button type="button" data-iv="1" aria-pressed="true">1 min</button><button type="button" data-iv="5" aria-pressed="false">5 min</button></div></div>
+    </div>
+  </header>
+
+  <section class="card read" aria-label="What the indicators say">
+    <div class="verdict">
+      <span class="eyebrow" id="vwhen">The read</span>
+      <span class="pill" id="vpill">–</span>
+      <div class="label" id="vlabel">–</div>
+      <p class="sub" id="vtext"></p>
+      <div class="scrub">
+        <label class="eyebrow" for="asof">Replay: read the signals as of</label>
+        <div class="scrub-row"><input type="range" id="asof" min="0" max="1" value="1"><span class="t" id="asoft">–</span></div>
+        <p class="sub" style="font-size:12.5px">Drag back in time to see what these signals looked like earlier in the session, before the rest of the day was known.</p>
+      </div>
+    </div>
+    <ul class="signals" id="signals"></ul>
+  </section>
+
+  <section class="card" style="padding:0" aria-label="Charts">
+    <div style="padding:14px 20px 0"><div class="readout" id="readout"></div></div>
+    <div class="charts">
+      <div class="panel"><div class="ph"><h3>Price and VWAP</h3><div class="legend"><span><i class="sw blk" style="background:var(--buy)"></i>Up bar</span><span><i class="sw blk" style="background:var(--sell)"></i>Down bar</span><span><i class="sw" style="background:var(--vwap)"></i>VWAP</span><span><i class="sw blk" style="background:var(--band)"></i>VWAP ±1σ, ±2σ</span></div></div>
+        <p class="sub" style="font-size:13px">VWAP is the average price everyone paid today, weighted by shares. Above it, today's buyers are sitting on gains and tend to defend it. Two bands (σ) above means stretched.</p>
+        <canvas id="c-price" height="300"></canvas></div>
+      <div class="panel"><div class="ph"><h3>Volume, split into buying and selling</h3><div class="legend"><span><i class="sw blk" style="background:var(--buy)"></i>Est. buy volume</span><span><i class="sw blk" style="background:var(--sell)"></i>Est. sell volume</span><span><i class="sw" style="background:var(--neutral)"></i>Typical volume at this minute</span></div></div>
+        <p class="sub" style="font-size:13px">Each bar is split by where it closed in its own high–low range: a close near the high counts mostly as buying. The grey line is the average for this same minute over the previous five full sessions, so bars above it are unusually busy.</p>
+        <canvas id="c-vol" height="150"></canvas></div>
+      <div class="panel"><div class="ph"><h3>Net pressure per bar</h3><div class="legend"><span><i class="sw blk" style="background:var(--buy)"></i>Buyers ahead</span><span><i class="sw blk" style="background:var(--sell)"></i>Sellers ahead</span></div></div>
+        <p class="sub" style="font-size:13px">Estimated buy volume minus sell volume. Clusters of tall green bars are aggressive buying; shrinking green bars while price still rises is the first sign of a tiring move.</p>
+        <canvas id="c-delta" height="130"></canvas></div>
+      <div class="panel"><div class="ph"><h3 id="cum-title">Accumulation / Distribution</h3>
+        <div class="seg" id="cummode" role="group" aria-label="Cumulative flow measure"><button type="button" data-m="ad" aria-pressed="true">A/D</button><button type="button" data-m="obv" aria-pressed="false">OBV</button></div></div>
+        <p class="sub" style="font-size:13px" id="cum-desc"></p>
+        <canvas id="c-cum" height="140"></canvas></div>
+      <div class="panel"><div class="ph"><h3>Relative volume (RVOL)</h3><div class="legend"><span><i class="sw" style="background:var(--price)"></i>Today's volume so far ÷ normal by this time</span></div></div>
+        <p class="sub" style="font-size:13px">1.0× is a normal day. Above 1.5× means the stock is in play. A rising price on RVOL under 1× is a thin move that can reverse easily.</p>
+        <canvas id="c-rvol" height="130"></canvas></div>
+      <div class="panel"><div class="ph"><h3>Momentum: RSI and MFI (14 bars)</h3><div class="legend"><span><i class="sw" style="background:var(--rsi)"></i>RSI (price only)</span><span><i class="sw" style="background:var(--mfi)"></i>MFI (price × volume)</span></div></div>
+        <p class="sub" style="font-size:13px">Above 70 is overbought, below 30 oversold. These alone don't mean "sell"; strong trends stay above 70. The warning is a new price high with a lower RSI or MFI peak (divergence).</p>
+        <canvas id="c-mom" height="150"></canvas></div>
+    </div>
+  </section>
+
+  <section class="guide card" aria-labelledby="g-title">
+    <span class="eyebrow">Field guide</span>
+    <h2 id="g-title">How a stock price actually moves during the day</h2>
+    <div class="cols">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <h3>Price moves when one side runs out of patience</h3>
+        <p>The price you see is just the last trade. At any moment there's a queue of sellers waiting at fixed prices (the <b>ask</b>) and a queue of buyers waiting below (the <b>bid</b>). Price only moves when someone stops waiting and takes the other side at market.</p>
+        <p>When an impatient buyer sends a market order larger than the shares offered at the best ask, it eats through that level and the next. The last fill becomes the new price. Many small buyers doing this repeatedly is what "buying pressure" really is.</p>
+        <p class="note">Volume counts shares traded. It doesn't say who was aggressive. A rally on moderate volume just means the aggressive side was buyers and there wasn't much standing in their way.</p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px">Example order book, a 2,000-share market buy arrives</div>
+        <table class="book" aria-label="Example order book">
+          <tbody>
+          <tr class="ask"><td>Ask</td><td>100.75</td><td>3,100</td><td style="width:40%"><span class="bar" style="width:100%"></span></td></tr>
+          <tr class="ask"><td>Ask</td><td>100.70</td><td>1,400</td><td><span class="bar" style="width:45%"></span></td></tr>
+          <tr class="ask eaten"><td>Ask</td><td>100.65</td><td>800</td><td><span class="bar" style="width:26%"></span></td></tr>
+          <tr class="ask eaten"><td>Ask</td><td>100.61</td><td>1,200</td><td><span class="bar" style="width:39%"></span></td></tr>
+          <tr class="spread"><td colspan="4">spread 4¢ · last trade 100.62 → 100.65</td></tr>
+          <tr class="bid"><td>Bid</td><td>100.57</td><td>900</td><td><span class="bar" style="width:29%"></span></td></tr>
+          <tr class="bid"><td>Bid</td><td>100.55</td><td>2,200</td><td><span class="bar" style="width:71%"></span></td></tr>
+          <tr class="bid"><td>Bid</td><td>100.50</td><td>2,800</td><td><span class="bar" style="width:90%"></span></td></tr>
+          </tbody>
+        </table>
+        <p class="sub" style="margin-top:8px;font-size:13px">The buyer takes 1,200 at 100.61 and 800 at 100.65. Only 2,000 shares traded, but the price rose 3¢ because the asks were thin. Illustrative numbers near today's SNDK quote.</p>
+      </div>
+    </div>
+
+    <h3>Why price can climb a lot while volume looks moderate</h3>
+    <ul>
+      <li><b>Thin asks.</b> If sellers aren't posting much size, each buy order moves price further. Few shares, big move.</li>
+      <li><b>Sellers step back.</b> After good news, holders raise their asking prices or cancel them. Price gaps up without much trading in between.</li>
+      <li><b>Absorbed supply.</b> A large seller can sit at one price for a while. Once buyers finish absorbing it, nothing is left above and price jumps.</li>
+      <li><b>Short covering.</b> Short sellers forced to buy back are price-insensitive buyers. They add pressure in bursts.</li>
+      <li><b>"Moderate" is relative.</b> The volume bars look modest next to the opening spike, but RVOL often shows the whole day is well above normal. Check the RVOL panel, not the eye test.</li>
+    </ul>
+
+    <div class="cols">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h3>Signs buying pressure is real and still working</h3>
+        <ul class="check good">
+          <li>Price holds above VWAP, and dips toward VWAP get bought.</li>
+          <li>RVOL above about 1.5× and steady or rising.</li>
+          <li>Net pressure bars stay mostly green, and green bars are taller on up-moves than red bars on pullbacks.</li>
+          <li>A/D and OBV make new highs along with price.</li>
+          <li>RSI pulls back to 50–60 on dips and turns up again, instead of falling under 40.</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h3>Signs the move is tiring or done for the day</h3>
+        <ul class="check">
+          <li>Price makes a new high, but RSI, MFI or A/D make a lower high (divergence).</li>
+          <li>Volume fades on each push higher, while red bars grow on the pullbacks.</li>
+          <li>Price more than 2σ above VWAP. Stretched moves usually drift back toward VWAP.</li>
+          <li>A stall: 30 minutes or more without a new high, in a tightening range just under it.</li>
+          <li>A close back below VWAP after a big up day. Today's buyers are now losing money, and some will sell.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Putting it together: in, out, or done</h3>
+    <div class="table-wrap">
+      <table class="steps">
+        <thead><tr><th>What the chart shows</th><th>What it usually means</th><th>How traders tend to treat it</th></tr></thead>
+        <tbody>
+          <tr><td>Above VWAP, RVOL high, green pressure, A/D rising, RSI 55–70</td><td>Trend has fuel</td><td>Wait for a pullback toward VWAP rather than chasing a spike.</td></tr>
+          <tr><td>Above VWAP but stretched over 2σ, RSI over 75, volume fading</td><td>Extended; late buyers get the worst price</td><td>Avoid new entries; holders often trim or tighten stops.</td></tr>
+          <tr><td>New high with lower RSI/A/D peaks, stalling near the high</td><td>Exhaustion forming</td><td>Treat the high of the day as likely set unless volume returns.</td></tr>
+          <tr><td>Back below VWAP, red pressure, A/D falling</td><td>Sellers in control for now</td><td>Stand aside until price reclaims VWAP.</td></tr>
+          <tr><td>Flat around VWAP, RVOL under 1×</td><td>No edge; quiet range</td><td>Little to act on.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The buy/sell split here is an estimate from each bar's close position, because true bid/ask-side trade data (Level 2, time and sales) isn't in minute bars. Indicators describe what has happened; none of them predicts the next minute. Late-day moves, news and the overall market can override all of it.</p>
+  </section>
+
+  <footer>Data: Robinhood 1-minute regular-hours bars for the last 7 sessions, loaded live and refreshed about every minute (latest bar <span id="asof-stamp"></span> ET). Times shown in US Eastern (market time). Educational illustration, not financial advice; places no orders.</footer>
+</div>
+</template>
+
 
 
   </div>
@@ -4644,6 +4879,346 @@ async function init() {
 }
 init();
 
+})();
+</script>
+
+<script>
+// Buying-pressure study, merged 2026-12-07 from the standalone "SNDK Buying Pressure" page (a Dec 3
+// snapshot) and made live for any of the 8 semis. Lives in a shadow root so its styles and ids cannot
+// collide with the dashboard above; it keeps its own watch (one stock, last 7 sessions of 1-min bars).
+(function(){
+const HOST=document.getElementById('bpHost'); if(!HOST) return;
+const SR=HOST.attachShadow({mode:'open'});
+const TPL=document.getElementById('bpTpl');
+const BP={redraw:null, ro:null, S:null, stop:null};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>BP.redraw&&BP.redraw());
+new MutationObserver(()=>BP.redraw&&BP.redraw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>BP.redraw&&BP.redraw());
+function bpBoot(RAW, keep){
+const DAYS = RAW.days;
+const S = {day: DAYS.length-1, iv:1, asOf:null, cum:'ad', hover:null, _last: DAYS.length-1};
+if(keep){ S.iv=keep.iv; S.cum=keep.cum; }
+try{ const m = localStorage.getItem('sndk-cum'); if(m==='obv'||m==='ad') S.cum=m; }catch(e){}
+
+const fmtT = m => { const t=570+m, h=Math.floor(t/60), mm=t%60, h12=((h+11)%12)+1; return h12+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM'); };
+const fmtV = v => v>=1e6? (v/1e6).toFixed(2)+'M' : v>=1e3? (v/1e3).toFixed(0)+'K' : String(Math.round(v));
+const fmtP = p => p==null||isNaN(p)?'–':p.toFixed(2);
+const dateLabel = d => { const dt=new Date(d+'T12:00:00Z'); return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); };
+
+// ---------- data ----------
+function bars(di, iv){
+  const D=DAYS[di], out=[];
+  for(let i=0;i<D.m.length;i+=iv){
+    const j=Math.min(i+iv,D.m.length);
+    let h=-Infinity,l=Infinity,v=0;
+    for(let k=i;k<j;k++){h=Math.max(h,D.h[k]);l=Math.min(l,D.l[k]);v+=D.v[k];}
+    out.push({m:D.m[i], mEnd:D.m[j-1], o:D.o[i], c:D.c[j-1], h, l, v});
+  }
+  return out;
+}
+function baseline(di){
+  const prior=[]; for(let k=di-1;k>=0&&prior.length<5;k--) if(DAYS[k].m.length>=390) prior.push(DAYS[k]);
+  if(!prior.length) return null;
+  const per=new Array(390).fill(0), cum=new Array(390).fill(0);
+  prior.forEach(D=>{ let c=0; for(let i=0;i<390;i++){ per[i]+=D.v[i]/prior.length; c+=D.v[i]; cum[i]+=c/prior.length; } });
+  return {per, cum, n:prior.length};
+}
+function compute(di, iv){
+  const B=bars(di,iv), n=B.length, base=baseline(di);
+  const vwap=[],sd=[],buy=[],sell=[],delta=[],ad=[],obv=[],rsi=[],mfi=[],rvol=[],typ=[];
+  let cv=0,cpv=0,cp2v=0,a=0,o=0,cumV=0;
+  let ag=0,al=0;
+  for(let i=0;i<n;i++){
+    const b=B[i], tp=(b.h+b.l+b.c)/3, prevC=i?B[i-1].c:b.o;
+    cv+=b.v; cpv+=tp*b.v; cp2v+=tp*tp*b.v;
+    const vw=cv?cpv/cv:tp; vwap.push(vw); sd.push(Math.sqrt(Math.max(0,(cv?cp2v/cv:tp*tp)-vw*vw)));
+    let f = b.h>b.l ? (b.c-b.l)/(b.h-b.l) : (b.c>prevC?1:b.c<prevC?0:.5);
+    buy.push(b.v*f); sell.push(b.v*(1-f)); delta.push(b.v*(2*f-1));
+    a+=b.v*(2*f-1); ad.push(a);
+    o+= b.c>prevC? b.v : b.c<prevC? -b.v : 0; obv.push(o);
+    // RSI (Wilder 14)
+    const ch=i? b.c-B[i-1].c : 0, g=Math.max(ch,0), ls=Math.max(-ch,0);
+    if(i===0){rsi.push(null);} else if(i<=14){ag+=g/14; al+=ls/14; rsi.push(i===14? (al===0?100:100-100/(1+ag/al)) : null);}
+    else { ag=(ag*13+g)/14; al=(al*13+ls)/14; rsi.push(al===0?100:100-100/(1+ag/al)); }
+    // MFI 14
+    if(i>=14){ let pos=0,neg=0; for(let k=i-13;k<=i;k++){ const t1=(B[k].h+B[k].l+B[k].c)/3, t0=(B[k-1].h+B[k-1].l+B[k-1].c)/3; if(t1>t0) pos+=t1*B[k].v; else if(t1<t0) neg+=t1*B[k].v; } mfi.push(neg===0?100:100-100/(1+pos/neg)); } else mfi.push(null);
+    cumV+=b.v;
+    if(base){ let t=0; for(let k=b.m;k<=b.mEnd;k++) t+=base.per[k]; typ.push(t); rvol.push(cumV/base.cum[b.mEnd]); } else { typ.push(null); rvol.push(null); }
+  }
+  return {B,n,vwap,sd,buy,sell,delta,ad,obv,rsi,mfi,rvol,typ,base};
+}
+
+// ---------- signals ----------
+function readAt(C, k, iv){
+  const W=Math.max(3,Math.round(30/iv));
+  const B=C.B, b=B[k], vw=C.vwap[k], sd=C.sd[k]||1e-9;
+  const ext=(b.c-vw)/sd, pctV=(b.c/vw-1)*100;
+  let hod=-Infinity,hodI=0; for(let i=0;i<=k;i++) if(B[i].h>=hod){hod=B[i].h;hodI=i;}
+  const s0=Math.max(0,k-W+1);
+  let bs=0,vs=0; for(let i=s0;i<=k;i++){bs+=C.buy[i];vs+=B[i].v;}
+  const buyShare=vs?bs/vs:.5;
+  let vPrev=0,nPrev=0; for(let i=Math.max(0,s0-W);i<s0;i++){vPrev+=B[i].v;nPrev++;}
+  const volTrend = nPrev>=W/2 ? (vs/(k-s0+1))/(vPrev/nPrev) : null;
+  const rsi=C.rsi[k], mfi=C.mfi[k], rv=C.rvol[k];
+  const sinceHod=(b.mEnd-B[hodI].mEnd);
+  const offHod=(1-b.c/hod)*100;
+  // divergence: new high within the recent window but momentum / A/D peak lower than earlier peak
+  let divR=false, divA=false;
+  if(k>2*W && hodI>=s0){
+    let rE=-1,rR=-1,aE=-Infinity,aR=-Infinity;
+    for(let i=0;i<s0;i++){ if(C.rsi[i]!=null) rE=Math.max(rE,C.rsi[i]); aE=Math.max(aE,C.ad[i]); }
+    for(let i=s0;i<=k;i++){ if(C.rsi[i]!=null) rR=Math.max(rR,C.rsi[i]); aR=Math.max(aR,C.ad[i]); }
+    divR = rE>65 && rR < rE-5;
+    divA = aR < aE;
+  }
+  const sig=[];
+  // VWAP
+  if(b.c>=vw && ext<2) sig.push(['good','VWAP',`<b>Above VWAP.</b> Today's buyers are in profit on average and tend to defend dips.`,`${pctV>=0?'+':''}${pctV.toFixed(1)}% · ${ext.toFixed(1)}σ`]);
+  else if(b.c>=vw) sig.push(['warn','VWAP',`<b>Stretched ${ext.toFixed(1)}σ above VWAP.</b> Strong, but far from the average price, so the odds favour drifting back toward it.`,`+${pctV.toFixed(1)}%`]);
+  else sig.push(['bad','VWAP',`<b>Below VWAP.</b> The average buyer today is losing money; rallies tend to meet selling.`,`${pctV.toFixed(1)}%`]);
+  // RVOL
+  if(rv==null) sig.push(['info','RVOL',`No earlier sessions loaded to compare volume against.`,'–']);
+  else if(rv>=1.5) sig.push(['good','RVOL',`<b>Heavy participation.</b> Volume is well above normal for this time of day, so the move has real money behind it.`,`${rv.toFixed(2)}×`]);
+  else if(rv>=0.8) sig.push(['info','RVOL',`<b>Normal volume</b> for this time of day.`,`${rv.toFixed(2)}×`]);
+  else sig.push(['warn','RVOL',`<b>Light volume.</b> Moves on thin trading reverse more easily.`,`${rv.toFixed(2)}×`]);
+  // Buy share
+  if(buyShare>=0.55) sig.push(['good','Pressure',`<b>Buyers ahead</b> over the last 30 minutes.`,`${(buyShare*100).toFixed(0)}% buy`]);
+  else if(buyShare>0.45) sig.push(['info','Pressure',`<b>Balanced</b> buying and selling over the last 30 minutes.`,`${(buyShare*100).toFixed(0)}% buy`]);
+  else sig.push(['bad','Pressure',`<b>Sellers ahead</b> over the last 30 minutes.`,`${(buyShare*100).toFixed(0)}% buy`]);
+  // Momentum
+  if(rsi!=null){
+    if(rsi>=75) sig.push(['warn','RSI',`<b>Overbought.</b> Momentum is hot; chasing here means buying after the run.`,`RSI ${rsi.toFixed(0)} · MFI ${mfi!=null?mfi.toFixed(0):'–'}`]);
+    else if(rsi>=50) sig.push(['good','RSI',`<b>Healthy momentum</b>, not yet overheated.`,`RSI ${rsi.toFixed(0)} · MFI ${mfi!=null?mfi.toFixed(0):'–'}`]);
+    else if(rsi>30) sig.push(['warn','RSI',`<b>Momentum has cooled</b> below the midline.`,`RSI ${rsi.toFixed(0)} · MFI ${mfi!=null?mfi.toFixed(0):'–'}`]);
+    else sig.push(['bad','RSI',`<b>Oversold.</b> Selling has been intense; bounces are common but not guaranteed.`,`RSI ${rsi.toFixed(0)}`]);
+  }
+  // Volume trend
+  if(volTrend!=null){
+    if(volTrend<0.7) sig.push(['warn','Volume',`<b>Volume fading.</b> The last 30 minutes traded much less than the 30 before.`,`${(volTrend*100).toFixed(0)}% of prior`]);
+    else if(volTrend>1.3) sig.push(['info','Volume',`<b>Volume picking up</b> versus the prior 30 minutes.`,`${(volTrend*100).toFixed(0)}% of prior`]);
+    else sig.push(['info','Volume',`<b>Steady volume</b> versus the prior 30 minutes.`,`${(volTrend*100).toFixed(0)}% of prior`]);
+  }
+  // Divergence
+  if(divR||divA) sig.push(['warn','Divergence',`<b>New high on weaker ${divR&&divA?'momentum and flow':divR?'momentum':'buying flow'}.</b> Price set a fresh high but ${divR?'RSI':''}${divR&&divA?' and ':''}${divA?'A/D':''} peaked lower than earlier.`,'bearish']);
+  // Stall / pullback
+  if(offHod>3) sig.push(['bad','High',`<b>Pulled back from the high</b> set at ${fmtT(B[hodI].mEnd)}.`,`−${offHod.toFixed(1)}% off`]);
+  else if(sinceHod>=30 && offHod<1.5) sig.push(['warn','High',`<b>Stalling under the high.</b> No new high for ${sinceHod} minutes.`,`−${offHod.toFixed(1)}% off`]);
+  else if(sinceHod<10) sig.push(['good','High',`<b>Pressing the highs.</b> New high within the last ${Math.max(1,sinceHod)} min.`,`${fmtP(hod)}`]);
+  else sig.push(['info','High',`High of ${fmtP(hod)} set ${sinceHod} min ago.`,`−${offHod.toFixed(1)}% off`]);
+
+  const cnt=t=>sig.filter(s=>s[0]===t).length;
+  const good=cnt('good'), warn=cnt('warn'), bad=cnt('bad');
+  let v;
+  if(b.c<vw && buyShare<0.5) v=['bad','Sellers in control','Price is under the day\'s average cost and recent bars lean to selling. The chart is not showing buying pressure right now.'];
+  else if(b.c>=vw && warn+bad>=3) v=['warn','Strong day, but tiring','Buyers won the day so far, yet several exhaustion signs are lit. This is where late entries most often get caught in a pullback.'];
+  else if(b.c>=vw && good>=3 && warn+bad<=1) v=['good','Buyers still pressing','Price is above VWAP with real volume and buy-side pressure. The trend has fuel; the cleaner entries tend to come on pullbacks toward VWAP.'];
+  else if(b.c>=vw) v=['info','Up, but mixed','Price is above VWAP but the signals disagree. Watch whether the next push makes a new high on stronger pressure or stalls.'];
+  else v=['info','Range-bound','Price is around or under VWAP without a clear side in control.'];
+  return {sig,v,hod,b};
+}
+
+// ---------- drawing ----------
+const cs=()=>getComputedStyle(HOST);
+let COL={};
+function readColors(){ const s=cs(); ['fg','muted','faint','grid','line','price','vwap','band','buy','sell','rsi','mfi','neutral','panel'].forEach(k=>COL[k]=s.getPropertyValue('--'+k).trim()); }
+const PAD={l:8,r:58,t:8,b:20};
+function setup(cv){
+  const dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=+cv.getAttribute('height');
+  cv.style.height=h+'px';
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  return {ctx,w,h,iw:w-PAD.l-PAD.r,ih:h-PAD.t-PAD.b};
+}
+function niceTicks(lo,hi,count){ const span=hi-lo||1, step0=span/count, mag=Math.pow(10,Math.floor(Math.log10(step0))), r=step0/mag; const step=(r<1.5?1:r<3?2:r<7?5:10)*mag; const out=[]; for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step) out.push(+v.toFixed(10)); return out; }
+function frame(P,C,y0,y1,fmt,opts={}){
+  const {ctx,w,h,iw,ih}=P; const n=C.n;
+  const X=i=>PAD.l+(i+.5)*iw/n, Y=v=>PAD.t+ih-(v-y0)/(y1-y0)*ih;
+  ctx.font='11px "IBM Plex Mono", ui-monospace, monospace'; ctx.textBaseline='middle';
+  const ticks=opts.ticks||niceTicks(y0,y1,opts.count||4);
+  ticks.forEach(t=>{ const y=Y(t); if(y<PAD.t-1||y>PAD.t+ih+1) return; ctx.strokeStyle=COL.grid; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(PAD.l,Math.round(y)+.5); ctx.lineTo(PAD.l+iw,Math.round(y)+.5); ctx.stroke(); ctx.fillStyle=COL.muted; ctx.textAlign='left'; ctx.fillText(fmt(t),PAD.l+iw+6,y); });
+  // time ticks every 30 min
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  const B=C.B; const total=Math.max(390,B[n-1].mEnd+1);
+  for(let i=0;i<n;i++){ const m=B[i].m; if(m%60===0 || (m===0)){ const x=X(i); ctx.strokeStyle=COL.grid; ctx.beginPath(); ctx.moveTo(Math.round(x)+.5,PAD.t); ctx.lineTo(Math.round(x)+.5,PAD.t+ih); ctx.stroke(); ctx.fillStyle=COL.faint; const lab=fmtT(m).replace(':00',''); ctx.fillText(m===0?'9:30':lab,Math.min(Math.max(x,18),PAD.l+iw-18),h-5); } }
+  return {X,Y,iw,ih};
+}
+function dimAfter(P,C,F){ const k=S.asOf; if(k==null||k>=C.n-1) return; const {ctx}=P; const x=F.X(k)+ (F.iw/C.n)/2; ctx.fillStyle=COL.panel; ctx.globalAlpha=.72; ctx.fillRect(x,PAD.t,PAD.l+F.iw-x,F.ih); ctx.globalAlpha=1; ctx.strokeStyle=COL.muted; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(Math.round(x)+.5,PAD.t); ctx.lineTo(Math.round(x)+.5,PAD.t+F.ih); ctx.stroke(); ctx.setLineDash([]); }
+function hoverLine(P,C,F){ if(S.hover==null) return; const {ctx}=P; const x=Math.round(F.X(S.hover))+.5; ctx.strokeStyle=COL.fg; ctx.globalAlpha=.45; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+F.ih); ctx.stroke(); ctx.globalAlpha=1; }
+function line(ctx,C,F,arr,color,width=2,dash){ ctx.strokeStyle=color; ctx.lineWidth=width; ctx.lineJoin='round'; if(dash) ctx.setLineDash(dash); ctx.beginPath(); let started=false; for(let i=0;i<C.n;i++){ const v=arr[i]; if(v==null||isNaN(v)){started=false;continue;} const x=F.X(i),y=F.Y(v); if(!started){ctx.moveTo(x,y);started=true;} else ctx.lineTo(x,y);} ctx.stroke(); ctx.setLineDash([]); }
+function endDot(ctx,F,i,v,color){ if(v==null) return; ctx.fillStyle=color; ctx.strokeStyle=COL.panel; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(F.X(i),F.Y(v),4,0,Math.PI*2); ctx.fill(); ctx.stroke(); }
+
+function drawPrice(C){
+  const P=setup(SR.getElementById('c-price')); const B=C.B;
+  let lo=Infinity,hi=-Infinity; B.forEach((b,i)=>{lo=Math.min(lo,b.l,C.vwap[i]-2*C.sd[i]);hi=Math.max(hi,b.h,C.vwap[i]+2*C.sd[i]);});
+  const pad=(hi-lo)*.04; const F=frame(P,C,lo-pad,hi+pad,v=>v.toFixed(v>=100?0:1),{count:5}); const {ctx}=P;
+  // bands
+  [2,1].forEach(m=>{ ctx.fillStyle=COL.band; ctx.beginPath(); for(let i=0;i<C.n;i++){const x=F.X(i),y=F.Y(C.vwap[i]+m*C.sd[i]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);} for(let i=C.n-1;i>=0;i--) ctx.lineTo(F.X(i),F.Y(C.vwap[i]-m*C.sd[i])); ctx.closePath(); ctx.fill(); });
+  // prev close ref
+  if(S.day===DAYS.length-1 && RAW.prevClose){ const y=F.Y(RAW.prevClose); if(y>PAD.t&&y<PAD.t+F.ih){ ctx.strokeStyle=COL.faint; ctx.setLineDash([2,4]); ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(PAD.l+F.iw,y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle=COL.faint; ctx.textAlign='left'; ctx.fillText('prev close',PAD.l+4,y-4);} }
+  const bw=Math.max(1,F.iw/C.n*.7);
+  B.forEach((b,i)=>{ const x=F.X(i), up=b.c>=b.o; ctx.strokeStyle=ctx.fillStyle=up?COL.buy:COL.sell; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(Math.round(x)+.5,F.Y(b.h)); ctx.lineTo(Math.round(x)+.5,F.Y(b.l)); ctx.stroke(); const y1=F.Y(Math.max(b.o,b.c)), y2=F.Y(Math.min(b.o,b.c)); if(bw>=2) ctx.fillRect(x-bw/2,y1,bw,Math.max(1,y2-y1)); });
+  line(ctx,C,F,C.vwap,COL.vwap,2);
+  // HOD marker up to asOf
+  const k=S.asOf??C.n-1; let hi_i=0; for(let i=0;i<=k;i++) if(B[i].h>=B[hi_i].h) hi_i=i;
+  ctx.fillStyle=COL.fg; ctx.textAlign='center'; ctx.font='600 11px "IBM Plex Mono", monospace'; ctx.fillText('High '+B[hi_i].h.toFixed(2),Math.min(Math.max(F.X(hi_i),40),PAD.l+F.iw-40),F.Y(B[hi_i].h)-6);
+  dimAfter(P,C,F); hoverLine(P,C,F);
+}
+function drawVol(C){
+  const P=setup(SR.getElementById('c-vol')); const B=C.B;
+  let hi=0; B.forEach((b,i)=>{hi=Math.max(hi,b.v,C.typ[i]||0);}); hi=Math.min(hi, quant(B.map(b=>b.v),.985)*1.15) || hi;
+  const F=frame(P,C,0,hi,fmtV,{count:3}); const {ctx}=P; const bw=Math.max(1,F.iw/C.n-1);
+  B.forEach((b,i)=>{ const x=F.X(i)-bw/2, yb=F.Y(Math.min(C.buy[i],hi)), ys=F.Y(Math.min(b.v,hi)); ctx.fillStyle=COL.buy; ctx.fillRect(x,yb,bw,F.Y(0)-yb); ctx.fillStyle=COL.sell; ctx.fillRect(x,ys,bw,Math.max(0,yb-ys)); if(b.v>hi){ctx.fillStyle=COL.fg; ctx.fillRect(x,PAD.t,bw,2);} });
+  if(C.base) line(ctx,C,F,C.typ,COL.neutral,1.5,[4,3]);
+  dimAfter(P,C,F); hoverLine(P,C,F);
+}
+function quant(a,q){ const s=a.slice().sort((x,y)=>x-y); return s[Math.floor(q*(s.length-1))]; }
+function drawDelta(C){
+  const P=setup(SR.getElementById('c-delta'));
+  const m=Math.max(1,quant(C.delta.map(Math.abs),.985)*1.1);
+  const F=frame(P,C,-m,m,v=>(v>0?'+':v<0?'−':'')+fmtV(Math.abs(v)),{ticks:[-m*.6,0,m*.6].map(v=>+v.toPrecision(2))}); const {ctx}=P; const bw=Math.max(1,F.iw/C.n-1);
+  C.delta.forEach((d,i)=>{ const dd=Math.max(-m,Math.min(m,d)); const y0=F.Y(0), y=F.Y(dd); ctx.fillStyle=d>=0?COL.buy:COL.sell; ctx.fillRect(F.X(i)-bw/2,Math.min(y,y0),bw,Math.max(1,Math.abs(y-y0))); });
+  ctx.strokeStyle=COL.muted; ctx.beginPath(); ctx.moveTo(PAD.l,Math.round(F.Y(0))+.5); ctx.lineTo(PAD.l+F.iw,Math.round(F.Y(0))+.5); ctx.stroke();
+  dimAfter(P,C,F); hoverLine(P,C,F);
+}
+function drawCum(C){
+  const P=setup(SR.getElementById('c-cum')); const arr=S.cum==='ad'?C.ad:C.obv;
+  let lo=Math.min(0,...arr),hi=Math.max(0,...arr); const pad=(hi-lo)*.08||1;
+  const F=frame(P,C,lo-pad,hi+pad,v=>(v<0?'−':'')+fmtV(Math.abs(v)),{count:3}); const {ctx}=P;
+  ctx.strokeStyle=COL.muted; ctx.beginPath(); ctx.moveTo(PAD.l,Math.round(F.Y(0))+.5); ctx.lineTo(PAD.l+F.iw,Math.round(F.Y(0))+.5); ctx.stroke();
+  ctx.globalAlpha=.14; ctx.fillStyle=COL.price; ctx.beginPath(); ctx.moveTo(F.X(0),F.Y(0)); arr.forEach((v,i)=>ctx.lineTo(F.X(i),F.Y(v))); ctx.lineTo(F.X(C.n-1),F.Y(0)); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
+  line(ctx,C,F,arr,COL.price,2); const k=S.asOf??C.n-1; endDot(ctx,F,k,arr[k],COL.price);
+  dimAfter(P,C,F); hoverLine(P,C,F);
+}
+function drawRvol(C){
+  const P=setup(SR.getElementById('c-rvol'));
+  if(!C.base){ const {ctx,w,h}=P; ctx.fillStyle=COL.muted; ctx.font='13px "IBM Plex Sans", sans-serif'; ctx.textAlign='center'; ctx.fillText('No earlier sessions in this snapshot to compare against.',w/2,h/2); return; }
+  const vals=C.rvol.filter(v=>v!=null); const st=Math.min(C.n-1, Math.round(15/S.iv)); // skip noisy first minutes for scale
+  let hi=Math.max(2,...C.rvol.slice(st)), lo=Math.min(0.5,...C.rvol.slice(st)); hi=Math.min(hi*1.08,6);
+  const F=frame(P,C,Math.max(0,lo-.1),hi,v=>v.toFixed(1)+'×',{count:4}); const {ctx}=P;
+  ctx.strokeStyle=COL.fg; ctx.globalAlpha=.5; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(PAD.l,F.Y(1)); ctx.lineTo(PAD.l+F.iw,F.Y(1)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+  ctx.fillStyle=COL.muted; ctx.textAlign='left'; ctx.fillText('normal',PAD.l+4,F.Y(1)-6);
+  ctx.save(); ctx.beginPath(); ctx.rect(PAD.l,PAD.t,F.iw,F.ih); ctx.clip(); line(ctx,C,F,C.rvol,COL.price,2); ctx.restore();
+  const k=S.asOf??C.n-1; endDot(ctx,F,k,Math.min(C.rvol[k],hi),COL.price);
+  dimAfter(P,C,F); hoverLine(P,C,F);
+}
+function drawMom(C){
+  const P=setup(SR.getElementById('c-mom'));
+  const F=frame(P,C,0,100,v=>String(v),{ticks:[30,50,70]}); const {ctx}=P;
+  ctx.fillStyle=COL.band; ctx.fillRect(PAD.l,F.Y(100),F.iw,F.Y(70)-F.Y(100)); ctx.fillRect(PAD.l,F.Y(30),F.iw,F.Y(0)-F.Y(30));
+  ctx.fillStyle=COL.muted; ctx.textAlign='left'; ctx.fillText('overbought',PAD.l+4,F.Y(70)-6); ctx.fillText('oversold',PAD.l+4,F.Y(30)+14);
+  line(ctx,C,F,C.mfi,COL.mfi,1.5); line(ctx,C,F,C.rsi,COL.rsi,2);
+  dimAfter(P,C,F); hoverLine(P,C,F);
+}
+
+// ---------- UI ----------
+let C=null;
+function renderCharts(){ readColors(); drawPrice(C); drawVol(C); drawDelta(C); drawCum(C); drawRvol(C); drawMom(C); }
+function renderRead(){
+  const k=S.asOf??C.n-1, R=readAt(C,k,S.iv);
+  const p=SR.getElementById('vpill'); p.className='pill '+R.v[0]; p.textContent={good:'Pressure building',warn:'Caution',bad:'Weak',info:'Mixed'}[R.v[0]];
+  SR.getElementById('vlabel').textContent=R.v[1];
+  SR.getElementById('vtext').textContent=R.v[2];
+  SR.getElementById('vwhen').textContent='The read at '+fmtT(C.B[k].mEnd+1)+' ET · '+dateLabel(DAYS[S.day].d);
+  const tag={good:'Supports',warn:'Caution',bad:'Against',info:'Neutral'};
+  SR.getElementById('signals').innerHTML=R.sig.map(s=>`<li><span class="pill ${s[0]}">${s[1]}</span><span class="what">${s[2]}</span><span class="val">${s[3]}</span></li>`).join('');
+  SR.getElementById('asoft').textContent=fmtT(C.B[k].mEnd+1)+(k===C.n-1?' (latest)':'');
+}
+function renderReadout(){
+  const i=S.hover??(S.asOf??C.n-1), b=C.B[i];
+  const bp=b.v?C.buy[i]/b.v*100:50;
+  SR.getElementById('readout').innerHTML=
+    `<span><b>${fmtT(b.m)}</b></span><span>O <b>${fmtP(b.o)}</b> H <b>${fmtP(b.h)}</b> L <b>${fmtP(b.l)}</b> C <b>${fmtP(b.c)}</b></span>`+
+    `<span>Vol <b>${fmtV(b.v)}</b>${C.typ[i]?` (${(b.v/C.typ[i]).toFixed(1)}× typical)`:''}</span><span>Buy <b>${bp.toFixed(0)}%</b></span>`+
+    `<span>VWAP <b>${fmtP(C.vwap[i])}</b></span><span>RVOL <b>${C.rvol[i]!=null?C.rvol[i].toFixed(2)+'×':'–'}</b></span>`+
+    `<span>RSI <b>${C.rsi[i]!=null?C.rsi[i].toFixed(0):'–'}</b> MFI <b>${C.mfi[i]!=null?C.mfi[i].toFixed(0):'–'}</b></span>`;
+}
+function renderHeader(){
+  const D=DAYS[S.day], last=D.c[D.c.length-1];
+  const prev = S.day>0 ? DAYS[S.day-1].c[DAYS[S.day-1].c.length-1] : null;
+  const ref = S.day===DAYS.length-1 ? RAW.prevClose : prev;
+  SR.getElementById('qpx').textContent='$'+last.toFixed(2);
+  const q=SR.getElementById('qchg');
+  if(ref){ const ch=(last/ref-1)*100; q.textContent=(ch>=0?'+':'')+ch.toFixed(2)+'%'; q.className='chg '+(ch>=0?'up':'dn'); q.hidden=false; } else q.hidden=true;
+  const isToday=S.day===DAYS.length-1;
+  SR.getElementById('qsub').textContent = isToday ? 'as of '+fmtT(D.m[D.m.length-1]+1)+' ET today · vs prior close $'+RAW.prevClose.toFixed(2) : 'close on '+dateLabel(D.d)+(D.m.length<390?' (half day)':'');
+  const cumT=SR.getElementById('cum-title'), cumD=SR.getElementById('cum-desc');
+  if(S.cum==='ad'){cumT.textContent='Accumulation / Distribution'; cumD.textContent='Running total of the net pressure above. Rising means shares are being accumulated. If price makes a new high but this line doesn\'t, buying is thinning out underneath the move.';}
+  else {cumT.textContent='On-Balance Volume (OBV)'; cumD.textContent='Adds a bar\'s whole volume when it closes up and subtracts it when it closes down. Cruder than A/D, but the same test applies: it should confirm new price highs.';}
+}
+function full(){
+  C=compute(S.day,S.iv);
+  const sl=SR.getElementById('asof'); sl.max=C.n-1; if(S.asOf==null||S.asOf>C.n-1) sl.value=C.n-1; else sl.value=S.asOf;
+  renderHeader(); renderRead(); renderReadout(); renderCharts();
+}
+// day chips
+const dayWrap=SR.getElementById('days');
+DAYS.forEach((D,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=i===DAYS.length-1?'Today':dateLabel(D.d); b.setAttribute('aria-pressed',i===S.day); b.onclick=()=>{S.day=i;S.asOf=null;S.hover=null;[...dayWrap.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));full();}; dayWrap.appendChild(b); });
+SR.querySelectorAll('#ivs button').forEach(b=>b.onclick=()=>{ const old=S.iv, nv=+b.dataset.iv; if(S.asOf!=null){ const m=C.B[S.asOf].mEnd; S.asOf=Math.min(Math.floor(m/nv), Math.ceil(DAYS[S.day].m.length/nv)-1);} S.iv=nv; S.hover=null; SR.querySelectorAll('#ivs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); full(); });
+SR.querySelectorAll('#cummode button').forEach(b=>b.onclick=()=>{ S.cum=b.dataset.m; try{localStorage.setItem('sndk-cum',S.cum);}catch(e){} SR.querySelectorAll('#cummode button').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderHeader(); drawCum(C); });
+SR.querySelectorAll('#cummode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===S.cum));
+SR.getElementById('asof').addEventListener('input',e=>{ const v=+e.target.value; S.asOf= v>=C.n-1?null:v; renderRead(); renderReadout(); renderCharts(); });
+// hover
+SR.querySelectorAll('canvas').forEach(cv=>{
+  const pick=e=>{ const r=cv.getBoundingClientRect(); const x=e.clientX-r.left; const iw=r.width-PAD.l-PAD.r; let i=Math.floor((x-PAD.l)/iw*C.n); if(i<0||i>=C.n){ return null;} return i; };
+  cv.addEventListener('pointermove',e=>{ const i=pick(e); if(i!==S.hover){ S.hover=i; renderReadout(); renderCharts(); } });
+  cv.addEventListener('pointerleave',()=>{ S.hover=null; renderReadout(); renderCharts(); });
+});
+if(BP.ro) BP.ro.disconnect(); let rt; BP.ro=new ResizeObserver(()=>{ clearTimeout(rt); rt=setTimeout(()=>C&&renderCharts(),60); }); BP.ro.observe(SR.querySelector('.charts')); BP.redraw=()=>C&&renderCharts();
+
+
+SR.getElementById('asof-stamp').textContent = (()=>{ const D=DAYS[DAYS.length-1]; return fmtT(D.m[D.m.length-1]+1)+' on '+dateLabel(D.d); })();
+
+full();
+
+return S;
+}
+const SYMS=['SNDK','WDC','MU','AMD','INTC','STX','LRCX','TSM'];
+let sym=null; try{ sym=localStorage.getItem('bp-sym'); }catch(e){} if(!SYMS.includes(sym)) sym='SNDK';
+const etFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function toRaw(payload, s){
+  const r=((payload&&payload.data&&payload.data.results)||[]).find(x=>x.symbol===s); if(!r) return null;
+  const days=new Map();
+  for(const b of (r.bars||[])){
+    if(b.interpolated) continue;
+    const p={}; for(const x of etFmt.formatToParts(new Date(b.begins_at))) p[x.type]=x.value;
+    const d=p.year+'-'+p.month+'-'+p.day, m=(+p.hour)*60+(+p.minute)-570;
+    if(m<0||m>=390) continue;
+    if(!days.has(d)) days.set(d,{d,m:[],o:[],h:[],l:[],c:[],v:[]});
+    const D=days.get(d); D.m.push(m); D.o.push(+b.open_price); D.h.push(+b.high_price); D.l.push(+b.low_price); D.c.push(+b.close_price); D.v.push(+b.volume||0);
+  }
+  const arr=[...days.values()].sort((a,b)=>a.d<b.d?-1:1).slice(-7);
+  if(arr.length<2) return null;
+  const pd=arr[arr.length-2];
+  return {sym:s, prevClose:pd.c[pd.c.length-1], asOf:new Date().toISOString(), days:arr};
+}
+function frame(msg){
+  SR.innerHTML=''; SR.appendChild(TPL.content.cloneNode(true));
+  const sel=SR.getElementById('bpSym');
+  sel.innerHTML=SYMS.map(x=>'<option'+(x===sym?' selected':'')+'>'+x+'</option>').join('');
+  sel.onchange=()=>{ sym=sel.value; try{ localStorage.setItem('bp-sym',sym); }catch(e){} BP.S=null; start(); };
+  SR.getElementById('bpTitle').textContent=sym;
+  if(msg) SR.getElementById('qsub').textContent=msg;
+}
+let mcp=null;
+async function start(){
+  if(BP.stop){ try{ BP.stop(); }catch(e){} BP.stop=null; }
+  frame('Loading '+sym+' minute bars for the last 7 sessions…');
+  if(!mcp){ try{ mcp=await window.claude.use('mcp'); }catch(e){ mcp=null; } }
+  if(!mcp){ frame('Live data is not available in this view.'); return; }
+  const st=new Date(); st.setUTCDate(st.getUTCDate()-11); st.setUTCHours(0,0,0,0);
+  const mine=sym;
+  BP.stop=mcp.watchTool('RobinhoodClaude','get_equity_historicals',{symbols:[sym], start_time:st.toISOString(), interval:'minute', bounds:'regular'},(ev)=>{
+    if(mine!==sym) return;
+    if(ev.type==='data'){
+      // don't pull the view out from under someone replaying an earlier minute or another day
+      if(BP.S && (BP.S.asOf!=null || BP.S.day!==BP.S._last)) return;
+      const raw=toRaw(ev.result.payload, sym);
+      if(!raw){ if(!BP.S) frame('Not enough minute bars for '+sym+' yet.'); return; }
+      frame(); BP.S=bpBoot(raw, BP.S);
+    } else if(!BP.S){ frame('Could not load minute bars ('+((ev.error&&ev.error.code)||'error')+').'); }
+  },{refetchInterval:60000});
+}
+start();
 })();
 </script>
 
