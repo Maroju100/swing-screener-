@@ -296,27 +296,22 @@
       <div class="card" id="pulseCard">
         <div class="card-hd">
           <div>
-            <div class="card-title">Ticker pulse &mdash; last 1 and 5 minutes, with alerts <span class="badge experimental">Observations &middot; not tested as signals</span></div>
-            <div class="card-sub">Rebuilt from the 1-minute bars on every refresh (about every 30 seconds) &middot; each row sums up what the stock did over the last 5 minutes &middot; the alert feed lists notable moments today, newest first</div>
+            <div class="card-title">Right now &mdash; how each stock is doing, how it looks, and whether to day-trade it</div>
+            <div class="card-sub">Rebuilt from the 1-minute bars on every refresh (about every 30 seconds) &middot; the verdict applies the dashboard's day-trading checklist to the latest minute</div>
           </div>
         </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px">
+        <div id="pulseMarket" style="margin-bottom:12px"></div>
+        <div id="pulseGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px"></div>
+        <div class="card-sub" style="margin-top:10px; border-left:3px solid var(--warning); padding-left:10px"><strong>How far to trust the verdict.</strong> "Candidate" means the stock meets every point of the dashboard's checklist right now: past the first 30 minutes and before 2:00 PM CT, ahead of the other semis and of SPY since the open, above VWAP, more buying than selling over 15 minutes, MACD rising, and not stretched. That same checklist, replayed over 12 weeks of 5-minute bars, <strong>lost $433 on $15,000 after costs</strong> (Day-Trading Routine Replay page). So a Candidate is a stock worth a close look, not a proven buy &mdash; keep size small and decide the exit before entering. This page places no orders.</div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:18px 0 6px">
           <div class="card-sub" style="font-weight:600; color:var(--text-primary)">Alerts today <span id="pulseAlertCount" class="num" style="color:var(--muted); font-weight:500"></span></div>
           <label class="card-sub" style="display:flex; align-items:center; gap:6px">Show
             <select id="pulseFilter" style="font:inherit; font-size:12px; padding:3px 6px; border:1px solid var(--border); border-radius:6px; background:var(--surface-1); color:var(--text-primary)"></select>
           </label>
         </div>
-        <div id="pulseAlerts" style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; background:var(--page)"></div>
-        <div class="table-scroll" style="margin-top:14px">
-          <table style="min-width:820px">
-            <thead><tr>
-              <th style="text-align:left">Symbol</th><th>Price</th><th>1 min</th><th>5 min</th><th>vs basket 5m</th><th>Volume 5m</th><th>Buying 5m</th><th>vs VWAP</th><th style="text-align:left">Last 5 minutes</th>
-            </tr></thead>
-            <tbody id="pulseBody"></tbody>
-          </table>
-        </div>
-        <div class="card-sub" style="margin-top:10px"><strong>What triggers an alert</strong> (thresholds fixed, not tuned): crossing VWAP after at least 10 minutes on the other side (and clearing it by 0.1%); a new high or low of the day after the first 15 minutes (at most every 30 minutes); one minute at 4&times; or more the volume of the previous 30 minutes; 75%+ of the last 5 minutes' volume on one side with the price moving that way on 1.5&times;+ volume; moving 1 point or more away from the basket in 5 minutes; a gap-down fully won back. Otherwise the same alert for the same stock is not repeated within 15 minutes. These limits were set to keep the feed readable, not chosen by P&amp;L. "Volume 5m" compares the last 5 minutes with the 30 minutes before them; "Buying" uses the tick rule (a minute counts as buying if it closed higher than the minute before).</div>
-        <div class="card-sub" style="margin-top:8px; border-left:3px solid var(--warning); padding-left:10px"><strong>Read these as things to look at, not instructions.</strong> None of these alerts has been backtested as a trading signal. When the dashboard's own checklist was replayed over 12 weeks of 5-minute bars it lost $433 on $15,000 after costs (see the Day-Trading Routine Replay page), so an alert is a prompt to check the chart, not a reason to trade. Informational only &mdash; this page places no orders.</div>
+        <div id="pulseAlerts" style="max-height:260px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; background:var(--page)"></div>
+        <div class="card-sub" style="margin-top:10px"><strong>What triggers an alert</strong> (not tested as signals): crossing VWAP after at least 10 minutes on the other side (and clearing it by 0.1%); a new high or low of the day after the first 15 minutes (at most every 30 minutes); one minute at 4&times; or more the volume of the previous 30 minutes; 75%+ of the last 5 minutes' volume on one side with the price moving that way on 1.5&times;+ volume; moving 1 point or more away from the basket in 5 minutes; a gap-down fully won back. Otherwise the same alert for the same stock is not repeated within 15 minutes. These limits were set to keep the feed readable, not chosen by P&amp;L.</div>
       </div>
 
       <div class="card" id="erCard">
@@ -1575,17 +1570,80 @@ function buildPulse() {
   });
   return { rows, alerts };
 }
-function pulseSummary(r) {
-  const x = r.x, parts = [];
-  const mv = Math.abs(x.c5) < 0.1 ? 'Flat' : (x.c5 > 0 ? `Up ${x.c5.toFixed(2)}%` : `Down ${Math.abs(x.c5).toFixed(2)}%`);
-  let vol = '';
-  if (x.rel5 !== null) vol = x.rel5 >= 1.5 ? ` on heavy volume (${x.rel5.toFixed(1)}&times;)` : (x.rel5 <= 0.6 ? ' on light volume' : '');
-  parts.push(mv + vol);
-  if (x.buyPct !== null) parts.push(x.buyPct >= 60 ? 'buyers in control' : (x.buyPct <= 40 ? 'sellers in control' : 'two-way trade'));
-  parts.push(x.above ? 'holding above VWAP' : 'below VWAP');
-  if (r.hiBefore > 0 && x.c >= r.hiBefore * 0.999) parts.push('at the day high');
-  else if (r.loBefore < Infinity && x.c <= r.loBefore * 1.001) parts.push('at the day low');
-  return parts.join(', ');
+// ----- plain-language read: how it's doing, how it looks, and the checklist verdict -----
+const READ = { openWaitMin: 30, lastEntryMin: 330, choppyEr: 0.18, flowMin: 15 };
+function readTicker(sym, ctx) {
+  const tb = osTodayBars(sym);
+  if (tb.length < 2) return null;
+  const q = state.quotes[sym];
+  const last = tb[tb.length - 1];
+  const px = (q && q.ts && q.ts >= last.t) ? q.last : last.close;
+  const open = tb[0].open, prev = q && q.prevClose ? q.prevClose : null;
+  const dayPct = prev ? (px / prev - 1) * 100 : null;
+  const sinceOpen = (px / open - 1) * 100;
+  const vw = dayAnchoredVwapSeries(tb);
+  const vwNow = vw[vw.length - 1];
+  const vwapPct = vwNow ? (px / vwNow - 1) * 100 : null;
+  // how long on this side of VWAP
+  let sideMin = 0;
+  const above = vwNow ? px > vwNow : false;
+  for (let i = tb.length - 1; i >= 0 && vw[i] !== null; i--) { if ((tb[i].close > vw[i]) === above) sideMin++; else break; }
+  const k15 = Math.max(0, tb.length - 1 - READ.flowMin);
+  const c15 = (px / tb[k15].close - 1) * 100;
+  let buy = 0, sell = 0;
+  for (let i = k15 + 1; i < tb.length; i++) { const r = tb[i - 1].close; if (tb[i].close > r) buy += tb[i].volume; else if (tb[i].close < r) sell += tb[i].volume; }
+  const buyPct = buy + sell > 0 ? buy / (buy + sell) * 100 : null;
+  const hi = Math.max(...tb.map(b => b.high)), lo = Math.min(...tb.map(b => b.low));
+  const rangePos = hi > lo ? (px - lo) / (hi - lo) * 100 : 50;
+  const hist = macdHistSeries(tb.map(b => b.close));
+  const h1 = hist[hist.length - 1], h0 = hist[hist.length - 2];
+  const macdUp = h1 !== null && h0 !== null && h1 > 0 && h1 > h0;
+  const xc = exitConfidenceForSymbol(sym);
+  const stretched = xc.score !== null && xc.score >= 20;
+  const rank = ctx.rank[sym];
+  const vsBasket = ctx.basket[sym];
+  const vsSpy = ctx.spy !== null ? sinceOpen - ctx.spy : null;
+  const minutes = (last.t - tb[0].t) / 60000 + 1;
+  return { sym, px, dayPct, sinceOpen, vwNow, vwapPct, above, sideMin, c15, buyPct, hi, lo, rangePos, macdUp, stretched, rank, vsBasket, vsSpy, minutes, n: ctx.n };
+}
+const ordinal = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+const pctWord = (v, d = 1) => (v >= 0 ? 'up ' : 'down ') + Math.abs(v).toFixed(d) + '%';
+function tickerVerdict(r, mkt) {
+  const checks = [
+    ['ahead of the other semis', r.vsBasket !== null && r.vsBasket >= 0],
+    ['ahead of SPY', r.vsSpy !== null && r.vsSpy > 0],
+    ['above VWAP', r.above],
+    ['more buying than selling', r.buyPct !== null && r.buyPct > 50],
+    ['MACD rising', r.macdUp],
+    ['not stretched', !r.stretched],
+  ];
+  const missing = checks.filter(c => !c[1]).map(c => c[0]);
+  const stop = r.vwNow ? '$' + r.vwNow.toFixed(2) : 'VWAP';
+  if (r.minutes < READ.openWaitMin) return { label: 'Wait', cls: 'flat', rank: 2, text: `Too early: the first 30 minutes are noisy. Check again after 9:00 AM CT.` };
+  if (r.minutes >= READ.lastEntryMin) return { label: 'No new trades', cls: 'flat', rank: 3, text: `Past 2:00 PM CT: the checklist opens nothing new this late; anything open is closed by the end of the day.` };
+  if (!missing.length) return { label: 'Candidate', cls: 'up', rank: 0, text: `Meets the whole checklist${mkt.choppy ? ' (choppy day: half size)' : ''}. The idea is to buy a dip toward VWAP (${stop}) that holds, and get out if it closes below ${stop}.` };
+  if (missing.length === 1 && missing[0] === 'not stretched') return { label: "Don't chase", cls: 'warn', rank: 1, text: `Strong, but stretched ${r.vwapPct.toFixed(1)}% above VWAP. Wait for a pullback toward ${stop} rather than buying here.` };
+  if (!r.above && r.vsBasket !== null && r.vsBasket < 0) return { label: 'Avoid', cls: 'down', rank: 4, text: `Weak: below VWAP and lagging the other semis. Nothing to buy here unless that changes.` };
+  return { label: 'Not yet', cls: 'flat', rank: 2, text: `Meets ${6 - missing.length} of 6. Missing: ${missing.join(', ')}.` };
+}
+function tickerDoing(r) {
+  const parts = [];
+  parts.push(r.dayPct !== null ? `${pctWord(r.dayPct)} on the day` : `${pctWord(r.sinceOpen)} since the open`);
+  parts.push(`${pctWord(r.sinceOpen)} from the open`);
+  const rk = r.rank === 1 ? 'the strongest of the 8 semis' : r.rank === r.n ? 'the weakest of the 8' : `${ordinal(r.rank)} strongest of the 8`;
+  let s = parts.join(', ') + ` &mdash; ${rk}`;
+  if (r.vsSpy !== null) s += Math.abs(r.vsSpy) < 0.1 ? ', in line with SPY' : (r.vsSpy > 0 ? `, ${r.vsSpy.toFixed(1)} points better than SPY` : `, ${Math.abs(r.vsSpy).toFixed(1)} points worse than SPY`);
+  return s + '.';
+}
+function tickerLooking(r) {
+  const s = [];
+  const trend = Math.abs(r.c15) < 0.15 ? 'Going sideways' : (r.c15 > 0 ? `Rising (${r.c15.toFixed(2)}%)` : `Slipping (${r.c15.toFixed(2)}%)`);
+  s.push(`${trend} over the last 15 minutes`);
+  if (r.buyPct !== null) s.push(r.buyPct >= 60 ? 'buyers in control' : (r.buyPct <= 40 ? 'sellers in control' : 'buyers and sellers evenly matched'));
+  let w = '';
+  if (r.vwNow) w = r.above ? `Above VWAP ($${r.vwNow.toFixed(2)}) for ${r.sideMin} min` : `Below VWAP ($${r.vwNow.toFixed(2)}) for ${r.sideMin} min`;
+  const where = r.rangePos >= 85 ? 'near the day high' : (r.rangePos <= 15 ? 'near the day low' : (r.rangePos >= 60 ? 'in the upper part of the day range' : (r.rangePos <= 40 ? 'in the lower part of the day range' : 'mid-range')));
+  return `${s.join(', ')}. ${w}, ${where}.`;
 }
 function renderPulse() {
   const sel = $('pulseFilter');
@@ -1595,30 +1653,55 @@ function renderPulse() {
   }
   const m = buildPulse();
   if (!m.rows.length) {
-    $('pulseBody').innerHTML = `<tr><td colspan="9" style="text-align:left; color:var(--muted)">Waiting for today's first minutes of trading</td></tr>`;
+    $('pulseMarket').innerHTML = `<span class="badge flat">Waiting for the open</span> <span style="color:var(--muted); font-size:12.5px">the read starts with today's first minutes of trading</span>`;
+    $('pulseGrid').innerHTML = '';
     $('pulseAlerts').innerHTML = '<div class="signal-log-empty" style="padding:12px">No alerts yet today.</div>';
     $('pulseAlertCount').textContent = '';
     return;
   }
-  const cell = (v, d, suf) => osSigned(v, d, suf);
-  $('pulseBody').innerHTML = m.rows.map(r => {
-    const x = r.x;
-    const volCell = x.rel5 === null ? '<span style="color:var(--muted)">&mdash;</span>' : `<span style="color:${x.rel5 >= 1.5 ? 'var(--text-primary); font-weight:700' : 'var(--text-secondary)'}">${x.rel5.toFixed(1)}&times;</span>`;
-    const buyCell = x.buyPct === null ? '<span style="color:var(--muted)">&mdash;</span>'
-      : `<span style="color:${x.buyPct >= 60 ? 'var(--good)' : (x.buyPct <= 40 ? 'var(--critical)' : 'var(--text-secondary)')}">${x.buyPct.toFixed(0)}%</span>`;
-    const vwapPct = x.vwap ? (x.c / x.vwap - 1) * 100 : null;
-    return `<tr>
-      <td style="text-align:left"><span class="sym-cell"><span class="sym-swatch" style="background:${cssColor(r.sym)}"></span>${r.sym}</span></td>
-      <td class="num">${x.c.toFixed(2)}</td>
-      <td class="num">${cell(x.c1, 2, '%')}</td>
-      <td class="num" style="font-weight:700">${cell(x.c5, 2, '%')}</td>
-      <td class="num">${cell(r.vb, 2, ' pp')}</td>
-      <td class="num">${volCell}</td>
-      <td class="num">${buyCell}</td>
-      <td class="num">${cell(vwapPct, 2, '%')}</td>
-      <td style="text-align:left; white-space:normal; min-width:240px">${pulseSummary(r)}</td>
-    </tr>`;
-  }).join('');
+  // market context
+  const so = {}, syms = [];
+  for (const sym of SYMBOLS) { const tb = osTodayBars(sym); if (tb.length >= 2) { const q = state.quotes[sym]; const lb = tb[tb.length - 1]; const px = (q && q.ts && q.ts >= lb.t) ? q.last : lb.close; so[sym] = (px / tb[0].open - 1) * 100; syms.push(sym); } }
+  const sb = osTodayBars(BENCH_SYM);
+  const spy = sb.length >= 2 ? (sb[sb.length - 1].close / sb[0].open - 1) * 100 : null;
+  const ordered = [...syms].sort((a, b) => so[b] - so[a]);
+  const rank = {}; ordered.forEach((s, i) => rank[s] = i + 1);
+  const basket = {};
+  for (const s of syms) { const o = syms.filter(x => x !== s).map(x => so[x]); basket[s] = o.length ? so[s] - o.reduce((a, b) => a + b, 0) / o.length : null; }
+  const ctx = { rank, basket, spy, n: syms.length };
+  const reads = syms.map(s => readTicker(s, ctx)).filter(Boolean);
+  const ers = syms.map(s => efficiencyRatio(state.bars[s], 30)).filter(v => v && v.complete).map(v => v.er);
+  const er30 = ers.length ? ers.reduce((a, b) => a + b, 0) / ers.length : null;
+  const mkt = { choppy: er30 !== null && er30 < READ.choppyEr };
+  const verdicts = reads.map(r => ({ r, v: tickerVerdict(r, mkt) }));
+  const avgSo = syms.reduce((a, s) => a + so[s], 0) / syms.length;
+  const aboveN = reads.filter(r => r.above).length;
+  const cands = verdicts.filter(x => x.v.label === 'Candidate').map(x => x.r.sym);
+  const minutes = Math.max(...reads.map(r => r.minutes));
+  let call, callCls;
+  if (minutes < READ.openWaitMin) { call = 'Too early to trade &mdash; let the first 30 minutes settle (until 9:00 AM CT).'; callCls = 'flat'; }
+  else if (minutes >= READ.lastEntryMin) { call = 'Late in the day &mdash; the checklist takes no new trades after 2:00 PM CT.'; callCls = 'flat'; }
+  else if (mkt.choppy && !cands.length) { call = 'Choppy morning and nothing meets the checklist &mdash; a day to sit out or trade very small.'; callCls = 'down'; }
+  else if (cands.length) { call = `${cands.join(', ')} ${cands.length === 1 ? 'meets' : 'meet'} the checklist right now${mkt.choppy ? ' (choppy day: half size)' : ''}. Worth a close look &mdash; not a proven buy.`; callCls = 'up'; }
+  else if (aboveN <= 2 && avgSo < 0) { call = 'Semis are weak right now: most are below VWAP and down from the open. Nothing to buy on this checklist.'; callCls = 'down'; }
+  else { call = 'Nothing meets the full checklist right now. Wait for a stock to line up rather than forcing a trade.'; callCls = 'flat'; }
+  const mood = avgSo >= 0.3 ? `rising (basket ${pctWord(avgSo)} from the open)` : avgSo <= -0.3 ? `falling (basket ${pctWord(avgSo)} from the open)` : `flat (basket ${pctWord(avgSo, 2)} from the open)`;
+  $('pulseMarket').innerHTML = `<div style="border:1px solid var(--border); border-radius:10px; padding:12px 14px; background:var(--page)">
+      <div style="display:flex; gap:10px; align-items:baseline; flex-wrap:wrap"><span class="badge ${callCls === 'up' ? 'accel-up' : callCls === 'down' ? 'accel-down' : 'flat'}" style="font-size:12.5px">Should we day-trade now?</span><span style="font-size:14px; font-weight:600">${call}</span></div>
+      <div style="margin-top:6px; font-size:13px; color:var(--text-secondary)">The semis are ${mood}; ${aboveN} of ${reads.length} are above VWAP; SPY is ${spy === null ? 'n/a' : pctWord(spy, 2)} from the open. The morning was ${er30 === null ? 'not measured yet' : mkt.choppy ? `choppy (efficiency ${er30.toFixed(2)})` : `orderly (efficiency ${er30.toFixed(2)})`}.</div>
+    </div>`;
+  verdicts.sort((a, b) => a.v.rank - b.v.rank || (b.r.vsBasket ?? 0) - (a.r.vsBasket ?? 0));
+  const bcls = { up: 'accel-up', down: 'accel-down', warn: 'warn', flat: 'flat' };
+  $('pulseGrid').innerHTML = verdicts.map(({ r, v }) => `<div style="border:1px solid var(--border); border-radius:10px; padding:11px 13px; background:var(--surface-1)${v.label === 'Candidate' ? '; border-color:color-mix(in srgb, var(--good) 55%, var(--border))' : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+        <span class="sym-cell" style="font-size:14px"><span class="sym-swatch" style="background:${cssColor(r.sym)}"></span>${r.sym} <span class="num" style="font-weight:500; color:var(--text-secondary); font-size:12.5px">$${r.px.toFixed(2)}</span></span>
+        <span class="badge ${bcls[v.cls]}" style="font-size:11.5px">${v.label}</span>
+      </div>
+      <div style="font-size:12.5px; margin-top:7px; line-height:1.5"><strong>Doing:</strong> <span style="color:var(--text-secondary)">${tickerDoing(r)}</span></div>
+      <div style="font-size:12.5px; margin-top:4px; line-height:1.5"><strong>Looking:</strong> <span style="color:var(--text-secondary)">${tickerLooking(r)}</span></div>
+      <div style="font-size:12.5px; margin-top:4px; line-height:1.5"><strong>Day-trade?</strong> <span style="color:var(--text-secondary)">${v.text}</span></div>
+    </div>`).join('');
+
   const firstRender = pulseSeen === null;
   if (firstRender) pulseSeen = new Map();
   const nowMs = Date.now();
@@ -4166,7 +4249,7 @@ function renderAll() {
   $('emptyState').style.display = 'none';
   renderMarketRegime();
   try { renderOpeningStrength(); } catch (e) { $('osSummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
-  try { renderPulse(); } catch (e) { $('pulseBody').innerHTML = `<tr><td colspan="9" style="text-align:left; color:var(--muted)">Unavailable: ${String(e && e.message || e)}</td></tr>`; }
+  try { renderPulse(); } catch (e) { $('pulseMarket').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
   try { renderBsDay(); } catch (e) { $('bsDaySummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
   renderEfficiencyRatio();
   renderSignedEfficiencyRatio();
