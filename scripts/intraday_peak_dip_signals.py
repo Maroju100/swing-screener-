@@ -133,9 +133,9 @@ def run():
         bars = D[s]
         for d in days_all:
             idx = prepd[s].get(d)
-            if not idx or len(idx) < LAST_IDX + H60 + 2: continue
+            if not idx or len(idx) < 40: continue
             last_fire = {}
-            for k in range(FIRST_IDX, LAST_IDX + 1):
+            for k in range(FIRST_IDX, min(LAST_IDX, len(idx) - H60 - 1) + 1):
                 entry = bars[idx[k + 1]]['o']
                 f30 = (bars[idx[k + H30]]['c'] / entry - 1) * 1e4
                 f60 = (bars[idx[k + H60]]['c'] / entry - 1) * 1e4
