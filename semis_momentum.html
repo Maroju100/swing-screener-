@@ -293,6 +293,32 @@
         <div class="card-sub" style="margin-top:8px"><strong>How it is counted:</strong> Robinhood's bars carry no trade-by-trade data, so each minute's whole volume goes to one side &mdash; buying if that minute closed higher than the minute before, selling if lower, neither if unchanged (the "tick rule"). It is a rough read of pressure, not a count of who initiated trades: every share bought was also sold. "Basket" adds up dollar volume across the 8 semis, because share counts are not comparable between a $60 and a $700 stock. Informational only &mdash; not tested as a signal.</div>
       </div>
 
+      <div class="card" id="pulseCard">
+        <div class="card-hd">
+          <div>
+            <div class="card-title">Ticker pulse &mdash; last 1 and 5 minutes, with alerts <span class="badge experimental">Observations &middot; not tested as signals</span></div>
+            <div class="card-sub">Rebuilt from the 1-minute bars on every refresh (about every 30 seconds) &middot; each row sums up what the stock did over the last 5 minutes &middot; the alert feed lists notable moments today, newest first</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px">
+          <div class="card-sub" style="font-weight:600; color:var(--text-primary)">Alerts today <span id="pulseAlertCount" class="num" style="color:var(--muted); font-weight:500"></span></div>
+          <label class="card-sub" style="display:flex; align-items:center; gap:6px">Show
+            <select id="pulseFilter" style="font:inherit; font-size:12px; padding:3px 6px; border:1px solid var(--border); border-radius:6px; background:var(--surface-1); color:var(--text-primary)"></select>
+          </label>
+        </div>
+        <div id="pulseAlerts" style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; background:var(--page)"></div>
+        <div class="table-scroll" style="margin-top:14px">
+          <table style="min-width:820px">
+            <thead><tr>
+              <th style="text-align:left">Symbol</th><th>Price</th><th>1 min</th><th>5 min</th><th>vs basket 5m</th><th>Volume 5m</th><th>Buying 5m</th><th>vs VWAP</th><th style="text-align:left">Last 5 minutes</th>
+            </tr></thead>
+            <tbody id="pulseBody"></tbody>
+          </table>
+        </div>
+        <div class="card-sub" style="margin-top:10px"><strong>What triggers an alert</strong> (thresholds fixed, not tuned): crossing VWAP after at least 10 minutes on the other side (and clearing it by 0.1%); a new high or low of the day after the first 15 minutes (at most every 30 minutes); one minute at 4&times; or more the volume of the previous 30 minutes; 75%+ of the last 5 minutes' volume on one side with the price moving that way on 1.5&times;+ volume; moving 1 point or more away from the basket in 5 minutes; a gap-down fully won back. Otherwise the same alert for the same stock is not repeated within 15 minutes. These limits were set to keep the feed readable, not chosen by P&amp;L. "Volume 5m" compares the last 5 minutes with the 30 minutes before them; "Buying" uses the tick rule (a minute counts as buying if it closed higher than the minute before).</div>
+        <div class="card-sub" style="margin-top:8px; border-left:3px solid var(--warning); padding-left:10px"><strong>Read these as things to look at, not instructions.</strong> None of these alerts has been backtested as a trading signal. When the dashboard's own checklist was replayed over 12 weeks of 5-minute bars it lost $433 on $15,000 after costs (see the Day-Trading Routine Replay page), so an alert is a prompt to check the chart, not a reason to trade. Informational only &mdash; this page places no orders.</div>
+      </div>
+
       <div class="card" id="erCard">
         <div class="card-hd">
           <div>
@@ -1435,6 +1461,180 @@ function renderOpeningStrength() {
   if (laggards.length) parts.push(`<span class="badge accel-down" style="font-size:13px">Lagging: ${laggards.join(', ')}</span>`);
   if (!parts.length) parts.push(`<span class="badge flat" style="font-size:13px">No stock is clearly bucking the basket</span>`);
   $('osSummary').innerHTML = parts.join(' ') + ctx;
+}
+
+// ---------- Ticker pulse: last 1 / 5 minutes per symbol, plus an alert feed ----------
+// Added 2026-12-07 at the user's request. Deterministic like the rest of the page:
+// every refresh replays today's 1-min bars, and an alert at bar i uses only bars
+// up to i, so the feed is the same whenever the page is opened. Thresholds were
+// fixed when written and are NOT tuned or validated as trading signals.
+// Repeat windows and the VWAP hold rule were set 2026-12-07 to keep the feed readable (Dec 4 gave 235
+// alerts without them); they were chosen by alert count, never by P&L.
+const PULSE = { volBaseBars: 30, volSpike: 4.0, sidePct: 75, sideVol: 1.5, breakPP: 1.0, repeatMin: 15, extremeRepeatMin: 30, vwapHoldBars: 10, vwapClearPct: 0.1, warmupBars: 5, dayExtremeAfter: 15 };
+let pulseSeen = null;            // alert id -> time first shown ("new" highlight lasts 2 minutes)
+let pulseFilterVal = 'ALL';
+// A VWAP cross counts only after the price spent the previous vwapHoldBars minutes on the other side
+// and now closes at least vwapClearPct beyond it - so chop around VWAP is not reported every minute.
+function vwapCross(tb, vw, i, dir) {
+  if (i < PULSE.vwapHoldBars || vw[i] === null) return false;
+  if (dir > 0 ? !(tb[i].close > vw[i] * (1 + PULSE.vwapClearPct / 100)) : !(tb[i].close < vw[i] * (1 - PULSE.vwapClearPct / 100))) return false;
+  for (let k = i - PULSE.vwapHoldBars; k < i; k++) {
+    if (vw[k] === null) return false;
+    if (dir > 0 ? tb[k].close > vw[k] : tb[k].close < vw[k]) return false;
+  }
+  return true;
+}
+function pulseSeries(sym) {
+  const tb = osTodayBars(sym);
+  if (tb.length < 2) return null;
+  const vw = dayAnchoredVwapSeries(tb);
+  const out = [];
+  let hi = -Infinity, lo = Infinity;
+  for (let i = 0; i < tb.length; i++) {
+    const b = tb[i], c = b.close;
+    const prev = i ? tb[i - 1].close : b.open;
+    const c1 = (c / prev - 1) * 100;
+    const b5 = i >= 5 ? tb[i - 5].close : tb[0].open;
+    const c5 = (c / b5 - 1) * 100;
+    let buy = 0, sell = 0;
+    for (let k = Math.max(0, i - 4); k <= i; k++) {
+      const ref = k ? tb[k - 1].close : tb[0].open;
+      if (tb[k].close > ref) buy += tb[k].volume; else if (tb[k].close < ref) sell += tb[k].volume;
+    }
+    const baseFrom = Math.max(0, i - 5 - PULSE.volBaseBars), baseTo = Math.max(0, i - 5);
+    let bs = 0, bn = 0;
+    for (let k = baseFrom; k < baseTo; k++) { bs += tb[k].volume; bn++; }
+    const base = bn >= 5 ? bs / bn : null;
+    let v5 = 0, n5 = 0;
+    for (let k = Math.max(0, i - 4); k <= i; k++) { v5 += tb[k].volume; n5++; }
+    const b1from = Math.max(0, i - PULSE.volBaseBars);
+    let s1 = 0, n1 = 0;
+    for (let k = b1from; k < i; k++) { s1 += tb[k].volume; n1++; }
+    const newHigh = i > 0 && b.high > hi, newLow = i > 0 && b.low < lo;
+    out.push({
+      t: b.t, c, c1, c5, vwap: vw[i],
+      buyPct: buy + sell > 0 ? buy / (buy + sell) * 100 : null,
+      rel5: base ? (v5 / n5) / base : null,
+      rel1: n1 >= 5 && s1 > 0 ? b.volume / (s1 / n1) : null,
+      above: vw[i] !== null && c > vw[i],
+      crossUp: vwapCross(tb, vw, i, +1),
+      crossDn: vwapCross(tb, vw, i, -1),
+      newHigh, newLow, hiBefore: hi, loBefore: lo,
+    });
+    hi = Math.max(hi, b.high); lo = Math.min(lo, b.low);
+  }
+  return { tb, s: out, open: tb[0].open, prev: state.quotes[sym]?.prevClose || null };
+}
+function buildPulse() {
+  const ser = {};
+  for (const sym of SYMBOLS) { const p = pulseSeries(sym); if (p) ser[sym] = p; }
+  const syms = Object.keys(ser);
+  // basket 5-min move by bar time (average of the other symbols at that minute)
+  const c5At = {};
+  for (const sym of syms) { c5At[sym] = new Map(ser[sym].s.map(x => [x.t, x.c5])); }
+  const vsBasket = (sym, t, c5) => {
+    const o = syms.filter(s => s !== sym).map(s => c5At[s].get(t)).filter(v => v !== undefined);
+    return o.length ? c5 - o.reduce((a, b) => a + b, 0) / o.length : null;
+  };
+  const alerts = [];
+  for (const sym of syms) {
+    const { s, prev, open } = ser[sym];
+    const last = {};
+    let gapDone = false;
+    const push = (i, type, kind, msg) => {
+      const t = s[i].t;
+      const gap = (type === 'hod' || type === 'lod') ? PULSE.extremeRepeatMin : PULSE.repeatMin;
+      if (last[type] !== undefined && t - last[type] < gap * 60000) return;
+      last[type] = t;
+      alerts.push({ id: sym + '|' + type + '|' + t, sym, t, type, kind, msg });
+    };
+    for (let i = PULSE.warmupBars; i < s.length; i++) {
+      const x = s[i];
+      const money = v => '$' + v.toFixed(2);
+      if (x.crossUp) push(i, 'vwapUp', 'up', `Crossed above VWAP (${money(x.vwap)})${x.buyPct !== null ? `, ${x.buyPct.toFixed(0)}% buying over 5 min` : ''}`);
+      if (x.crossDn) push(i, 'vwapDn', 'down', `Fell below VWAP (${money(x.vwap)})${x.buyPct !== null ? `, ${(100 - x.buyPct).toFixed(0)}% selling over 5 min` : ''}`);
+      if (i >= PULSE.dayExtremeAfter && x.newHigh) push(i, 'hod', 'up', `New high of the day ${money(x.c)}${x.rel1 ? ` on ${x.rel1.toFixed(1)}&times; volume` : ''}`);
+      if (i >= PULSE.dayExtremeAfter && x.newLow) push(i, 'lod', 'down', `New low of the day ${money(x.c)}${x.rel1 ? ` on ${x.rel1.toFixed(1)}&times; volume` : ''}`);
+      if (i >= PULSE.dayExtremeAfter && x.rel1 !== null && x.rel1 >= PULSE.volSpike)
+        push(i, 'spike', x.c1 > 0 ? 'up' : (x.c1 < 0 ? 'down' : 'note'), `Volume spike: ${x.rel1.toFixed(1)}&times; the last 30 minutes in one minute, price ${x.c1 >= 0 ? '+' : ''}${x.c1.toFixed(2)}%`);
+      if (x.buyPct !== null && x.rel5 !== null && x.rel5 >= PULSE.sideVol) {
+        if (x.buyPct >= PULSE.sidePct && x.c5 > 0) push(i, 'buyers', 'up', `Heavy buying: ${x.buyPct.toFixed(0)}% of 5-minute volume, +${x.c5.toFixed(2)}% on ${x.rel5.toFixed(1)}&times; volume`);
+        if (x.buyPct <= 100 - PULSE.sidePct && x.c5 < 0) push(i, 'sellers', 'down', `Heavy selling: ${(100 - x.buyPct).toFixed(0)}% of 5-minute volume, ${x.c5.toFixed(2)}% on ${x.rel5.toFixed(1)}&times; volume`);
+      }
+      const vb = vsBasket(sym, x.t, x.c5);
+      if (vb !== null && vb >= PULSE.breakPP) push(i, 'ahead', 'up', `Pulling ahead of the basket: ${vb >= 0 ? '+' : ''}${vb.toFixed(2)} points in 5 minutes`);
+      if (vb !== null && vb <= -PULSE.breakPP) push(i, 'behind', 'down', `Falling behind the basket: ${vb.toFixed(2)} points in 5 minutes`);
+      if (!gapDone && prev && open < prev * (1 - OS_GAP_MIN_PCT / 100) && x.c >= prev) { gapDone = true; push(i, 'gap', 'up', `Opening gap filled: back above yesterday's close ${money(prev)}`); }
+    }
+  }
+  alerts.sort((a, b) => b.t - a.t || a.sym.localeCompare(b.sym));
+  const rows = syms.map(sym => {
+    const { s } = ser[sym];
+    const x = s[s.length - 1];
+    return { sym, x, vb: vsBasket(sym, x.t, x.c5), hiBefore: Math.max(x.hiBefore, ser[sym].tb[ser[sym].tb.length - 1].high), loBefore: Math.min(x.loBefore, ser[sym].tb[ser[sym].tb.length - 1].low) };
+  });
+  return { rows, alerts };
+}
+function pulseSummary(r) {
+  const x = r.x, parts = [];
+  const mv = Math.abs(x.c5) < 0.1 ? 'Flat' : (x.c5 > 0 ? `Up ${x.c5.toFixed(2)}%` : `Down ${Math.abs(x.c5).toFixed(2)}%`);
+  let vol = '';
+  if (x.rel5 !== null) vol = x.rel5 >= 1.5 ? ` on heavy volume (${x.rel5.toFixed(1)}&times;)` : (x.rel5 <= 0.6 ? ' on light volume' : '');
+  parts.push(mv + vol);
+  if (x.buyPct !== null) parts.push(x.buyPct >= 60 ? 'buyers in control' : (x.buyPct <= 40 ? 'sellers in control' : 'two-way trade'));
+  parts.push(x.above ? 'holding above VWAP' : 'below VWAP');
+  if (r.hiBefore > 0 && x.c >= r.hiBefore * 0.999) parts.push('at the day high');
+  else if (r.loBefore < Infinity && x.c <= r.loBefore * 1.001) parts.push('at the day low');
+  return parts.join(', ');
+}
+function renderPulse() {
+  const sel = $('pulseFilter');
+  if (sel && !sel.options.length) {
+    sel.innerHTML = ['ALL', ...SYMBOLS].map(s => `<option value="${s}">${s === 'ALL' ? 'All symbols' : s}</option>`).join('');
+    sel.addEventListener('change', () => { pulseFilterVal = sel.value; renderPulse(); });
+  }
+  const m = buildPulse();
+  if (!m.rows.length) {
+    $('pulseBody').innerHTML = `<tr><td colspan="9" style="text-align:left; color:var(--muted)">Waiting for today's first minutes of trading</td></tr>`;
+    $('pulseAlerts').innerHTML = '<div class="signal-log-empty" style="padding:12px">No alerts yet today.</div>';
+    $('pulseAlertCount').textContent = '';
+    return;
+  }
+  const cell = (v, d, suf) => osSigned(v, d, suf);
+  $('pulseBody').innerHTML = m.rows.map(r => {
+    const x = r.x;
+    const volCell = x.rel5 === null ? '<span style="color:var(--muted)">&mdash;</span>' : `<span style="color:${x.rel5 >= 1.5 ? 'var(--text-primary); font-weight:700' : 'var(--text-secondary)'}">${x.rel5.toFixed(1)}&times;</span>`;
+    const buyCell = x.buyPct === null ? '<span style="color:var(--muted)">&mdash;</span>'
+      : `<span style="color:${x.buyPct >= 60 ? 'var(--good)' : (x.buyPct <= 40 ? 'var(--critical)' : 'var(--text-secondary)')}">${x.buyPct.toFixed(0)}%</span>`;
+    const vwapPct = x.vwap ? (x.c / x.vwap - 1) * 100 : null;
+    return `<tr>
+      <td style="text-align:left"><span class="sym-cell"><span class="sym-swatch" style="background:${cssColor(r.sym)}"></span>${r.sym}</span></td>
+      <td class="num">${x.c.toFixed(2)}</td>
+      <td class="num">${cell(x.c1, 2, '%')}</td>
+      <td class="num" style="font-weight:700">${cell(x.c5, 2, '%')}</td>
+      <td class="num">${cell(r.vb, 2, ' pp')}</td>
+      <td class="num">${volCell}</td>
+      <td class="num">${buyCell}</td>
+      <td class="num">${cell(vwapPct, 2, '%')}</td>
+      <td style="text-align:left; white-space:normal; min-width:240px">${pulseSummary(r)}</td>
+    </tr>`;
+  }).join('');
+  const firstRender = pulseSeen === null;
+  if (firstRender) pulseSeen = new Map();
+  const nowMs = Date.now();
+  const shown = m.alerts.filter(a => pulseFilterVal === 'ALL' || a.sym === pulseFilterVal);
+  $('pulseAlertCount').textContent = `${shown.length}${pulseFilterVal === 'ALL' ? '' : ' for ' + pulseFilterVal}`;
+  const icon = k => k === 'up' ? '<span style="color:var(--good)">&#9650;</span>' : (k === 'down' ? '<span style="color:var(--critical)">&#9660;</span>' : '<span style="color:var(--warning)">&#9679;</span>');
+  $('pulseAlerts').innerHTML = shown.length ? shown.slice(0, 120).map(a => {
+    const isNew = !firstRender && (!pulseSeen.has(a.id) || nowMs - pulseSeen.get(a.id) < 120000);
+    return `<div style="display:flex; gap:10px; align-items:baseline; padding:7px 12px; border-bottom:1px solid var(--gridline); font-size:13px;${isNew ? ' background:color-mix(in srgb, var(--warning) 16%, transparent);' : ''}">
+      <span class="num" style="color:var(--muted); min-width:64px">${fmtTime(a.t)}</span>
+      ${icon(a.kind)}
+      <span style="font-weight:700; min-width:44px">${a.sym}</span>
+      <span style="color:var(--text-secondary)">${a.msg}${isNew ? ' <span class="badge warn" style="font-size:10.5px">new</span>' : ''}</span>
+    </div>`;
+  }).join('') : '<div class="signal-log-empty" style="padding:12px">No alerts yet today.</div>';
+  for (const a of m.alerts) if (!pulseSeen.has(a.id)) pulseSeen.set(a.id, firstRender ? 0 : nowMs);
 }
 
 // ---------- Buy/sell volume since the open, 1-minute bars (tick rule) ----------
@@ -3966,6 +4166,7 @@ function renderAll() {
   $('emptyState').style.display = 'none';
   renderMarketRegime();
   try { renderOpeningStrength(); } catch (e) { $('osSummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
+  try { renderPulse(); } catch (e) { $('pulseBody').innerHTML = `<tr><td colspan="9" style="text-align:left; color:var(--muted)">Unavailable: ${String(e && e.message || e)}</td></tr>`; }
   try { renderBsDay(); } catch (e) { $('bsDaySummary').innerHTML = `<span class="badge flat">Unavailable</span> <span style="color:var(--muted); font-size:12.5px">${String(e && e.message || e)}</span>`; }
   renderEfficiencyRatio();
   renderSignedEfficiencyRatio();
