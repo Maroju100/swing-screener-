@@ -912,6 +912,79 @@
    "shadow_equity": 10865.19,
    "live_broker_total_value_pre_run": null,
    "live_run_found": true
+  },
+  {
+   "date": "2026-12-08",
+   "timestamp": "2026-12-08T19:13:47+00:00",
+   "engine": "origin/main + patch_instant",
+   "cost_bps_estimated": 5.0,
+   "cash_before": 92.06,
+   "same_run_proceeds_credited": 2356.31,
+   "sells": [
+    {
+     "symbol": "STX",
+     "shares": 1.9156,
+     "price": 508.5059,
+     "reason": "PEAK",
+     "entry": 505.98
+    },
+    {
+     "symbol": "MU",
+     "shares": 2.061844,
+     "price": 670.38,
+     "reason": "PEAK",
+     "entry": 669.88
+    }
+   ],
+   "buys": [
+    {
+     "symbol": "SNDK",
+     "shares": 10.936339,
+     "price": 89.55,
+     "notional": 979.35,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.6149,
+     "day_return": -0.1135,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "INTC",
+     "shares": 10.68342,
+     "price": 55.002,
+     "notional": 587.61,
+     "reason": "HUGE_DIP",
+     "drawdown": -0.5632,
+     "day_return": -0.0491,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    },
+    {
+     "symbol": "AMD",
+     "shares": 1.988609,
+     "price": 421.07,
+     "notional": 837.34,
+     "reason": "NORMAL_DIP",
+     "drawdown": -0.3399,
+     "day_return": -0.0498,
+     "capped_by_trade_notional_limit": false,
+     "capped_by_concentration_limit": false
+    }
+   ],
+   "realized_estimated": 3.52,
+   "cash_after": 41.69,
+   "positions": {
+    "SNDK": 40.940097,
+    "INTC": 59.887808,
+    "LRCX": 11.419377,
+    "STX": 0.662596,
+    "MU": 0.713182,
+    "AMD": 1.988609
+   },
+   "shadow_equity_pre_run": 10807.94,
+   "shadow_equity": 10805.56,
+   "live_broker_total_value_pre_run": null,
+   "live_run_found": true
   }
  ]
 }

@@ -1,24 +1,29 @@
 {
  "pending_settlement": [
   {
-   "amount": 774.18,
-   "settle_date": "2026-12-08",
-   "symbol": "SNDK"
+   "amount": 974.09,
+   "settle_date": "2026-12-09",
+   "symbol": "STX"
+  },
+  {
+   "amount": 1382.22,
+   "settle_date": "2026-12-09",
+   "symbol": "MU"
   }
  ],
  "open_positions": {
   "SNDK": {
-   "shares": 30.003758,
-   "entry": 90.58,
+   "shares": 40.940097,
+   "entry": 90.3049,
    "peak": 90.58,
-   "tranches": 1,
+   "tranches": 2,
    "opened": "2026-12-07"
   },
   "INTC": {
-   "shares": 49.204388,
-   "entry": 55.2337,
+   "shares": 59.887808,
+   "entry": 55.1924,
    "peak": 55.2337,
-   "tranches": 1,
+   "tranches": 2,
    "opened": "2026-12-07"
   },
   "LRCX": {
@@ -29,18 +34,25 @@
    "opened": "2026-12-07"
   },
   "STX": {
-   "shares": 2.578196,
+   "shares": 0.662596,
    "entry": 505.98,
-   "peak": 505.98,
+   "peak": 508.5059,
    "tranches": 1,
    "opened": "2026-12-07"
   },
   "MU": {
-   "shares": 2.775026,
+   "shares": 0.713182,
    "entry": 669.88,
-   "peak": 669.88,
+   "peak": 670.38,
    "tranches": 1,
    "opened": "2026-12-07"
+  },
+  "AMD": {
+   "shares": 1.988609,
+   "entry": 421.07,
+   "peak": 421.07,
+   "tranches": 1,
+   "opened": "2026-12-08"
   }
  },
  "equity_peak": 11238.91,
@@ -53,7 +65,7 @@
   "buys_count": 0,
   "ported_from": "ca55e21 (development branch) on 2026-09-22"
  },
- "shadow_cash": 92.06,
+ "shadow_cash": 41.69,
  "shadow_started_from": {
   "rev": "c3a77e4~1",
   "cash": 85.15,
