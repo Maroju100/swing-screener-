@@ -5373,6 +5373,63 @@
         "kill_switch_triggered_date": "2026-11-16",
         "trend_gate_active": false
       }
+    },
+    {
+      "timestamp": "2026-12-08T18:57:10Z",
+      "date": "2026-12-08",
+      "engine": "v2 + peak reset",
+      "executed": true,
+      "run_completed": true,
+      "orders_placed": [
+        {
+          "symbol": "STX",
+          "side": "sell",
+          "shares": 1.253482,
+          "price": 508.12,
+          "reason": "PEAK",
+          "order_id": "6b185300-5c7c-40ec-b741-4bf7f16f164a",
+          "status": "filled",
+          "fees": 0.02,
+          "realized_vs_entry": 1.78
+        },
+        {
+          "symbol": "MU",
+          "side": "sell",
+          "shares": 1.183489,
+          "price": 669.98,
+          "reason": "PEAK",
+          "order_id": "6b185303-65ce-47d4-903f-9b362341a9bf",
+          "status": "filled",
+          "fees": 0.02,
+          "realized_vs_entry": -0.45
+        }
+      ],
+      "total_proceeds": 1429.83,
+      "realized_vs_entry_total": 1.33,
+      "buying_power_used": 211.76,
+      "cash": 211.76,
+      "total_value_before": 9824.8,
+      "plan_quotes_utc": "2026-12-08T18:56Z",
+      "approved_by_user_utc": "2026-12-08T18:56Z",
+      "circuit_breaker_triggered": false,
+      "plan_total_equity": 4255.81,
+      "drawdown_from_peak_at_plan": -0.0433,
+      "unowned_excess": {},
+      "skipped": [],
+      "netted": [],
+      "note": "Two PEAK trims (74.3%) on STX and MU, bought the day before, trading just above entry. No buys: buying power below MIN_NOTIONAL $500. INTC/LRCX held (inside the -1.51% stop). Owner SNDK untouched.",
+      "guardrails": {
+        "verify": "pass",
+        "reconcile": "pass",
+        "freshness": "pass (bars to 2026-12-07, live quotes)",
+        "precommit": "pass"
+      },
+      "risk_state": {
+        "equity_peak": 4448.57,
+        "kill_switch_active": false,
+        "kill_switch_triggered_date": "2026-11-16",
+        "trend_gate_active": false
+      }
     }
   ]
 }

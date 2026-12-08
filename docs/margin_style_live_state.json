@@ -1,5 +1,16 @@
 {
- "pending_settlement": [],
+ "pending_settlement": [
+  {
+   "amount": 636.92,
+   "settle_date": "2026-12-09",
+   "symbol": "STX"
+  },
+  {
+   "amount": 792.91,
+   "settle_date": "2026-12-09",
+   "symbol": "MU"
+  }
+ ],
  "open_positions": {
   "INTC": {
    "shares": 19.318279,
@@ -16,14 +27,14 @@
    "opened": "2026-12-07"
   },
   "STX": {
-   "shares": 1.687055,
+   "shares": 0.433573,
    "entry": 506.6995,
-   "peak": 506.6995,
+   "peak": 508.12,
    "tranches": 1,
    "opened": "2026-12-07"
   },
   "MU": {
-   "shares": 1.592852,
+   "shares": 0.409363,
    "entry": 670.3595,
    "peak": 670.3595,
    "tranches": 1,
