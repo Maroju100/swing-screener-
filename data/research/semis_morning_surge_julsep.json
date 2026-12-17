@@ -1,0 +1,3674 @@
+{
+ "window": [
+  "2026-07-01",
+  "2026-09-30"
+ ],
+ "main_5min": [
+  {
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -411.87,
+     "trades": 47,
+     "days_traded": 22,
+     "win_rate_pct": 36.2,
+     "avg_trade_pct": -0.088,
+     "first_half": -235.99,
+     "second_half": -175.89
+    },
+    "MU": {
+     "total": -329.55,
+     "trades": 64,
+     "days_traded": 28,
+     "win_rate_pct": 34.4,
+     "avg_trade_pct": -0.051,
+     "first_half": 293.2,
+     "second_half": -622.75
+    },
+    "WDC": {
+     "total": -565.52,
+     "trades": 57,
+     "days_traded": 25,
+     "win_rate_pct": 35.1,
+     "avg_trade_pct": -0.099,
+     "first_half": -244.18,
+     "second_half": -321.33
+    },
+    "SNDK": {
+     "total": -736.04,
+     "trades": 77,
+     "days_traded": 29,
+     "win_rate_pct": 24.7,
+     "avg_trade_pct": -0.096,
+     "first_half": 310.37,
+     "second_half": -1046.41
+    },
+    "TSM": {
+     "total": -316.38,
+     "trades": 26,
+     "days_traded": 20,
+     "win_rate_pct": 19.2,
+     "avg_trade_pct": -0.122,
+     "first_half": -181.45,
+     "second_half": -134.93
+    },
+    "INTC": {
+     "total": -767.24,
+     "trades": 58,
+     "days_traded": 25,
+     "win_rate_pct": 29.3,
+     "avg_trade_pct": -0.132,
+     "first_half": -756.16,
+     "second_half": -11.08
+    },
+    "LRCX": {
+     "total": -709.33,
+     "trades": 44,
+     "days_traded": 23,
+     "win_rate_pct": 34.1,
+     "avg_trade_pct": -0.161,
+     "first_half": -387.46,
+     "second_half": -321.87
+    },
+    "STX": {
+     "total": -549.15,
+     "trades": 56,
+     "days_traded": 26,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": -0.098,
+     "first_half": -168.77,
+     "second_half": -380.38
+    }
+   },
+   "portfolio": {
+    "total": -548.14,
+    "first_half": -171.31,
+    "second_half": -376.83,
+    "max_drawdown": -556.73,
+    "months": {
+     "2026-07": -96.84,
+     "2026-08": -375.77,
+     "2026-09": -75.52
+    }
+   },
+   "symbols_positive": 0,
+   "trades_total": 429,
+   "days_with_trades": 29
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 58.13,
+     "trades": 47,
+     "days_traded": 22,
+     "win_rate_pct": 42.6,
+     "avg_trade_pct": 0.012,
+     "first_half": 44.01,
+     "second_half": 14.11
+    },
+    "MU": {
+     "total": 310.45,
+     "trades": 64,
+     "days_traded": 28,
+     "win_rate_pct": 39.1,
+     "avg_trade_pct": 0.049,
+     "first_half": 663.2,
+     "second_half": -352.75
+    },
+    "WDC": {
+     "total": 4.48,
+     "trades": 57,
+     "days_traded": 25,
+     "win_rate_pct": 42.1,
+     "avg_trade_pct": 0.001,
+     "first_half": 45.82,
+     "second_half": -41.33
+    },
+    "SNDK": {
+     "total": 33.96,
+     "trades": 77,
+     "days_traded": 29,
+     "win_rate_pct": 32.5,
+     "avg_trade_pct": 0.004,
+     "first_half": 730.37,
+     "second_half": -696.41
+    },
+    "TSM": {
+     "total": -56.38,
+     "trades": 26,
+     "days_traded": 20,
+     "win_rate_pct": 26.9,
+     "avg_trade_pct": -0.022,
+     "first_half": -21.45,
+     "second_half": -34.93
+    },
+    "INTC": {
+     "total": -187.24,
+     "trades": 58,
+     "days_traded": 25,
+     "win_rate_pct": 31.0,
+     "avg_trade_pct": -0.032,
+     "first_half": -456.16,
+     "second_half": 268.92
+    },
+    "LRCX": {
+     "total": -269.33,
+     "trades": 44,
+     "days_traded": 23,
+     "win_rate_pct": 47.7,
+     "avg_trade_pct": -0.061,
+     "first_half": -167.46,
+     "second_half": -101.87
+    },
+    "STX": {
+     "total": 10.85,
+     "trades": 56,
+     "days_traded": 26,
+     "win_rate_pct": 32.1,
+     "avg_trade_pct": 0.002,
+     "first_half": 101.23,
+     "second_half": -90.38
+    }
+   },
+   "portfolio": {
+    "total": -11.89,
+    "first_half": 117.44,
+    "second_half": -129.33,
+    "max_drawdown": -266.92,
+    "months": {
+     "2026-07": 84.41,
+     "2026-08": -188.27,
+     "2026-09": 91.98
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 429,
+   "days_with_trades": 29
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -532.95,
+     "trades": 64,
+     "days_traded": 22,
+     "win_rate_pct": 31.2,
+     "avg_trade_pct": -0.083,
+     "first_half": -378.29,
+     "second_half": -154.65
+    },
+    "MU": {
+     "total": -275.71,
+     "trades": 80,
+     "days_traded": 28,
+     "win_rate_pct": 35.0,
+     "avg_trade_pct": -0.034,
+     "first_half": 524.74,
+     "second_half": -800.45
+    },
+    "WDC": {
+     "total": -550.57,
+     "trades": 79,
+     "days_traded": 26,
+     "win_rate_pct": 38.0,
+     "avg_trade_pct": -0.07,
+     "first_half": -151.06,
+     "second_half": -399.51
+    },
+    "SNDK": {
+     "total": -1283.51,
+     "trades": 123,
+     "days_traded": 30,
+     "win_rate_pct": 22.8,
+     "avg_trade_pct": -0.104,
+     "first_half": 75.15,
+     "second_half": -1358.66
+    },
+    "TSM": {
+     "total": -316.38,
+     "trades": 26,
+     "days_traded": 20,
+     "win_rate_pct": 19.2,
+     "avg_trade_pct": -0.122,
+     "first_half": -181.45,
+     "second_half": -134.93
+    },
+    "INTC": {
+     "total": -1057.97,
+     "trades": 83,
+     "days_traded": 26,
+     "win_rate_pct": 26.5,
+     "avg_trade_pct": -0.127,
+     "first_half": -947.57,
+     "second_half": -110.4
+    },
+    "LRCX": {
+     "total": -965.94,
+     "trades": 56,
+     "days_traded": 24,
+     "win_rate_pct": 30.4,
+     "avg_trade_pct": -0.172,
+     "first_half": -478.99,
+     "second_half": -486.94
+    },
+    "STX": {
+     "total": -754.74,
+     "trades": 80,
+     "days_traded": 26,
+     "win_rate_pct": 30.0,
+     "avg_trade_pct": -0.094,
+     "first_half": -220.22,
+     "second_half": -534.51
+    }
+   },
+   "portfolio": {
+    "total": -717.22,
+    "first_half": -219.71,
+    "second_half": -497.51,
+    "max_drawdown": -717.22,
+    "months": {
+     "2026-07": -102.56,
+     "2026-08": -437.78,
+     "2026-09": -176.88
+    }
+   },
+   "symbols_positive": 0,
+   "trades_total": 591,
+   "days_with_trades": 30
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 107.05,
+     "trades": 64,
+     "days_traded": 22,
+     "win_rate_pct": 40.6,
+     "avg_trade_pct": 0.017,
+     "first_half": 1.71,
+     "second_half": 105.35
+    },
+    "MU": {
+     "total": 524.29,
+     "trades": 80,
+     "days_traded": 28,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": 0.066,
+     "first_half": 1014.74,
+     "second_half": -490.45
+    },
+    "WDC": {
+     "total": 239.43,
+     "trades": 79,
+     "days_traded": 26,
+     "win_rate_pct": 45.6,
+     "avg_trade_pct": 0.03,
+     "first_half": 238.94,
+     "second_half": 0.49
+    },
+    "SNDK": {
+     "total": -53.51,
+     "trades": 123,
+     "days_traded": 30,
+     "win_rate_pct": 30.1,
+     "avg_trade_pct": -0.004,
+     "first_half": 815.15,
+     "second_half": -868.66
+    },
+    "TSM": {
+     "total": -56.38,
+     "trades": 26,
+     "days_traded": 20,
+     "win_rate_pct": 26.9,
+     "avg_trade_pct": -0.022,
+     "first_half": -21.45,
+     "second_half": -34.93
+    },
+    "INTC": {
+     "total": -227.97,
+     "trades": 83,
+     "days_traded": 26,
+     "win_rate_pct": 28.9,
+     "avg_trade_pct": -0.027,
+     "first_half": -487.57,
+     "second_half": 259.6
+    },
+    "LRCX": {
+     "total": -405.94,
+     "trades": 56,
+     "days_traded": 24,
+     "win_rate_pct": 41.1,
+     "avg_trade_pct": -0.072,
+     "first_half": -208.99,
+     "second_half": -196.94
+    },
+    "STX": {
+     "total": 45.26,
+     "trades": 80,
+     "days_traded": 26,
+     "win_rate_pct": 36.2,
+     "avg_trade_pct": 0.006,
+     "first_half": 159.78,
+     "second_half": -114.51
+    }
+   },
+   "portfolio": {
+    "total": 21.53,
+    "first_half": 189.04,
+    "second_half": -167.51,
+    "max_drawdown": -269.61,
+    "months": {
+     "2026-07": 158.69,
+     "2026-08": -195.28,
+     "2026-09": 58.12
+    }
+   },
+   "symbols_positive": 4,
+   "trades_total": 591,
+   "days_with_trades": 30
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -1418.7,
+     "trades": 151,
+     "days_traded": 59,
+     "win_rate_pct": 35.8,
+     "avg_trade_pct": -0.094,
+     "first_half": -616.16,
+     "second_half": -802.54
+    },
+    "MU": {
+     "total": -720.49,
+     "trades": 195,
+     "days_traded": 62,
+     "win_rate_pct": 33.8,
+     "avg_trade_pct": -0.037,
+     "first_half": 239.08,
+     "second_half": -959.56
+    },
+    "WDC": {
+     "total": -2074.82,
+     "trades": 212,
+     "days_traded": 64,
+     "win_rate_pct": 31.6,
+     "avg_trade_pct": -0.098,
+     "first_half": -804.01,
+     "second_half": -1270.81
+    },
+    "SNDK": {
+     "total": -1596.56,
+     "trades": 236,
+     "days_traded": 64,
+     "win_rate_pct": 31.8,
+     "avg_trade_pct": -0.068,
+     "first_half": -402.57,
+     "second_half": -1193.99
+    },
+    "TSM": {
+     "total": -714.0,
+     "trades": 76,
+     "days_traded": 48,
+     "win_rate_pct": 26.3,
+     "avg_trade_pct": -0.094,
+     "first_half": -458.82,
+     "second_half": -255.18
+    },
+    "INTC": {
+     "total": -2067.61,
+     "trades": 180,
+     "days_traded": 63,
+     "win_rate_pct": 29.4,
+     "avg_trade_pct": -0.115,
+     "first_half": -1245.8,
+     "second_half": -821.81
+    },
+    "LRCX": {
+     "total": -2724.57,
+     "trades": 170,
+     "days_traded": 63,
+     "win_rate_pct": 28.2,
+     "avg_trade_pct": -0.16,
+     "first_half": -1640.08,
+     "second_half": -1084.49
+    },
+    "STX": {
+     "total": -1003.35,
+     "trades": 216,
+     "days_traded": 64,
+     "win_rate_pct": 34.7,
+     "avg_trade_pct": -0.046,
+     "first_half": -417.97,
+     "second_half": -585.38
+    }
+   },
+   "portfolio": {
+    "total": -1540.01,
+    "first_half": -668.29,
+    "second_half": -871.72,
+    "max_drawdown": -1671.17,
+    "months": {
+     "2026-07": -564.23,
+     "2026-08": -680.69,
+     "2026-09": -295.09
+    }
+   },
+   "symbols_positive": 0,
+   "trades_total": 1436,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 91.3,
+     "trades": 151,
+     "days_traded": 59,
+     "win_rate_pct": 40.4,
+     "avg_trade_pct": 0.006,
+     "first_half": 343.84,
+     "second_half": -252.54
+    },
+    "MU": {
+     "total": 1229.51,
+     "trades": 195,
+     "days_traded": 62,
+     "win_rate_pct": 43.1,
+     "avg_trade_pct": 0.063,
+     "first_half": 1379.08,
+     "second_half": -149.56
+    },
+    "WDC": {
+     "total": 45.18,
+     "trades": 212,
+     "days_traded": 64,
+     "win_rate_pct": 40.1,
+     "avg_trade_pct": 0.002,
+     "first_half": 345.99,
+     "second_half": -300.81
+    },
+    "SNDK": {
+     "total": 763.44,
+     "trades": 236,
+     "days_traded": 64,
+     "win_rate_pct": 35.6,
+     "avg_trade_pct": 0.032,
+     "first_half": 997.43,
+     "second_half": -233.99
+    },
+    "TSM": {
+     "total": 46.0,
+     "trades": 76,
+     "days_traded": 48,
+     "win_rate_pct": 34.2,
+     "avg_trade_pct": 0.006,
+     "first_half": 61.18,
+     "second_half": -15.18
+    },
+    "INTC": {
+     "total": -267.61,
+     "trades": 180,
+     "days_traded": 63,
+     "win_rate_pct": 35.6,
+     "avg_trade_pct": -0.015,
+     "first_half": -255.8,
+     "second_half": -11.81
+    },
+    "LRCX": {
+     "total": -1024.57,
+     "trades": 170,
+     "days_traded": 63,
+     "win_rate_pct": 34.7,
+     "avg_trade_pct": -0.06,
+     "first_half": -680.08,
+     "second_half": -344.49
+    },
+    "STX": {
+     "total": 1156.65,
+     "trades": 216,
+     "days_traded": 64,
+     "win_rate_pct": 38.0,
+     "avg_trade_pct": 0.054,
+     "first_half": 772.03,
+     "second_half": 384.62
+    }
+   },
+   "portfolio": {
+    "total": 254.99,
+    "first_half": 370.46,
+    "second_half": -115.47,
+    "max_drawdown": -470.68,
+    "months": {
+     "2026-07": 148.27,
+     "2026-08": -76.94,
+     "2026-09": 183.66
+    }
+   },
+   "symbols_positive": 6,
+   "trades_total": 1436,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "B",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -123.76,
+     "trades": 40,
+     "days_traded": 22,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.031,
+     "first_half": 262.71,
+     "second_half": -386.47
+    },
+    "MU": {
+     "total": -1055.34,
+     "trades": 56,
+     "days_traded": 28,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": -0.188,
+     "first_half": -186.83,
+     "second_half": -868.51
+    },
+    "WDC": {
+     "total": -191.9,
+     "trades": 45,
+     "days_traded": 25,
+     "win_rate_pct": 35.6,
+     "avg_trade_pct": -0.043,
+     "first_half": 87.45,
+     "second_half": -279.35
+    },
+    "SNDK": {
+     "total": -52.19,
+     "trades": 57,
+     "days_traded": 29,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.009,
+     "first_half": 695.11,
+     "second_half": -747.31
+    },
+    "TSM": {
+     "total": -598.66,
+     "trades": 24,
+     "days_traded": 20,
+     "win_rate_pct": 29.2,
+     "avg_trade_pct": -0.249,
+     "first_half": -587.47,
+     "second_half": -11.19
+    },
+    "INTC": {
+     "total": 105.25,
+     "trades": 41,
+     "days_traded": 25,
+     "win_rate_pct": 43.9,
+     "avg_trade_pct": 0.026,
+     "first_half": -688.07,
+     "second_half": 793.32
+    },
+    "LRCX": {
+     "total": -875.96,
+     "trades": 37,
+     "days_traded": 23,
+     "win_rate_pct": 35.1,
+     "avg_trade_pct": -0.237,
+     "first_half": -577.07,
+     "second_half": -298.89
+    },
+    "STX": {
+     "total": -443.87,
+     "trades": 45,
+     "days_traded": 26,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.099,
+     "first_half": -127.29,
+     "second_half": -316.58
+    }
+   },
+   "portfolio": {
+    "total": -404.55,
+    "first_half": -140.18,
+    "second_half": -264.37,
+    "max_drawdown": -404.55,
+    "months": {
+     "2026-07": -105.98,
+     "2026-08": -256.21,
+     "2026-09": -42.37
+    }
+   },
+   "symbols_positive": 1,
+   "trades_total": 345,
+   "days_with_trades": 29
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "B",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 276.24,
+     "trades": 40,
+     "days_traded": 22,
+     "win_rate_pct": 27.5,
+     "avg_trade_pct": 0.069,
+     "first_half": 482.71,
+     "second_half": -206.47
+    },
+    "MU": {
+     "total": -495.34,
+     "trades": 56,
+     "days_traded": 28,
+     "win_rate_pct": 33.9,
+     "avg_trade_pct": -0.088,
+     "first_half": 123.17,
+     "second_half": -618.51
+    },
+    "WDC": {
+     "total": 258.1,
+     "trades": 45,
+     "days_traded": 25,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": 0.057,
+     "first_half": 297.45,
+     "second_half": -39.35
+    },
+    "SNDK": {
+     "total": 517.81,
+     "trades": 57,
+     "days_traded": 29,
+     "win_rate_pct": 36.8,
+     "avg_trade_pct": 0.091,
+     "first_half": 985.11,
+     "second_half": -467.31
+    },
+    "TSM": {
+     "total": -358.66,
+     "trades": 24,
+     "days_traded": 20,
+     "win_rate_pct": 37.5,
+     "avg_trade_pct": -0.149,
+     "first_half": -437.47,
+     "second_half": 78.81
+    },
+    "INTC": {
+     "total": 515.25,
+     "trades": 41,
+     "days_traded": 25,
+     "win_rate_pct": 46.3,
+     "avg_trade_pct": 0.126,
+     "first_half": -448.07,
+     "second_half": 963.32
+    },
+    "LRCX": {
+     "total": -505.96,
+     "trades": 37,
+     "days_traded": 23,
+     "win_rate_pct": 37.8,
+     "avg_trade_pct": -0.137,
+     "first_half": -407.07,
+     "second_half": -98.89
+    },
+    "STX": {
+     "total": 6.13,
+     "trades": 45,
+     "days_traded": 26,
+     "win_rate_pct": 35.6,
+     "avg_trade_pct": 0.001,
+     "first_half": 82.71,
+     "second_half": -76.58
+    }
+   },
+   "portfolio": {
+    "total": 26.7,
+    "first_half": 84.82,
+    "second_half": -58.12,
+    "max_drawdown": -231.95,
+    "months": {
+     "2026-07": 32.77,
+     "2026-08": -104.96,
+     "2026-09": 98.88
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 345,
+   "days_with_trades": 29
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "B",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -262.06,
+     "trades": 52,
+     "days_traded": 22,
+     "win_rate_pct": 26.9,
+     "avg_trade_pct": -0.05,
+     "first_half": 4.34,
+     "second_half": -266.4
+    },
+    "MU": {
+     "total": -1241.35,
+     "trades": 69,
+     "days_traded": 28,
+     "win_rate_pct": 29.0,
+     "avg_trade_pct": -0.18,
+     "first_half": -165.76,
+     "second_half": -1075.59
+    },
+    "WDC": {
+     "total": -343.04,
+     "trades": 65,
+     "days_traded": 26,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": -0.053,
+     "first_half": -82.04,
+     "second_half": -261.0
+    },
+    "SNDK": {
+     "total": -401.91,
+     "trades": 90,
+     "days_traded": 30,
+     "win_rate_pct": 35.6,
+     "avg_trade_pct": -0.045,
+     "first_half": 532.64,
+     "second_half": -934.55
+    },
+    "TSM": {
+     "total": -598.66,
+     "trades": 24,
+     "days_traded": 20,
+     "win_rate_pct": 29.2,
+     "avg_trade_pct": -0.249,
+     "first_half": -587.47,
+     "second_half": -11.19
+    },
+    "INTC": {
+     "total": -373.81,
+     "trades": 62,
+     "days_traded": 26,
+     "win_rate_pct": 37.1,
+     "avg_trade_pct": -0.06,
+     "first_half": -893.47,
+     "second_half": 519.67
+    },
+    "LRCX": {
+     "total": -1016.05,
+     "trades": 46,
+     "days_traded": 24,
+     "win_rate_pct": 34.8,
+     "avg_trade_pct": -0.221,
+     "first_half": -496.84,
+     "second_half": -519.21
+    },
+    "STX": {
+     "total": -738.54,
+     "trades": 61,
+     "days_traded": 26,
+     "win_rate_pct": 29.5,
+     "avg_trade_pct": -0.121,
+     "first_half": -348.1,
+     "second_half": -390.44
+    }
+   },
+   "portfolio": {
+    "total": -621.93,
+    "first_half": -254.59,
+    "second_half": -367.34,
+    "max_drawdown": -621.93,
+    "months": {
+     "2026-07": -187.84,
+     "2026-08": -293.36,
+     "2026-09": -140.72
+    }
+   },
+   "symbols_positive": 0,
+   "trades_total": 469,
+   "days_with_trades": 30
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "B",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 257.94,
+     "trades": 52,
+     "days_traded": 22,
+     "win_rate_pct": 30.8,
+     "avg_trade_pct": 0.05,
+     "first_half": 294.34,
+     "second_half": -36.4
+    },
+    "MU": {
+     "total": -551.35,
+     "trades": 69,
+     "days_traded": 28,
+     "win_rate_pct": 36.2,
+     "avg_trade_pct": -0.08,
+     "first_half": 244.24,
+     "second_half": -795.59
+    },
+    "WDC": {
+     "total": 306.96,
+     "trades": 65,
+     "days_traded": 26,
+     "win_rate_pct": 46.2,
+     "avg_trade_pct": 0.047,
+     "first_half": 227.96,
+     "second_half": 79.0
+    },
+    "SNDK": {
+     "total": 498.09,
+     "trades": 90,
+     "days_traded": 30,
+     "win_rate_pct": 38.9,
+     "avg_trade_pct": 0.055,
+     "first_half": 1052.64,
+     "second_half": -554.55
+    },
+    "TSM": {
+     "total": -358.66,
+     "trades": 24,
+     "days_traded": 20,
+     "win_rate_pct": 37.5,
+     "avg_trade_pct": -0.149,
+     "first_half": -437.47,
+     "second_half": 78.81
+    },
+    "INTC": {
+     "total": 246.19,
+     "trades": 62,
+     "days_traded": 26,
+     "win_rate_pct": 38.7,
+     "avg_trade_pct": 0.04,
+     "first_half": -533.47,
+     "second_half": 779.67
+    },
+    "LRCX": {
+     "total": -556.05,
+     "trades": 46,
+     "days_traded": 24,
+     "win_rate_pct": 37.0,
+     "avg_trade_pct": -0.121,
+     "first_half": -306.84,
+     "second_half": -249.21
+    },
+    "STX": {
+     "total": -128.54,
+     "trades": 61,
+     "days_traded": 26,
+     "win_rate_pct": 32.8,
+     "avg_trade_pct": -0.021,
+     "first_half": -48.1,
+     "second_half": -80.44
+    }
+   },
+   "portfolio": {
+    "total": -35.68,
+    "first_half": 61.66,
+    "second_half": -97.34,
+    "max_drawdown": -238.22,
+    "months": {
+     "2026-07": 15.91,
+     "2026-08": -103.36,
+     "2026-09": 51.78
+    }
+   },
+   "symbols_positive": 4,
+   "trades_total": 469,
+   "days_with_trades": 30
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "B",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -1899.52,
+     "trades": 127,
+     "days_traded": 59,
+     "win_rate_pct": 26.8,
+     "avg_trade_pct": -0.15,
+     "first_half": -580.92,
+     "second_half": -1318.59
+    },
+    "MU": {
+     "total": -2023.28,
+     "trades": 163,
+     "days_traded": 62,
+     "win_rate_pct": 33.7,
+     "avg_trade_pct": -0.124,
+     "first_half": -247.31,
+     "second_half": -1775.97
+    },
+    "WDC": {
+     "total": -1182.4,
+     "trades": 168,
+     "days_traded": 64,
+     "win_rate_pct": 36.9,
+     "avg_trade_pct": -0.07,
+     "first_half": 206.6,
+     "second_half": -1389.01
+    },
+    "SNDK": {
+     "total": 1.16,
+     "trades": 179,
+     "days_traded": 64,
+     "win_rate_pct": 41.3,
+     "avg_trade_pct": 0.0,
+     "first_half": 872.16,
+     "second_half": -871.01
+    },
+    "TSM": {
+     "total": -899.64,
+     "trades": 64,
+     "days_traded": 48,
+     "win_rate_pct": 34.4,
+     "avg_trade_pct": -0.141,
+     "first_half": -940.8,
+     "second_half": 41.16
+    },
+    "INTC": {
+     "total": -1052.26,
+     "trades": 144,
+     "days_traded": 63,
+     "win_rate_pct": 36.1,
+     "avg_trade_pct": -0.073,
+     "first_half": -531.77,
+     "second_half": -520.48
+    },
+    "LRCX": {
+     "total": -2645.08,
+     "trades": 134,
+     "days_traded": 63,
+     "win_rate_pct": 33.6,
+     "avg_trade_pct": -0.197,
+     "first_half": -1956.71,
+     "second_half": -688.36
+    },
+    "STX": {
+     "total": 432.99,
+     "trades": 170,
+     "days_traded": 64,
+     "win_rate_pct": 40.6,
+     "avg_trade_pct": 0.025,
+     "first_half": 843.3,
+     "second_half": -410.31
+    }
+   },
+   "portfolio": {
+    "total": -1158.5,
+    "first_half": -291.93,
+    "second_half": -866.57,
+    "max_drawdown": -1164.65,
+    "months": {
+     "2026-07": -394.91,
+     "2026-08": -467.41,
+     "2026-09": -296.19
+    }
+   },
+   "symbols_positive": 2,
+   "trades_total": 1149,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.5,
+   "exit": "B",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -629.52,
+     "trades": 127,
+     "days_traded": 59,
+     "win_rate_pct": 31.5,
+     "avg_trade_pct": -0.05,
+     "first_half": 189.08,
+     "second_half": -818.59
+    },
+    "MU": {
+     "total": -393.28,
+     "trades": 163,
+     "days_traded": 62,
+     "win_rate_pct": 39.3,
+     "avg_trade_pct": -0.024,
+     "first_half": 692.69,
+     "second_half": -1085.97
+    },
+    "WDC": {
+     "total": 497.6,
+     "trades": 168,
+     "days_traded": 64,
+     "win_rate_pct": 41.1,
+     "avg_trade_pct": 0.03,
+     "first_half": 1086.6,
+     "second_half": -589.01
+    },
+    "SNDK": {
+     "total": 1791.16,
+     "trades": 179,
+     "days_traded": 64,
+     "win_rate_pct": 44.1,
+     "avg_trade_pct": 0.1,
+     "first_half": 1922.16,
+     "second_half": -131.01
+    },
+    "TSM": {
+     "total": -259.64,
+     "trades": 64,
+     "days_traded": 48,
+     "win_rate_pct": 39.1,
+     "avg_trade_pct": -0.041,
+     "first_half": -500.8,
+     "second_half": 241.16
+    },
+    "INTC": {
+     "total": 387.74,
+     "trades": 144,
+     "days_traded": 63,
+     "win_rate_pct": 39.6,
+     "avg_trade_pct": 0.027,
+     "first_half": 268.23,
+     "second_half": 119.52
+    },
+    "LRCX": {
+     "total": -1305.08,
+     "trades": 134,
+     "days_traded": 63,
+     "win_rate_pct": 37.3,
+     "avg_trade_pct": -0.097,
+     "first_half": -1196.71,
+     "second_half": -108.36
+    },
+    "STX": {
+     "total": 2132.99,
+     "trades": 170,
+     "days_traded": 64,
+     "win_rate_pct": 44.7,
+     "avg_trade_pct": 0.125,
+     "first_half": 1773.3,
+     "second_half": 359.69
+    }
+   },
+   "portfolio": {
+    "total": 277.75,
+    "first_half": 529.32,
+    "second_half": -251.57,
+    "max_drawdown": -505.08,
+    "months": {
+     "2026-07": 167.59,
+     "2026-08": 16.34,
+     "2026-09": 93.81
+    }
+   },
+   "symbols_positive": 4,
+   "trades_total": 1149,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -373.6,
+     "trades": 26,
+     "days_traded": 19,
+     "win_rate_pct": 23.1,
+     "avg_trade_pct": -0.144,
+     "first_half": 13.54,
+     "second_half": -387.15
+    },
+    "MU": {
+     "total": 124.68,
+     "trades": 32,
+     "days_traded": 20,
+     "win_rate_pct": 37.5,
+     "avg_trade_pct": 0.039,
+     "first_half": 446.68,
+     "second_half": -321.99
+    },
+    "WDC": {
+     "total": -1.88,
+     "trades": 42,
+     "days_traded": 23,
+     "win_rate_pct": 40.5,
+     "avg_trade_pct": -0.0,
+     "first_half": -3.29,
+     "second_half": 1.41
+    },
+    "SNDK": {
+     "total": -333.21,
+     "trades": 55,
+     "days_traded": 24,
+     "win_rate_pct": 27.3,
+     "avg_trade_pct": -0.061,
+     "first_half": 647.58,
+     "second_half": -980.79
+    },
+    "TSM": {
+     "total": -44.51,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.074,
+     "first_half": -44.51,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -412.53,
+     "trades": 35,
+     "days_traded": 19,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": -0.118,
+     "first_half": -640.27,
+     "second_half": 227.74
+    },
+    "LRCX": {
+     "total": -291.86,
+     "trades": 19,
+     "days_traded": 15,
+     "win_rate_pct": 36.8,
+     "avg_trade_pct": -0.154,
+     "first_half": -149.48,
+     "second_half": -142.38
+    },
+    "STX": {
+     "total": -94.73,
+     "trades": 40,
+     "days_traded": 25,
+     "win_rate_pct": 30.0,
+     "avg_trade_pct": -0.024,
+     "first_half": 131.79,
+     "second_half": -226.52
+    }
+   },
+   "portfolio": {
+    "total": -178.46,
+    "first_half": 50.25,
+    "second_half": -228.71,
+    "max_drawdown": -305.63,
+    "months": {
+     "2026-07": 68.7,
+     "2026-08": -231.79,
+     "2026-09": -15.37
+    }
+   },
+   "symbols_positive": 1,
+   "trades_total": 255,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -113.6,
+     "trades": 26,
+     "days_traded": 19,
+     "win_rate_pct": 30.8,
+     "avg_trade_pct": -0.044,
+     "first_half": 183.54,
+     "second_half": -297.15
+    },
+    "MU": {
+     "total": 444.68,
+     "trades": 32,
+     "days_traded": 20,
+     "win_rate_pct": 43.8,
+     "avg_trade_pct": 0.139,
+     "first_half": 686.68,
+     "second_half": -241.99
+    },
+    "WDC": {
+     "total": 418.12,
+     "trades": 42,
+     "days_traded": 23,
+     "win_rate_pct": 50.0,
+     "avg_trade_pct": 0.1,
+     "first_half": 216.71,
+     "second_half": 201.41
+    },
+    "SNDK": {
+     "total": 216.79,
+     "trades": 55,
+     "days_traded": 24,
+     "win_rate_pct": 38.2,
+     "avg_trade_pct": 0.039,
+     "first_half": 947.58,
+     "second_half": -730.79
+    },
+    "TSM": {
+     "total": 15.49,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.026,
+     "first_half": 15.49,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -62.53,
+     "trades": 35,
+     "days_traded": 19,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": -0.018,
+     "first_half": -430.27,
+     "second_half": 367.74
+    },
+    "LRCX": {
+     "total": -101.86,
+     "trades": 19,
+     "days_traded": 15,
+     "win_rate_pct": 42.1,
+     "avg_trade_pct": -0.054,
+     "first_half": -59.48,
+     "second_half": -42.38
+    },
+    "STX": {
+     "total": 305.27,
+     "trades": 40,
+     "days_traded": 25,
+     "win_rate_pct": 35.0,
+     "avg_trade_pct": 0.076,
+     "first_half": 341.79,
+     "second_half": -36.52
+    }
+   },
+   "portfolio": {
+    "total": 140.29,
+    "first_half": 237.75,
+    "second_half": -97.46,
+    "max_drawdown": -215.12,
+    "months": {
+     "2026-07": 181.2,
+     "2026-08": -110.54,
+     "2026-09": 69.63
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 255,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -275.69,
+     "trades": 28,
+     "days_traded": 20,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.098,
+     "first_half": 13.54,
+     "second_half": -289.23
+    },
+    "MU": {
+     "total": 288.75,
+     "trades": 37,
+     "days_traded": 20,
+     "win_rate_pct": 40.5,
+     "avg_trade_pct": 0.078,
+     "first_half": 610.74,
+     "second_half": -321.99
+    },
+    "WDC": {
+     "total": 49.75,
+     "trades": 48,
+     "days_traded": 24,
+     "win_rate_pct": 41.7,
+     "avg_trade_pct": 0.01,
+     "first_half": 11.92,
+     "second_half": 37.83
+    },
+    "SNDK": {
+     "total": -605.88,
+     "trades": 78,
+     "days_traded": 25,
+     "win_rate_pct": 25.6,
+     "avg_trade_pct": -0.078,
+     "first_half": 533.66,
+     "second_half": -1139.54
+    },
+    "TSM": {
+     "total": -44.51,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.074,
+     "first_half": -44.51,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -531.41,
+     "trades": 40,
+     "days_traded": 20,
+     "win_rate_pct": 35.0,
+     "avg_trade_pct": -0.133,
+     "first_half": -703.41,
+     "second_half": 172.01
+    },
+    "LRCX": {
+     "total": -389.27,
+     "trades": 21,
+     "days_traded": 15,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.185,
+     "first_half": -196.85,
+     "second_half": -192.41
+    },
+    "STX": {
+     "total": -24.51,
+     "trades": 46,
+     "days_traded": 26,
+     "win_rate_pct": 32.6,
+     "avg_trade_pct": -0.005,
+     "first_half": 146.73,
+     "second_half": -171.24
+    }
+   },
+   "portfolio": {
+    "total": -191.6,
+    "first_half": 46.48,
+    "second_half": -238.07,
+    "max_drawdown": -343.56,
+    "months": {
+     "2026-07": 104.8,
+     "2026-08": -265.88,
+     "2026-09": -30.51
+    }
+   },
+   "symbols_positive": 2,
+   "trades_total": 304,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 4.31,
+     "trades": 28,
+     "days_traded": 20,
+     "win_rate_pct": 32.1,
+     "avg_trade_pct": 0.002,
+     "first_half": 183.54,
+     "second_half": -179.23
+    },
+    "MU": {
+     "total": 658.75,
+     "trades": 37,
+     "days_traded": 20,
+     "win_rate_pct": 48.6,
+     "avg_trade_pct": 0.178,
+     "first_half": 900.74,
+     "second_half": -241.99
+    },
+    "WDC": {
+     "total": 529.75,
+     "trades": 48,
+     "days_traded": 24,
+     "win_rate_pct": 52.1,
+     "avg_trade_pct": 0.11,
+     "first_half": 271.92,
+     "second_half": 257.83
+    },
+    "SNDK": {
+     "total": 174.12,
+     "trades": 78,
+     "days_traded": 25,
+     "win_rate_pct": 34.6,
+     "avg_trade_pct": 0.022,
+     "first_half": 1003.66,
+     "second_half": -829.54
+    },
+    "TSM": {
+     "total": 15.49,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.026,
+     "first_half": 15.49,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -131.41,
+     "trades": 40,
+     "days_traded": 20,
+     "win_rate_pct": 35.0,
+     "avg_trade_pct": -0.033,
+     "first_half": -473.41,
+     "second_half": 342.01
+    },
+    "LRCX": {
+     "total": -179.27,
+     "trades": 21,
+     "days_traded": 15,
+     "win_rate_pct": 38.1,
+     "avg_trade_pct": -0.085,
+     "first_half": -96.85,
+     "second_half": -82.41
+    },
+    "STX": {
+     "total": 435.49,
+     "trades": 46,
+     "days_traded": 26,
+     "win_rate_pct": 37.0,
+     "avg_trade_pct": 0.095,
+     "first_half": 386.73,
+     "second_half": 48.76
+    }
+   },
+   "portfolio": {
+    "total": 188.4,
+    "first_half": 273.98,
+    "second_half": -85.57,
+    "max_drawdown": -208.84,
+    "months": {
+     "2026-07": 243.55,
+     "2026-08": -129.63,
+     "2026-09": 74.49
+    }
+   },
+   "symbols_positive": 6,
+   "trades_total": 304,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -802.97,
+     "trades": 88,
+     "days_traded": 46,
+     "win_rate_pct": 30.7,
+     "avg_trade_pct": -0.091,
+     "first_half": -61.78,
+     "second_half": -741.19
+    },
+    "MU": {
+     "total": 71.06,
+     "trades": 103,
+     "days_traded": 51,
+     "win_rate_pct": 37.9,
+     "avg_trade_pct": 0.007,
+     "first_half": 269.82,
+     "second_half": -198.76
+    },
+    "WDC": {
+     "total": -1074.72,
+     "trades": 137,
+     "days_traded": 62,
+     "win_rate_pct": 34.3,
+     "avg_trade_pct": -0.078,
+     "first_half": 54.27,
+     "second_half": -1129.0
+    },
+    "SNDK": {
+     "total": -1428.61,
+     "trades": 175,
+     "days_traded": 62,
+     "win_rate_pct": 30.9,
+     "avg_trade_pct": -0.082,
+     "first_half": -182.09,
+     "second_half": -1246.52
+    },
+    "TSM": {
+     "total": -196.93,
+     "trades": 20,
+     "days_traded": 16,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.098,
+     "first_half": -196.93,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -754.46,
+     "trades": 101,
+     "days_traded": 53,
+     "win_rate_pct": 38.6,
+     "avg_trade_pct": -0.075,
+     "first_half": -1052.0,
+     "second_half": 297.53
+    },
+    "LRCX": {
+     "total": -1741.86,
+     "trades": 85,
+     "days_traded": 50,
+     "win_rate_pct": 25.9,
+     "avg_trade_pct": -0.205,
+     "first_half": -1142.42,
+     "second_half": -599.44
+    },
+    "STX": {
+     "total": -232.79,
+     "trades": 142,
+     "days_traded": 63,
+     "win_rate_pct": 38.0,
+     "avg_trade_pct": -0.016,
+     "first_half": 83.72,
+     "second_half": -316.5
+    }
+   },
+   "portfolio": {
+    "total": -770.16,
+    "first_half": -278.43,
+    "second_half": -491.73,
+    "max_drawdown": -1043.88,
+    "months": {
+     "2026-07": -213.28,
+     "2026-08": -425.53,
+     "2026-09": -131.35
+    }
+   },
+   "symbols_positive": 1,
+   "trades_total": 851,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 77.03,
+     "trades": 88,
+     "days_traded": 46,
+     "win_rate_pct": 38.6,
+     "avg_trade_pct": 0.009,
+     "first_half": 568.22,
+     "second_half": -491.19
+    },
+    "MU": {
+     "total": 1101.06,
+     "trades": 103,
+     "days_traded": 51,
+     "win_rate_pct": 46.6,
+     "avg_trade_pct": 0.107,
+     "first_half": 1029.82,
+     "second_half": 71.24
+    },
+    "WDC": {
+     "total": 295.28,
+     "trades": 137,
+     "days_traded": 62,
+     "win_rate_pct": 40.1,
+     "avg_trade_pct": 0.022,
+     "first_half": 804.27,
+     "second_half": -509.0
+    },
+    "SNDK": {
+     "total": 321.39,
+     "trades": 175,
+     "days_traded": 62,
+     "win_rate_pct": 36.6,
+     "avg_trade_pct": 0.018,
+     "first_half": 897.91,
+     "second_half": -576.52
+    },
+    "TSM": {
+     "total": 3.07,
+     "trades": 20,
+     "days_traded": 16,
+     "win_rate_pct": 30.0,
+     "avg_trade_pct": 0.002,
+     "first_half": 3.07,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 255.54,
+     "trades": 101,
+     "days_traded": 53,
+     "win_rate_pct": 40.6,
+     "avg_trade_pct": 0.025,
+     "first_half": -392.0,
+     "second_half": 647.53
+    },
+    "LRCX": {
+     "total": -891.86,
+     "trades": 85,
+     "days_traded": 50,
+     "win_rate_pct": 31.8,
+     "avg_trade_pct": -0.105,
+     "first_half": -582.42,
+     "second_half": -309.44
+    },
+    "STX": {
+     "total": 1187.21,
+     "trades": 142,
+     "days_traded": 63,
+     "win_rate_pct": 42.3,
+     "avg_trade_pct": 0.084,
+     "first_half": 933.72,
+     "second_half": 253.5
+    }
+   },
+   "portfolio": {
+    "total": 293.59,
+    "first_half": 407.82,
+    "second_half": -114.23,
+    "max_drawdown": -369.1,
+    "months": {
+     "2026-07": 252.97,
+     "2026-08": -69.28,
+     "2026-09": 109.9
+    }
+   },
+   "symbols_positive": 7,
+   "trades_total": 851,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "B",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -135.53,
+     "trades": 24,
+     "days_traded": 19,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.056,
+     "first_half": 261.37,
+     "second_half": -396.91
+    },
+    "MU": {
+     "total": -128.41,
+     "trades": 29,
+     "days_traded": 20,
+     "win_rate_pct": 34.5,
+     "avg_trade_pct": -0.044,
+     "first_half": 232.1,
+     "second_half": -360.5
+    },
+    "WDC": {
+     "total": 34.45,
+     "trades": 35,
+     "days_traded": 23,
+     "win_rate_pct": 34.3,
+     "avg_trade_pct": 0.01,
+     "first_half": 1.29,
+     "second_half": 33.16
+    },
+    "SNDK": {
+     "total": 625.29,
+     "trades": 43,
+     "days_traded": 24,
+     "win_rate_pct": 39.5,
+     "avg_trade_pct": 0.145,
+     "first_half": 944.39,
+     "second_half": -319.1
+    },
+    "TSM": {
+     "total": -348.27,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 16.7,
+     "avg_trade_pct": -0.58,
+     "first_half": -348.27,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 208.8,
+     "trades": 29,
+     "days_traded": 19,
+     "win_rate_pct": 48.3,
+     "avg_trade_pct": 0.072,
+     "first_half": -624.19,
+     "second_half": 832.99
+    },
+    "LRCX": {
+     "total": -719.81,
+     "trades": 17,
+     "days_traded": 15,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.423,
+     "first_half": -316.67,
+     "second_half": -403.14
+    },
+    "STX": {
+     "total": -464.61,
+     "trades": 34,
+     "days_traded": 25,
+     "win_rate_pct": 32.4,
+     "avg_trade_pct": -0.137,
+     "first_half": 21.51,
+     "second_half": -486.12
+    }
+   },
+   "portfolio": {
+    "total": -116.01,
+    "first_half": 21.44,
+    "second_half": -137.45,
+    "max_drawdown": -236.33,
+    "months": {
+     "2026-07": 42.15,
+     "2026-08": -155.06,
+     "2026-09": -3.1
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 217,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "B",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 104.47,
+     "trades": 24,
+     "days_traded": 19,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": 0.044,
+     "first_half": 411.37,
+     "second_half": -306.91
+    },
+    "MU": {
+     "total": 161.59,
+     "trades": 29,
+     "days_traded": 20,
+     "win_rate_pct": 37.9,
+     "avg_trade_pct": 0.056,
+     "first_half": 442.1,
+     "second_half": -280.5
+    },
+    "WDC": {
+     "total": 384.45,
+     "trades": 35,
+     "days_traded": 23,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": 0.11,
+     "first_half": 191.29,
+     "second_half": 193.16
+    },
+    "SNDK": {
+     "total": 1055.29,
+     "trades": 43,
+     "days_traded": 24,
+     "win_rate_pct": 41.9,
+     "avg_trade_pct": 0.245,
+     "first_half": 1184.39,
+     "second_half": -129.1
+    },
+    "TSM": {
+     "total": -288.27,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 16.7,
+     "avg_trade_pct": -0.48,
+     "first_half": -288.27,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 498.8,
+     "trades": 29,
+     "days_traded": 19,
+     "win_rate_pct": 48.3,
+     "avg_trade_pct": 0.172,
+     "first_half": -434.19,
+     "second_half": 932.99
+    },
+    "LRCX": {
+     "total": -549.81,
+     "trades": 17,
+     "days_traded": 15,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.323,
+     "first_half": -246.67,
+     "second_half": -303.14
+    },
+    "STX": {
+     "total": -124.61,
+     "trades": 34,
+     "days_traded": 25,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.037,
+     "first_half": 201.51,
+     "second_half": -326.12
+    }
+   },
+   "portfolio": {
+    "total": 155.24,
+    "first_half": 182.69,
+    "second_half": -27.45,
+    "max_drawdown": -171.36,
+    "months": {
+     "2026-07": 138.4,
+     "2026-08": -52.56,
+     "2026-09": 69.4
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 217,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "B",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -77.69,
+     "trades": 26,
+     "days_traded": 20,
+     "win_rate_pct": 26.9,
+     "avg_trade_pct": -0.03,
+     "first_half": 261.37,
+     "second_half": -339.06
+    },
+    "MU": {
+     "total": -100.39,
+     "trades": 34,
+     "days_traded": 20,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.03,
+     "first_half": 260.11,
+     "second_half": -360.5
+    },
+    "WDC": {
+     "total": 46.4,
+     "trades": 41,
+     "days_traded": 24,
+     "win_rate_pct": 36.6,
+     "avg_trade_pct": 0.011,
+     "first_half": -18.45,
+     "second_half": 64.84
+    },
+    "SNDK": {
+     "total": 462.99,
+     "trades": 61,
+     "days_traded": 25,
+     "win_rate_pct": 39.3,
+     "avg_trade_pct": 0.076,
+     "first_half": 1009.53,
+     "second_half": -546.53
+    },
+    "TSM": {
+     "total": -348.27,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 16.7,
+     "avg_trade_pct": -0.58,
+     "first_half": -348.27,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 49.85,
+     "trades": 34,
+     "days_traded": 20,
+     "win_rate_pct": 47.1,
+     "avg_trade_pct": 0.015,
+     "first_half": -760.21,
+     "second_half": 810.06
+    },
+    "LRCX": {
+     "total": -712.08,
+     "trades": 19,
+     "days_traded": 15,
+     "win_rate_pct": 36.8,
+     "avg_trade_pct": -0.375,
+     "first_half": -240.75,
+     "second_half": -471.33
+    },
+    "STX": {
+     "total": -504.0,
+     "trades": 40,
+     "days_traded": 26,
+     "win_rate_pct": 32.5,
+     "avg_trade_pct": -0.126,
+     "first_half": 10.1,
+     "second_half": -514.1
+    }
+   },
+   "portfolio": {
+    "total": -147.9,
+    "first_half": 21.68,
+    "second_half": -169.58,
+    "max_drawdown": -256.41,
+    "months": {
+     "2026-07": 65.93,
+     "2026-08": -172.83,
+     "2026-09": -41.0
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 261,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "B",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 182.31,
+     "trades": 26,
+     "days_traded": 20,
+     "win_rate_pct": 26.9,
+     "avg_trade_pct": 0.07,
+     "first_half": 411.37,
+     "second_half": -229.06
+    },
+    "MU": {
+     "total": 239.61,
+     "trades": 34,
+     "days_traded": 20,
+     "win_rate_pct": 38.2,
+     "avg_trade_pct": 0.07,
+     "first_half": 520.11,
+     "second_half": -280.5
+    },
+    "WDC": {
+     "total": 456.4,
+     "trades": 41,
+     "days_traded": 24,
+     "win_rate_pct": 41.5,
+     "avg_trade_pct": 0.111,
+     "first_half": 211.55,
+     "second_half": 244.84
+    },
+    "SNDK": {
+     "total": 1072.99,
+     "trades": 61,
+     "days_traded": 25,
+     "win_rate_pct": 42.6,
+     "avg_trade_pct": 0.176,
+     "first_half": 1379.53,
+     "second_half": -306.53
+    },
+    "TSM": {
+     "total": -288.27,
+     "trades": 6,
+     "days_traded": 5,
+     "win_rate_pct": 16.7,
+     "avg_trade_pct": -0.48,
+     "first_half": -288.27,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 389.85,
+     "trades": 34,
+     "days_traded": 20,
+     "win_rate_pct": 47.1,
+     "avg_trade_pct": 0.115,
+     "first_half": -550.21,
+     "second_half": 940.06
+    },
+    "LRCX": {
+     "total": -522.08,
+     "trades": 19,
+     "days_traded": 15,
+     "win_rate_pct": 36.8,
+     "avg_trade_pct": -0.275,
+     "first_half": -160.75,
+     "second_half": -361.33
+    },
+    "STX": {
+     "total": -104.0,
+     "trades": 40,
+     "days_traded": 26,
+     "win_rate_pct": 35.0,
+     "avg_trade_pct": -0.026,
+     "first_half": 220.1,
+     "second_half": -324.1
+    }
+   },
+   "portfolio": {
+    "total": 178.35,
+    "first_half": 217.93,
+    "second_half": -39.58,
+    "max_drawdown": -185.16,
+    "months": {
+     "2026-07": 185.93,
+     "2026-08": -57.83,
+     "2026-09": 50.25
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 261,
+   "days_with_trades": 28
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "B",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -799.69,
+     "trades": 76,
+     "days_traded": 46,
+     "win_rate_pct": 23.7,
+     "avg_trade_pct": -0.105,
+     "first_half": 30.52,
+     "second_half": -830.21
+    },
+    "MU": {
+     "total": -924.98,
+     "trades": 94,
+     "days_traded": 51,
+     "win_rate_pct": 37.2,
+     "avg_trade_pct": -0.098,
+     "first_half": -239.99,
+     "second_half": -684.99
+    },
+    "WDC": {
+     "total": -683.56,
+     "trades": 117,
+     "days_traded": 62,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.058,
+     "first_half": 857.09,
+     "second_half": -1540.65
+    },
+    "SNDK": {
+     "total": 285.04,
+     "trades": 145,
+     "days_traded": 62,
+     "win_rate_pct": 38.6,
+     "avg_trade_pct": 0.02,
+     "first_half": 966.3,
+     "second_half": -681.27
+    },
+    "TSM": {
+     "total": -477.76,
+     "trades": 19,
+     "days_traded": 16,
+     "win_rate_pct": 26.3,
+     "avg_trade_pct": -0.251,
+     "first_half": -477.76,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -464.45,
+     "trades": 88,
+     "days_traded": 53,
+     "win_rate_pct": 42.0,
+     "avg_trade_pct": -0.053,
+     "first_half": -711.81,
+     "second_half": 247.36
+    },
+    "LRCX": {
+     "total": -1949.02,
+     "trades": 77,
+     "days_traded": 50,
+     "win_rate_pct": 31.2,
+     "avg_trade_pct": -0.253,
+     "first_half": -1352.43,
+     "second_half": -596.59
+    },
+    "STX": {
+     "total": -334.9,
+     "trades": 121,
+     "days_traded": 63,
+     "win_rate_pct": 39.7,
+     "avg_trade_pct": -0.028,
+     "first_half": 637.94,
+     "second_half": -972.84
+    }
+   },
+   "portfolio": {
+    "total": -668.67,
+    "first_half": -36.27,
+    "second_half": -632.4,
+    "max_drawdown": -818.54,
+    "months": {
+     "2026-07": -104.26,
+     "2026-08": -217.58,
+     "2026-09": -346.82
+    }
+   },
+   "symbols_positive": 1,
+   "trades_total": 737,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 0.8,
+   "exit": "B",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -39.69,
+     "trades": 76,
+     "days_traded": 46,
+     "win_rate_pct": 27.6,
+     "avg_trade_pct": -0.005,
+     "first_half": 550.52,
+     "second_half": -590.21
+    },
+    "MU": {
+     "total": 15.02,
+     "trades": 94,
+     "days_traded": 51,
+     "win_rate_pct": 42.6,
+     "avg_trade_pct": 0.002,
+     "first_half": 430.01,
+     "second_half": -414.99
+    },
+    "WDC": {
+     "total": 486.44,
+     "trades": 117,
+     "days_traded": 62,
+     "win_rate_pct": 36.8,
+     "avg_trade_pct": 0.042,
+     "first_half": 1487.09,
+     "second_half": -1000.65
+    },
+    "SNDK": {
+     "total": 1735.04,
+     "trades": 145,
+     "days_traded": 62,
+     "win_rate_pct": 42.1,
+     "avg_trade_pct": 0.12,
+     "first_half": 1856.3,
+     "second_half": -121.27
+    },
+    "TSM": {
+     "total": -287.76,
+     "trades": 19,
+     "days_traded": 16,
+     "win_rate_pct": 26.3,
+     "avg_trade_pct": -0.151,
+     "first_half": -287.76,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 415.55,
+     "trades": 88,
+     "days_traded": 53,
+     "win_rate_pct": 43.2,
+     "avg_trade_pct": 0.047,
+     "first_half": -141.81,
+     "second_half": 557.36
+    },
+    "LRCX": {
+     "total": -1179.02,
+     "trades": 77,
+     "days_traded": 50,
+     "win_rate_pct": 32.5,
+     "avg_trade_pct": -0.153,
+     "first_half": -862.43,
+     "second_half": -316.59
+    },
+    "STX": {
+     "total": 875.1,
+     "trades": 121,
+     "days_traded": 63,
+     "win_rate_pct": 43.0,
+     "avg_trade_pct": 0.072,
+     "first_half": 1347.94,
+     "second_half": -472.84
+    }
+   },
+   "portfolio": {
+    "total": 252.58,
+    "first_half": 547.48,
+    "second_half": -294.9,
+    "max_drawdown": -465.77,
+    "months": {
+     "2026-07": 290.74,
+     "2026-08": 88.67,
+     "2026-09": -126.82
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 737,
+   "days_with_trades": 64
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -91.4,
+     "trades": 14,
+     "days_traded": 11,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": -0.065,
+     "first_half": 102.06,
+     "second_half": -193.45
+    },
+    "MU": {
+     "total": -18.41,
+     "trades": 18,
+     "days_traded": 13,
+     "win_rate_pct": 27.8,
+     "avg_trade_pct": -0.01,
+     "first_half": 39.94,
+     "second_half": -58.35
+    },
+    "WDC": {
+     "total": 218.54,
+     "trades": 17,
+     "days_traded": 12,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": 0.129,
+     "first_half": -268.61,
+     "second_half": 487.15
+    },
+    "SNDK": {
+     "total": 88.52,
+     "trades": 30,
+     "days_traded": 20,
+     "win_rate_pct": 23.3,
+     "avg_trade_pct": 0.03,
+     "first_half": 748.87,
+     "second_half": -660.35
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -360.78,
+     "trades": 17,
+     "days_traded": 11,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.212,
+     "first_half": -395.02,
+     "second_half": 34.25
+    },
+    "LRCX": {
+     "total": -69.48,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.087,
+     "first_half": 113.19,
+     "second_half": -182.67
+    },
+    "STX": {
+     "total": 477.39,
+     "trades": 16,
+     "days_traded": 13,
+     "win_rate_pct": 43.8,
+     "avg_trade_pct": 0.298,
+     "first_half": 252.1,
+     "second_half": 225.3
+    }
+   },
+   "portfolio": {
+    "total": 30.55,
+    "first_half": 74.06,
+    "second_half": -43.52,
+    "max_drawdown": -184.88,
+    "months": {
+     "2026-07": 143.96,
+     "2026-08": -147.87,
+     "2026-09": 34.46
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 120,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 48.6,
+     "trades": 14,
+     "days_traded": 11,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": 0.035,
+     "first_half": 212.06,
+     "second_half": -163.45
+    },
+    "MU": {
+     "total": 161.59,
+     "trades": 18,
+     "days_traded": 13,
+     "win_rate_pct": 27.8,
+     "avg_trade_pct": 0.09,
+     "first_half": 199.94,
+     "second_half": -38.35
+    },
+    "WDC": {
+     "total": 388.54,
+     "trades": 17,
+     "days_traded": 12,
+     "win_rate_pct": 41.2,
+     "avg_trade_pct": 0.229,
+     "first_half": -148.61,
+     "second_half": 537.15
+    },
+    "SNDK": {
+     "total": 388.52,
+     "trades": 30,
+     "days_traded": 20,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.13,
+     "first_half": 908.87,
+     "second_half": -520.35
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -190.78,
+     "trades": 17,
+     "days_traded": 11,
+     "win_rate_pct": 41.2,
+     "avg_trade_pct": -0.112,
+     "first_half": -285.02,
+     "second_half": 94.25
+    },
+    "LRCX": {
+     "total": 10.52,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 37.5,
+     "avg_trade_pct": 0.013,
+     "first_half": 153.19,
+     "second_half": -142.67
+    },
+    "STX": {
+     "total": 637.39,
+     "trades": 16,
+     "days_traded": 13,
+     "win_rate_pct": 50.0,
+     "avg_trade_pct": 0.398,
+     "first_half": 352.1,
+     "second_half": 285.3
+    }
+   },
+   "portfolio": {
+    "total": 180.55,
+    "first_half": 174.06,
+    "second_half": 6.48,
+    "max_drawdown": -114.67,
+    "months": {
+     "2026-07": 192.71,
+     "2026-08": -80.37,
+     "2026-09": 68.21
+    }
+   },
+   "symbols_positive": 6,
+   "trades_total": 120,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -91.4,
+     "trades": 14,
+     "days_traded": 11,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": -0.065,
+     "first_half": 102.06,
+     "second_half": -193.45
+    },
+    "MU": {
+     "total": -22.77,
+     "trades": 20,
+     "days_traded": 13,
+     "win_rate_pct": 30.0,
+     "avg_trade_pct": -0.011,
+     "first_half": 35.57,
+     "second_half": -58.35
+    },
+    "WDC": {
+     "total": 251.94,
+     "trades": 18,
+     "days_traded": 12,
+     "win_rate_pct": 38.9,
+     "avg_trade_pct": 0.14,
+     "first_half": -235.2,
+     "second_half": 487.15
+    },
+    "SNDK": {
+     "total": 217.4,
+     "trades": 36,
+     "days_traded": 21,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": 0.06,
+     "first_half": 778.07,
+     "second_half": -560.67
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -360.78,
+     "trades": 17,
+     "days_traded": 11,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.212,
+     "first_half": -395.02,
+     "second_half": 34.25
+    },
+    "LRCX": {
+     "total": -69.48,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.087,
+     "first_half": 113.19,
+     "second_half": -182.67
+    },
+    "STX": {
+     "total": 502.54,
+     "trades": 18,
+     "days_traded": 14,
+     "win_rate_pct": 44.4,
+     "avg_trade_pct": 0.279,
+     "first_half": 316.59,
+     "second_half": 185.95
+    }
+   },
+   "portfolio": {
+    "total": 53.43,
+    "first_half": 89.41,
+    "second_half": -35.97,
+    "max_drawdown": -185.14,
+    "months": {
+     "2026-07": 164.68,
+     "2026-08": -153.25,
+     "2026-09": 42.0
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 131,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 48.6,
+     "trades": 14,
+     "days_traded": 11,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": 0.035,
+     "first_half": 212.06,
+     "second_half": -163.45
+    },
+    "MU": {
+     "total": 177.23,
+     "trades": 20,
+     "days_traded": 13,
+     "win_rate_pct": 35.0,
+     "avg_trade_pct": 0.089,
+     "first_half": 215.57,
+     "second_half": -38.35
+    },
+    "WDC": {
+     "total": 431.94,
+     "trades": 18,
+     "days_traded": 12,
+     "win_rate_pct": 44.4,
+     "avg_trade_pct": 0.24,
+     "first_half": -105.2,
+     "second_half": 537.15
+    },
+    "SNDK": {
+     "total": 577.4,
+     "trades": 36,
+     "days_traded": 21,
+     "win_rate_pct": 36.1,
+     "avg_trade_pct": 0.16,
+     "first_half": 988.07,
+     "second_half": -410.67
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -190.78,
+     "trades": 17,
+     "days_traded": 11,
+     "win_rate_pct": 41.2,
+     "avg_trade_pct": -0.112,
+     "first_half": -285.02,
+     "second_half": 94.25
+    },
+    "LRCX": {
+     "total": 10.52,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 37.5,
+     "avg_trade_pct": 0.013,
+     "first_half": 153.19,
+     "second_half": -142.67
+    },
+    "STX": {
+     "total": 682.54,
+     "trades": 18,
+     "days_traded": 14,
+     "win_rate_pct": 50.0,
+     "avg_trade_pct": 0.379,
+     "first_half": 426.59,
+     "second_half": 255.95
+    }
+   },
+   "portfolio": {
+    "total": 217.18,
+    "first_half": 200.66,
+    "second_half": 16.53,
+    "max_drawdown": -110.79,
+    "months": {
+     "2026-07": 223.43,
+     "2026-08": -84.5,
+     "2026-09": 78.25
+    }
+   },
+   "symbols_positive": 6,
+   "trades_total": 131,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -479.16,
+     "trades": 42,
+     "days_traded": 32,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": -0.114,
+     "first_half": 56.36,
+     "second_half": -535.52
+    },
+    "MU": {
+     "total": 450.64,
+     "trades": 49,
+     "days_traded": 32,
+     "win_rate_pct": 40.8,
+     "avg_trade_pct": 0.092,
+     "first_half": 356.14,
+     "second_half": 94.5
+    },
+    "WDC": {
+     "total": -178.72,
+     "trades": 72,
+     "days_traded": 45,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.025,
+     "first_half": -111.7,
+     "second_half": -67.03
+    },
+    "SNDK": {
+     "total": -355.0,
+     "trades": 91,
+     "days_traded": 50,
+     "win_rate_pct": 28.6,
+     "avg_trade_pct": -0.039,
+     "first_half": 601.12,
+     "second_half": -956.12
+    },
+    "TSM": {
+     "total": 217.66,
+     "trades": 2,
+     "days_traded": 2,
+     "win_rate_pct": 100.0,
+     "avg_trade_pct": 1.088,
+     "first_half": 217.66,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -605.84,
+     "trades": 45,
+     "days_traded": 28,
+     "win_rate_pct": 42.2,
+     "avg_trade_pct": -0.135,
+     "first_half": -533.93,
+     "second_half": -71.91
+    },
+    "LRCX": {
+     "total": -775.26,
+     "trades": 31,
+     "days_traded": 23,
+     "win_rate_pct": 22.6,
+     "avg_trade_pct": -0.25,
+     "first_half": -463.65,
+     "second_half": -311.61
+    },
+    "STX": {
+     "total": 257.66,
+     "trades": 68,
+     "days_traded": 42,
+     "win_rate_pct": 38.2,
+     "avg_trade_pct": 0.038,
+     "first_half": 248.75,
+     "second_half": 8.91
+    }
+   },
+   "portfolio": {
+    "total": -183.5,
+    "first_half": 46.34,
+    "second_half": -229.85,
+    "max_drawdown": -582.56,
+    "months": {
+     "2026-07": 193.51,
+     "2026-08": -249.88,
+     "2026-09": -127.13
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 400,
+   "days_with_trades": 60
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -59.16,
+     "trades": 42,
+     "days_traded": 32,
+     "win_rate_pct": 38.1,
+     "avg_trade_pct": -0.014,
+     "first_half": 366.36,
+     "second_half": -425.52
+    },
+    "MU": {
+     "total": 940.64,
+     "trades": 49,
+     "days_traded": 32,
+     "win_rate_pct": 40.8,
+     "avg_trade_pct": 0.192,
+     "first_half": 776.14,
+     "second_half": 164.5
+    },
+    "WDC": {
+     "total": 541.28,
+     "trades": 72,
+     "days_traded": 45,
+     "win_rate_pct": 38.9,
+     "avg_trade_pct": 0.075,
+     "first_half": 348.3,
+     "second_half": 192.97
+    },
+    "SNDK": {
+     "total": 555.0,
+     "trades": 91,
+     "days_traded": 50,
+     "win_rate_pct": 31.9,
+     "avg_trade_pct": 0.061,
+     "first_half": 1231.12,
+     "second_half": -676.12
+    },
+    "TSM": {
+     "total": 237.66,
+     "trades": 2,
+     "days_traded": 2,
+     "win_rate_pct": 100.0,
+     "avg_trade_pct": 1.188,
+     "first_half": 237.66,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -155.84,
+     "trades": 45,
+     "days_traded": 28,
+     "win_rate_pct": 44.4,
+     "avg_trade_pct": -0.035,
+     "first_half": -213.93,
+     "second_half": 58.09
+    },
+    "LRCX": {
+     "total": -465.26,
+     "trades": 31,
+     "days_traded": 23,
+     "win_rate_pct": 25.8,
+     "avg_trade_pct": -0.15,
+     "first_half": -213.65,
+     "second_half": -251.61
+    },
+    "STX": {
+     "total": 937.66,
+     "trades": 68,
+     "days_traded": 42,
+     "win_rate_pct": 44.1,
+     "avg_trade_pct": 0.138,
+     "first_half": 718.75,
+     "second_half": 218.91
+    }
+   },
+   "portfolio": {
+    "total": 316.5,
+    "first_half": 406.34,
+    "second_half": -89.85,
+    "max_drawdown": -281.4,
+    "months": {
+     "2026-07": 414.76,
+     "2026-08": -64.88,
+     "2026-09": -33.38
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 400,
+   "days_with_trades": 60
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "B",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 358.89,
+     "trades": 12,
+     "days_traded": 11,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.299,
+     "first_half": 572.7,
+     "second_half": -213.81
+    },
+    "MU": {
+     "total": -404.4,
+     "trades": 18,
+     "days_traded": 13,
+     "win_rate_pct": 22.2,
+     "avg_trade_pct": -0.225,
+     "first_half": -307.35,
+     "second_half": -97.05
+    },
+    "WDC": {
+     "total": -47.42,
+     "trades": 16,
+     "days_traded": 12,
+     "win_rate_pct": 31.2,
+     "avg_trade_pct": -0.03,
+     "first_half": -324.95,
+     "second_half": 277.53
+    },
+    "SNDK": {
+     "total": 173.72,
+     "trades": 27,
+     "days_traded": 20,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.064,
+     "first_half": 670.18,
+     "second_half": -496.46
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -16.06,
+     "trades": 15,
+     "days_traded": 11,
+     "win_rate_pct": 26.7,
+     "avg_trade_pct": -0.011,
+     "first_half": -556.3,
+     "second_half": 540.24
+    },
+    "LRCX": {
+     "total": -627.07,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 12.5,
+     "avg_trade_pct": -0.784,
+     "first_half": -302.62,
+     "second_half": -324.45
+    },
+    "STX": {
+     "total": 149.05,
+     "trades": 16,
+     "days_traded": 13,
+     "win_rate_pct": 43.8,
+     "avg_trade_pct": 0.093,
+     "first_half": 265.1,
+     "second_half": -116.05
+    }
+   },
+   "portfolio": {
+    "total": -51.66,
+    "first_half": 2.09,
+    "second_half": -53.76,
+    "max_drawdown": -251.03,
+    "months": {
+     "2026-07": 92.17,
+     "2026-08": -165.59,
+     "2026-09": 21.77
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 112,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "B",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 478.89,
+     "trades": 12,
+     "days_traded": 11,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.399,
+     "first_half": 662.7,
+     "second_half": -183.81
+    },
+    "MU": {
+     "total": -224.4,
+     "trades": 18,
+     "days_traded": 13,
+     "win_rate_pct": 22.2,
+     "avg_trade_pct": -0.125,
+     "first_half": -147.35,
+     "second_half": -77.05
+    },
+    "WDC": {
+     "total": 112.58,
+     "trades": 16,
+     "days_traded": 12,
+     "win_rate_pct": 37.5,
+     "avg_trade_pct": 0.07,
+     "first_half": -214.95,
+     "second_half": 327.53
+    },
+    "SNDK": {
+     "total": 443.72,
+     "trades": 27,
+     "days_traded": 20,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.164,
+     "first_half": 820.18,
+     "second_half": -376.46
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 133.94,
+     "trades": 15,
+     "days_traded": 11,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.089,
+     "first_half": -446.3,
+     "second_half": 580.24
+    },
+    "LRCX": {
+     "total": -547.07,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 12.5,
+     "avg_trade_pct": -0.684,
+     "first_half": -262.62,
+     "second_half": -284.45
+    },
+    "STX": {
+     "total": 309.05,
+     "trades": 16,
+     "days_traded": 13,
+     "win_rate_pct": 50.0,
+     "avg_trade_pct": 0.193,
+     "first_half": 365.1,
+     "second_half": -56.05
+    }
+   },
+   "portfolio": {
+    "total": 88.34,
+    "first_half": 97.09,
+    "second_half": -8.76,
+    "max_drawdown": -170.19,
+    "months": {
+     "2026-07": 138.42,
+     "2026-08": -101.84,
+     "2026-09": 51.77
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 112,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "B",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 358.89,
+     "trades": 12,
+     "days_traded": 11,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.299,
+     "first_half": 572.7,
+     "second_half": -213.81
+    },
+    "MU": {
+     "total": -395.8,
+     "trades": 20,
+     "days_traded": 13,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.198,
+     "first_half": -298.75,
+     "second_half": -97.05
+    },
+    "WDC": {
+     "total": -14.02,
+     "trades": 17,
+     "days_traded": 12,
+     "win_rate_pct": 35.3,
+     "avg_trade_pct": -0.008,
+     "first_half": -291.55,
+     "second_half": 277.53
+    },
+    "SNDK": {
+     "total": 284.59,
+     "trades": 33,
+     "days_traded": 21,
+     "win_rate_pct": 36.4,
+     "avg_trade_pct": 0.086,
+     "first_half": 681.37,
+     "second_half": -396.78
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -16.06,
+     "trades": 15,
+     "days_traded": 11,
+     "win_rate_pct": 26.7,
+     "avg_trade_pct": -0.011,
+     "first_half": -556.3,
+     "second_half": 540.24
+    },
+    "LRCX": {
+     "total": -627.07,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 12.5,
+     "avg_trade_pct": -0.784,
+     "first_half": -302.62,
+     "second_half": -324.45
+    },
+    "STX": {
+     "total": 187.56,
+     "trades": 18,
+     "days_traded": 14,
+     "win_rate_pct": 44.4,
+     "avg_trade_pct": 0.104,
+     "first_half": 329.6,
+     "second_half": -142.03
+    }
+   },
+   "portfolio": {
+    "total": -27.74,
+    "first_half": 16.81,
+    "second_half": -44.54,
+    "max_drawdown": -249.34,
+    "months": {
+     "2026-07": 112.26,
+     "2026-08": -170.98,
+     "2026-09": 30.98
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 123,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "B",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": 478.89,
+     "trades": 12,
+     "days_traded": 11,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.399,
+     "first_half": 662.7,
+     "second_half": -183.81
+    },
+    "MU": {
+     "total": -195.8,
+     "trades": 20,
+     "days_traded": 13,
+     "win_rate_pct": 25.0,
+     "avg_trade_pct": -0.098,
+     "first_half": -118.75,
+     "second_half": -77.05
+    },
+    "WDC": {
+     "total": 155.98,
+     "trades": 17,
+     "days_traded": 12,
+     "win_rate_pct": 41.2,
+     "avg_trade_pct": 0.092,
+     "first_half": -171.55,
+     "second_half": 327.53
+    },
+    "SNDK": {
+     "total": 614.59,
+     "trades": 33,
+     "days_traded": 21,
+     "win_rate_pct": 36.4,
+     "avg_trade_pct": 0.186,
+     "first_half": 881.37,
+     "second_half": -266.78
+    },
+    "TSM": {
+     "total": 0.0,
+     "trades": 0,
+     "days_traded": 0,
+     "win_rate_pct": null,
+     "avg_trade_pct": null,
+     "first_half": 0.0,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 133.94,
+     "trades": 15,
+     "days_traded": 11,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": 0.089,
+     "first_half": -446.3,
+     "second_half": 580.24
+    },
+    "LRCX": {
+     "total": -547.07,
+     "trades": 8,
+     "days_traded": 8,
+     "win_rate_pct": 12.5,
+     "avg_trade_pct": -0.684,
+     "first_half": -262.62,
+     "second_half": -284.45
+    },
+    "STX": {
+     "total": 367.56,
+     "trades": 18,
+     "days_traded": 14,
+     "win_rate_pct": 50.0,
+     "avg_trade_pct": 0.204,
+     "first_half": 439.6,
+     "second_half": -72.03
+    }
+   },
+   "portfolio": {
+    "total": 126.01,
+    "first_half": 123.06,
+    "second_half": 2.96,
+    "max_drawdown": -165.59,
+    "months": {
+     "2026-07": 168.51,
+     "2026-08": -105.98,
+     "2026-09": 63.48
+    }
+   },
+   "symbols_positive": 5,
+   "trades_total": 123,
+   "days_with_trades": 25
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "B",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -562.14,
+     "trades": 39,
+     "days_traded": 32,
+     "win_rate_pct": 23.1,
+     "avg_trade_pct": -0.144,
+     "first_half": 39.9,
+     "second_half": -602.04
+    },
+    "MU": {
+     "total": -579.71,
+     "trades": 48,
+     "days_traded": 32,
+     "win_rate_pct": 31.2,
+     "avg_trade_pct": -0.121,
+     "first_half": -490.11,
+     "second_half": -89.6
+    },
+    "WDC": {
+     "total": -941.75,
+     "trades": 67,
+     "days_traded": 45,
+     "win_rate_pct": 32.8,
+     "avg_trade_pct": -0.141,
+     "first_half": 14.33,
+     "second_half": -956.08
+    },
+    "SNDK": {
+     "total": -928.47,
+     "trades": 84,
+     "days_traded": 50,
+     "win_rate_pct": 34.5,
+     "avg_trade_pct": -0.111,
+     "first_half": 145.61,
+     "second_half": -1074.08
+    },
+    "TSM": {
+     "total": 146.66,
+     "trades": 2,
+     "days_traded": 2,
+     "win_rate_pct": 100.0,
+     "avg_trade_pct": 0.733,
+     "first_half": 146.66,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": -284.63,
+     "trades": 40,
+     "days_traded": 28,
+     "win_rate_pct": 40.0,
+     "avg_trade_pct": -0.071,
+     "first_half": -441.98,
+     "second_half": 157.35
+    },
+    "LRCX": {
+     "total": -1390.52,
+     "trades": 31,
+     "days_traded": 23,
+     "win_rate_pct": 22.6,
+     "avg_trade_pct": -0.449,
+     "first_half": -937.13,
+     "second_half": -453.39
+    },
+    "STX": {
+     "total": 756.24,
+     "trades": 58,
+     "days_traded": 42,
+     "win_rate_pct": 44.8,
+     "avg_trade_pct": 0.13,
+     "first_half": 1412.96,
+     "second_half": -656.72
+    }
+   },
+   "portfolio": {
+    "total": -473.04,
+    "first_half": -13.72,
+    "second_half": -459.32,
+    "max_drawdown": -765.78,
+    "months": {
+     "2026-07": 62.52,
+     "2026-08": -202.18,
+     "2026-09": -333.38
+    }
+   },
+   "symbols_positive": 2,
+   "trades_total": 369,
+   "days_with_trades": 60
+  },
+  {
+   "T_pct": 1.2,
+   "exit": "B",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "per_symbol": {
+    "AMD": {
+     "total": -172.14,
+     "trades": 39,
+     "days_traded": 32,
+     "win_rate_pct": 23.1,
+     "avg_trade_pct": -0.044,
+     "first_half": 319.9,
+     "second_half": -492.04
+    },
+    "MU": {
+     "total": -99.71,
+     "trades": 48,
+     "days_traded": 32,
+     "win_rate_pct": 33.3,
+     "avg_trade_pct": -0.021,
+     "first_half": -80.11,
+     "second_half": -19.6
+    },
+    "WDC": {
+     "total": -271.75,
+     "trades": 67,
+     "days_traded": 45,
+     "win_rate_pct": 37.3,
+     "avg_trade_pct": -0.041,
+     "first_half": 424.33,
+     "second_half": -696.08
+    },
+    "SNDK": {
+     "total": -88.47,
+     "trades": 84,
+     "days_traded": 50,
+     "win_rate_pct": 35.7,
+     "avg_trade_pct": -0.011,
+     "first_half": 725.61,
+     "second_half": -814.08
+    },
+    "TSM": {
+     "total": 166.66,
+     "trades": 2,
+     "days_traded": 2,
+     "win_rate_pct": 100.0,
+     "avg_trade_pct": 0.833,
+     "first_half": 166.66,
+     "second_half": 0.0
+    },
+    "INTC": {
+     "total": 115.37,
+     "trades": 40,
+     "days_traded": 28,
+     "win_rate_pct": 42.5,
+     "avg_trade_pct": 0.029,
+     "first_half": -151.98,
+     "second_half": 267.35
+    },
+    "LRCX": {
+     "total": -1080.52,
+     "trades": 31,
+     "days_traded": 23,
+     "win_rate_pct": 22.6,
+     "avg_trade_pct": -0.349,
+     "first_half": -687.13,
+     "second_half": -393.39
+    },
+    "STX": {
+     "total": 1336.24,
+     "trades": 58,
+     "days_traded": 42,
+     "win_rate_pct": 48.3,
+     "avg_trade_pct": 0.23,
+     "first_half": 1782.96,
+     "second_half": -446.72
+    }
+   },
+   "portfolio": {
+    "total": -11.79,
+    "first_half": 312.53,
+    "second_half": -324.32,
+    "max_drawdown": -450.58,
+    "months": {
+     "2026-07": 265.02,
+     "2026-08": -33.43,
+     "2026-09": -243.38
+    }
+   },
+   "symbols_positive": 3,
+   "trades_total": 369,
+   "days_with_trades": 60
+  }
+ ],
+ "second_1min": [
+  {
+   "symbol": "SNDK",
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -151.31,
+   "trades": 80,
+   "days_traded": 16,
+   "sessions": 30,
+   "win_rate_pct": 30.0,
+   "avg_trade_pct": -0.019,
+   "first_half": 143.9,
+   "second_half": -295.21
+  },
+  {
+   "symbol": "MU",
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -1146.54,
+   "trades": 65,
+   "days_traded": 16,
+   "sessions": 30,
+   "win_rate_pct": 20.0,
+   "avg_trade_pct": -0.176,
+   "first_half": -676.03,
+   "second_half": -470.52
+  },
+  {
+   "symbol": "WDC",
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -543.47,
+   "trades": 64,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 28.1,
+   "avg_trade_pct": -0.085,
+   "first_half": -128.94,
+   "second_half": -414.53
+  },
+  {
+   "symbol": "SNDK",
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 648.69,
+   "trades": 80,
+   "days_traded": 16,
+   "sessions": 30,
+   "win_rate_pct": 36.2,
+   "avg_trade_pct": 0.081,
+   "first_half": 593.9,
+   "second_half": 54.79
+  },
+  {
+   "symbol": "MU",
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -496.54,
+   "trades": 65,
+   "days_traded": 16,
+   "sessions": 30,
+   "win_rate_pct": 30.8,
+   "avg_trade_pct": -0.076,
+   "first_half": -286.03,
+   "second_half": -210.52
+  },
+  {
+   "symbol": "WDC",
+   "T_pct": 0.5,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 96.53,
+   "trades": 64,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 40.6,
+   "avg_trade_pct": 0.015,
+   "first_half": 241.06,
+   "second_half": -144.53
+  },
+  {
+   "symbol": "SNDK",
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -292.94,
+   "trades": 61,
+   "days_traded": 16,
+   "sessions": 30,
+   "win_rate_pct": 26.2,
+   "avg_trade_pct": -0.048,
+   "first_half": 77.03,
+   "second_half": -369.97
+  },
+  {
+   "symbol": "MU",
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -606.88,
+   "trades": 35,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 20.0,
+   "avg_trade_pct": -0.173,
+   "first_half": -362.33,
+   "second_half": -244.55
+  },
+  {
+   "symbol": "WDC",
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -640.87,
+   "trades": 44,
+   "days_traded": 13,
+   "sessions": 30,
+   "win_rate_pct": 29.5,
+   "avg_trade_pct": -0.146,
+   "first_half": -158.06,
+   "second_half": -482.81
+  },
+  {
+   "symbol": "SNDK",
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 317.06,
+   "trades": 61,
+   "days_traded": 16,
+   "sessions": 30,
+   "win_rate_pct": 29.5,
+   "avg_trade_pct": 0.052,
+   "first_half": 467.03,
+   "second_half": -149.97
+  },
+  {
+   "symbol": "MU",
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -256.88,
+   "trades": 35,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 25.7,
+   "avg_trade_pct": -0.073,
+   "first_half": -142.33,
+   "second_half": -114.55
+  },
+  {
+   "symbol": "WDC",
+   "T_pct": 0.8,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -200.87,
+   "trades": 44,
+   "days_traded": 13,
+   "sessions": 30,
+   "win_rate_pct": 34.1,
+   "avg_trade_pct": -0.046,
+   "first_half": 81.94,
+   "second_half": -282.81
+  },
+  {
+   "symbol": "SNDK",
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -118.39,
+   "trades": 36,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 22.2,
+   "avg_trade_pct": -0.033,
+   "first_half": 238.36,
+   "second_half": -356.75
+  },
+  {
+   "symbol": "MU",
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -217.97,
+   "trades": 15,
+   "days_traded": 9,
+   "sessions": 30,
+   "win_rate_pct": 40.0,
+   "avg_trade_pct": -0.145,
+   "first_half": -158.39,
+   "second_half": -59.58
+  },
+  {
+   "symbol": "WDC",
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -45.68,
+   "trades": 22,
+   "days_traded": 12,
+   "sessions": 30,
+   "win_rate_pct": 40.9,
+   "avg_trade_pct": -0.021,
+   "first_half": 42.19,
+   "second_half": -87.87
+  },
+  {
+   "symbol": "SNDK",
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 241.61,
+   "trades": 36,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 25.0,
+   "avg_trade_pct": 0.067,
+   "first_half": 458.36,
+   "second_half": -216.75
+  },
+  {
+   "symbol": "MU",
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -67.97,
+   "trades": 15,
+   "days_traded": 9,
+   "sessions": 30,
+   "win_rate_pct": 40.0,
+   "avg_trade_pct": -0.045,
+   "first_half": -58.39,
+   "second_half": -9.58
+  },
+  {
+   "symbol": "WDC",
+   "T_pct": 1.2,
+   "exit": "A",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 174.32,
+   "trades": 22,
+   "days_traded": 12,
+   "sessions": 30,
+   "win_rate_pct": 45.5,
+   "avg_trade_pct": 0.079,
+   "first_half": 172.19,
+   "second_half": 2.13
+  }
+ ],
+ "buy_and_hold_5min": {
+  "AMD": 973.49,
+  "MU": -120.69,
+  "WDC": -2477.86,
+  "SNDK": -1655.88,
+  "TSM": -243.76,
+  "INTC": -1099.26,
+  "LRCX": -1884.46,
+  "STX": 268.66
+ }
+}
