@@ -1,0 +1,113 @@
+{
+ "window": [
+  "2026-09-16",
+  "2026-12-16"
+ ],
+ "sessions": 65,
+ "capital": 15000.0,
+ "cost_per_side": 0.0005,
+ "buy_and_hold_end": 10785.16,
+ "half_split_after": "2026-10-29",
+ "results": {
+  "1 ORB-15": {
+   "end": 13147.88,
+   "pnl": -1852.12,
+   "return_pct": -12.35,
+   "first_half_pnl": 537.18,
+   "second_half_pnl": -2389.3,
+   "max_dd_pct": -16.9,
+   "trades": 234,
+   "win_rate": 43.2
+  },
+  "2 ORB-30, 2R target": {
+   "end": 14762.05,
+   "pnl": -237.95,
+   "return_pct": -1.59,
+   "first_half_pnl": 353.76,
+   "second_half_pnl": -591.71,
+   "max_dd_pct": -5.8,
+   "trades": 181,
+   "win_rate": 49.7
+  },
+  "3 VWAP reclaim": {
+   "end": 14288.06,
+   "pnl": -711.94,
+   "return_pct": -4.75,
+   "first_half_pnl": -786.27,
+   "second_half_pnl": 74.33,
+   "max_dd_pct": -10.28,
+   "trades": 415,
+   "win_rate": 15.9
+  },
+  "4 Gap-and-go": {
+   "end": 14413.82,
+   "pnl": -586.18,
+   "return_pct": -3.91,
+   "first_half_pnl": -179.27,
+   "second_half_pnl": -406.91,
+   "max_dd_pct": -4.34,
+   "trades": 54,
+   "win_rate": 27.8
+  },
+  "5 Gap-fill": {
+   "end": 14871.25,
+   "pnl": -128.75,
+   "return_pct": -0.86,
+   "first_half_pnl": 525.6,
+   "second_half_pnl": -654.35,
+   "max_dd_pct": -7.74,
+   "trades": 187,
+   "win_rate": 36.9
+  },
+  "6 EMA 9/20 cross": {
+   "end": 14532.6,
+   "pnl": -467.4,
+   "return_pct": -3.12,
+   "first_half_pnl": -113.88,
+   "second_half_pnl": -353.52,
+   "max_dd_pct": -8.78,
+   "trades": 364,
+   "win_rate": 29.1
+  },
+  "7 Bollinger reversion": {
+   "end": 13474.54,
+   "pnl": -1525.46,
+   "return_pct": -10.17,
+   "first_half_pnl": -214.69,
+   "second_half_pnl": -1310.77,
+   "max_dd_pct": -11.23,
+   "trades": 408,
+   "win_rate": 51.2
+  },
+  "8 Prior-day-high break": {
+   "end": 14850.79,
+   "pnl": -149.21,
+   "return_pct": -0.99,
+   "first_half_pnl": 151.58,
+   "second_half_pnl": -300.79,
+   "max_dd_pct": -6.59,
+   "trades": 213,
+   "win_rate": 43.7
+  },
+  "9 Last-30-min momentum": {
+   "end": 14677.39,
+   "pnl": -322.61,
+   "return_pct": -2.15,
+   "first_half_pnl": 17.2,
+   "second_half_pnl": -339.81,
+   "max_dd_pct": -4.35,
+   "trades": 244,
+   "win_rate": 41.0
+  },
+  "10 Red-to-green": {
+   "end": 14117.39,
+   "pnl": -882.61,
+   "return_pct": -5.88,
+   "first_half_pnl": 394.96,
+   "second_half_pnl": -1277.57,
+   "max_dd_pct": -8.93,
+   "trades": 87,
+   "win_rate": 37.9
+  }
+ }
+}
