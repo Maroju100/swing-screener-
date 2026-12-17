@@ -1,0 +1,536 @@
+{
+ "window": [
+  "2026-06-01",
+  "2026-09-30"
+ ],
+ "margin_style": [
+  {
+   "study": "reference",
+   "label": "v2 LIVE (current rules)",
+   "base": "v2",
+   "pnl": 10991.35,
+   "return_pct": 73.28,
+   "max_dd_pct": -8.72,
+   "months": {
+    "2026-06": 3990.97,
+    "2026-07": 3290.99,
+    "2026-08": 1412.27,
+    "2026-09": 2297.12
+   }
+  },
+  {
+   "study": "reference",
+   "label": "v1 (old rules)",
+   "base": "v1 engine",
+   "pnl": 9301.57,
+   "return_pct": 62.01,
+   "max_dd_pct": -11.05,
+   "months": {
+    "2026-06": 4183.04,
+    "2026-07": 3329.72,
+    "2026-08": -241.79,
+    "2026-09": 2030.6
+   }
+  },
+  {
+   "study": "v2_pause",
+   "label": "PAUSE_15",
+   "base": "v2 pre-reset engine",
+   "pnl": 4440.6,
+   "return_pct": 29.6,
+   "max_dd_pct": -11.04,
+   "months": {
+    "2026-06": 3990.97,
+    "2026-07": 599.8,
+    "2026-08": -503.09,
+    "2026-09": 352.92
+   }
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "Intraday stop -1.0% (tighter)",
+   "base": "v2",
+   "pnl": 12456.91,
+   "return_pct": 83.05,
+   "max_dd_pct": -8.72,
+   "months": {
+    "2026-06": 5921.88,
+    "2026-07": 3721.21,
+    "2026-08": 2659.58,
+    "2026-09": 154.24
+   }
+  },
+  {
+   "study": "sizing_rules",
+   "label": "D Volatility sizing: buy x min(1, 3% / 20-day vol)",
+   "base": "v2",
+   "pnl": 7288.65,
+   "return_pct": 48.59,
+   "max_dd_pct": -7.11,
+   "months": {
+    "2026-06": 2610.02,
+    "2026-07": 2568.36,
+    "2026-08": 295.28,
+    "2026-09": 1814.99
+   }
+  },
+  {
+   "study": "rank_admissible0",
+   "label": "No intraday stop at all",
+   "base": "v2",
+   "pnl": 765.36,
+   "return_pct": 5.1,
+   "max_dd_pct": -22.9,
+   "months": {
+    "2026-06": 5127.69,
+    "2026-07": -2779.51,
+    "2026-08": -251.43,
+    "2026-09": -1331.39
+   }
+  },
+  {
+   "study": "reference",
+   "label": "HOLD 8 chips equal weight",
+   "base": "-",
+   "pnl": 233.0,
+   "return_pct": 1.55,
+   "max_dd_pct": -34.1,
+   "months": {
+    "2026-06": 2468.12,
+    "2026-07": -4159.59,
+    "2026-08": -150.2,
+    "2026-09": 2074.67
+   }
+  }
+ ],
+ "twenty_swing": [
+  {
+   "setup": "1 SPY_SMA200",
+   "pnl": 121.95,
+   "return_pct": 0.81,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": -192.54,
+    "2026-07": 5.16,
+    "2026-08": 396.97,
+    "2026-09": -87.64
+   }
+  },
+  {
+   "setup": "2 QQQ_SMA200",
+   "pnl": 29.67,
+   "return_pct": 0.2,
+   "bench": "QQQ buy & hold",
+   "bench_pnl": 29.67,
+   "months": {
+    "2026-06": -38.8,
+    "2026-07": -983.53,
+    "2026-08": 584.51,
+    "2026-09": 467.49
+   }
+  },
+  {
+   "setup": "3 SMH_SMA200",
+   "pnl": 252.2,
+   "return_pct": 1.68,
+   "bench": "SMH buy & hold",
+   "bench_pnl": 252.2,
+   "months": {
+    "2026-06": 1426.54,
+    "2026-07": -2889.15,
+    "2026-08": 403.22,
+    "2026-09": 1311.59
+   }
+  },
+  {
+   "setup": "4 DUAL_MOMENTUM",
+   "pnl": 252.2,
+   "return_pct": 1.68,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": 1426.54,
+    "2026-07": -2889.15,
+    "2026-08": 403.22,
+    "2026-09": 1311.59
+   }
+  },
+  {
+   "setup": "5 SEMI_XS_MOMENTUM",
+   "pnl": 883.13,
+   "return_pct": 5.89,
+   "bench": "equal-weight 7 semis buy & hold",
+   "bench_pnl": 1102.71,
+   "months": {
+    "2026-06": 3215.85,
+    "2026-07": -3179.01,
+    "2026-08": -271.63,
+    "2026-09": 1117.92
+   }
+  },
+  {
+   "setup": "6 SEMI_XS_MOM_GATED",
+   "pnl": 883.13,
+   "return_pct": 5.89,
+   "bench": "equal-weight 7 semis buy & hold",
+   "bench_pnl": 1102.71,
+   "months": {
+    "2026-06": 3215.85,
+    "2026-07": -3179.01,
+    "2026-08": -271.63,
+    "2026-09": 1117.92
+   }
+  },
+  {
+   "setup": "7 SMH_VOL_TARGET",
+   "pnl": 712.46,
+   "return_pct": 4.75,
+   "bench": "SMH buy & hold",
+   "bench_pnl": 252.2,
+   "months": {
+    "2026-06": 662.34,
+    "2026-07": -1180.72,
+    "2026-08": 170.09,
+    "2026-09": 1060.75
+   }
+  },
+  {
+   "setup": "8 SPY_RSI2",
+   "pnl": 210.45,
+   "return_pct": 1.4,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": 13.2,
+    "2026-07": 152.46,
+    "2026-08": 0.0,
+    "2026-09": 44.79
+   }
+  },
+  {
+   "setup": "9 QQQ_RSI2",
+   "pnl": -45.1,
+   "return_pct": -0.3,
+   "bench": "QQQ buy & hold",
+   "bench_pnl": 29.67,
+   "months": {
+    "2026-06": -19.18,
+    "2026-07": 10.33,
+    "2026-08": -86.9,
+    "2026-09": 50.65
+   }
+  },
+  {
+   "setup": "10 SEMI_RSI2",
+   "pnl": 4062.77,
+   "return_pct": 27.09,
+   "bench": "equal-weight 7 semis buy & hold",
+   "bench_pnl": 1102.71,
+   "months": {
+    "2026-06": 128.83,
+    "2026-07": 2559.55,
+    "2026-08": 288.17,
+    "2026-09": 1086.22
+   }
+  },
+  {
+   "setup": "11 SPY_IBS",
+   "pnl": 26.59,
+   "return_pct": 0.18,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": -73.98,
+    "2026-07": 385.37,
+    "2026-08": -164.37,
+    "2026-09": -120.43
+   }
+  },
+  {
+   "setup": "12 QQQ_IBS",
+   "pnl": 1144.76,
+   "return_pct": 7.63,
+   "bench": "QQQ buy & hold",
+   "bench_pnl": 29.67,
+   "months": {
+    "2026-06": 849.84,
+    "2026-07": 587.1,
+    "2026-08": -272.07,
+    "2026-09": -20.11
+   }
+  },
+  {
+   "setup": "13 SMH_3DOWN",
+   "pnl": 768.8,
+   "return_pct": 5.13,
+   "bench": "SMH buy & hold",
+   "bench_pnl": 252.2,
+   "months": {
+    "2026-06": 0.0,
+    "2026-07": 768.8,
+    "2026-08": 0.0,
+    "2026-09": 0.0
+   }
+  },
+  {
+   "setup": "14 SPY_OVERNIGHT",
+   "pnl": -328.67,
+   "return_pct": -2.19,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": 84.88,
+    "2026-07": -228.6,
+    "2026-08": 106.32,
+    "2026-09": -291.27
+   }
+  },
+  {
+   "setup": "15 SMH_OVERNIGHT",
+   "pnl": 1791.15,
+   "return_pct": 11.94,
+   "bench": "SMH buy & hold",
+   "bench_pnl": 252.2,
+   "months": {
+    "2026-06": 1136.23,
+    "2026-07": -356.92,
+    "2026-08": 1191.45,
+    "2026-09": -179.61
+   }
+  },
+  {
+   "setup": "16 SEMI_OVERNIGHT",
+   "pnl": 2529.75,
+   "return_pct": 16.86,
+   "bench": "equal-weight 7 semis buy & hold",
+   "bench_pnl": 1102.71,
+   "months": {
+    "2026-06": 2494.63,
+    "2026-07": 331.37,
+    "2026-08": -194.82,
+    "2026-09": -101.43
+   }
+  },
+  {
+   "setup": "17 SPY_TURN_OF_MONTH",
+   "pnl": 801.13,
+   "return_pct": 5.34,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": 194.3,
+    "2026-07": 203.54,
+    "2026-08": 473.39,
+    "2026-09": -70.1
+   }
+  },
+  {
+   "setup": "18 SPY_OVERNIGHT_TREND",
+   "pnl": -328.67,
+   "return_pct": -2.19,
+   "bench": "SPY buy & hold",
+   "bench_pnl": 121.95,
+   "months": {
+    "2026-06": 84.88,
+    "2026-07": -228.6,
+    "2026-08": 106.32,
+    "2026-09": -291.27
+   }
+  },
+  {
+   "setup": "19 INTRADAY_MOM_SPY",
+   "pnl": -754.84,
+   "return_pct": -5.03,
+   "bench": "SPY last half hour every day",
+   "bench_pnl": -1555.52,
+   "months": {
+    "2026-06": -54.88,
+    "2026-07": -153.49,
+    "2026-08": -328.16,
+    "2026-09": -218.31
+   }
+  },
+  {
+   "setup": "20 INTRADAY_MOM_SMH",
+   "pnl": -651.46,
+   "return_pct": -4.34,
+   "bench": "SMH last half hour every day",
+   "bench_pnl": -2137.85,
+   "months": {
+    "2026-06": -28.08,
+    "2026-07": -398.72,
+    "2026-08": -387.02,
+    "2026-09": 162.36
+   }
+  }
+ ],
+ "daytrade10": {
+  "1 ORB-15": {
+   "pnl": -1741.96,
+   "return_pct": -11.61,
+   "first_half_pnl": -1647.03,
+   "second_half_pnl": -94.93,
+   "trades": 329,
+   "win_rate": 45.3,
+   "max_dd_pct": -14.73
+  },
+  "2 ORB-30, 2R target": {
+   "pnl": -1650.48,
+   "return_pct": -11.0,
+   "first_half_pnl": -1509.6,
+   "second_half_pnl": -140.88,
+   "trades": 266,
+   "win_rate": 42.5,
+   "max_dd_pct": -13.36
+  },
+  "3 VWAP reclaim": {
+   "pnl": -1578.97,
+   "return_pct": -10.53,
+   "first_half_pnl": -782.08,
+   "second_half_pnl": -796.89,
+   "trades": 553,
+   "win_rate": 17.7,
+   "max_dd_pct": -11.27
+  },
+  "4 Gap-and-go": {
+   "pnl": 95.68,
+   "return_pct": 0.64,
+   "first_half_pnl": -90.31,
+   "second_half_pnl": 185.99,
+   "trades": 88,
+   "win_rate": 35.2,
+   "max_dd_pct": -5.34
+  },
+  "5 Gap-fill": {
+   "pnl": -384.44,
+   "return_pct": -2.56,
+   "first_half_pnl": -1198.76,
+   "second_half_pnl": 814.32,
+   "trades": 192,
+   "win_rate": 38.5,
+   "max_dd_pct": -8.12
+  },
+  "6 EMA 9/20 cross": {
+   "pnl": -1460.52,
+   "return_pct": -9.74,
+   "first_half_pnl": -565.99,
+   "second_half_pnl": -894.53,
+   "trades": 508,
+   "win_rate": 31.1,
+   "max_dd_pct": -11.17
+  },
+  "7 Bollinger reversion": {
+   "pnl": -1400.66,
+   "return_pct": -9.34,
+   "first_half_pnl": -605.14,
+   "second_half_pnl": -795.52,
+   "trades": 515,
+   "win_rate": 52.4,
+   "max_dd_pct": -12.78
+  },
+  "8 Prior-day-high break": {
+   "pnl": -883.98,
+   "return_pct": -5.89,
+   "first_half_pnl": -641.66,
+   "second_half_pnl": -242.32,
+   "trades": 298,
+   "win_rate": 45.3,
+   "max_dd_pct": -10.67
+  },
+  "9 Last-30-min momentum": {
+   "pnl": -273.6,
+   "return_pct": -1.82,
+   "first_half_pnl": -91.66,
+   "second_half_pnl": -181.94,
+   "trades": 362,
+   "win_rate": 49.4,
+   "max_dd_pct": -7.38
+  },
+  "10 Red-to-green": {
+   "pnl": -742.82,
+   "return_pct": -4.95,
+   "first_half_pnl": -1050.92,
+   "second_half_pnl": 308.1,
+   "trades": 128,
+   "win_rate": 42.2,
+   "max_dd_pct": -8.41
+  }
+ },
+ "sessions": 85,
+ "morning_surge_all8": {
+  "your setup": {
+   "pnl": -420.51,
+   "return_pct": -4.21,
+   "trades": 391,
+   "win_rate": 31.5,
+   "first_half_pnl": -173.35,
+   "second_half_pnl": -247.16,
+   "per_symbol_at_1250": {
+    "AMD": -59.65,
+    "MU": -98.49,
+    "WDC": -26.66,
+    "SNDK": -0.78,
+    "TSM": -15.31,
+    "INTC": -111.54,
+    "LRCX": -75.0,
+    "STX": -33.08
+   }
+  },
+  "your setup, no costs": {
+   "pnl": 68.24,
+   "return_pct": 0.68,
+   "trades": 391,
+   "win_rate": 39.4,
+   "first_half_pnl": 109.15,
+   "second_half_pnl": -40.91,
+   "per_symbol_at_1250": {
+    "AMD": -8.4,
+    "MU": -28.49,
+    "WDC": 45.84,
+    "SNDK": 99.22,
+    "TSM": -0.31,
+    "INTC": -46.54,
+    "LRCX": -28.75,
+    "STX": 35.67
+   }
+  },
+  "no group-up gate": {
+   "pnl": -778.31,
+   "return_pct": -7.78,
+   "trades": 1227,
+   "win_rate": 33.9,
+   "first_half_pnl": -135.05,
+   "second_half_pnl": -643.26,
+   "per_symbol_at_1250": {
+    "AMD": -152.51,
+    "MU": -103.28,
+    "WDC": -71.47,
+    "SNDK": 9.86,
+    "TSM": -49.47,
+    "INTC": -228.58,
+    "LRCX": -169.87,
+    "STX": -13.0
+   }
+  }
+ },
+ "momentum_chase": {
+  "T 0.5%": {
+   "pnl": -2659.59,
+   "return_pct": -26.6,
+   "trades": 2055,
+   "win_rate": 36.3,
+   "first_half_pnl": -1847.75,
+   "second_half_pnl": -811.84
+  },
+  "T 1.0%": {
+   "pnl": -622.54,
+   "return_pct": -6.23,
+   "trades": 852,
+   "win_rate": 40.1,
+   "first_half_pnl": -487.87,
+   "second_half_pnl": -134.67
+  }
+ },
+ "hold_8_semis_15k": 770.87
+}
