@@ -1,0 +1,2895 @@
+{
+ "benchmarks": {
+  "1min": {
+   "sndk_open_to_close_every_day": -3649.23,
+   "sndk_hold_whole_window": -3182.58
+  },
+  "5min": {
+   "sndk_open_to_close_every_day": -4689.04,
+   "sndk_hold_whole_window": -5253.4
+  }
+ },
+ "results": [
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -460.61,
+   "return_pct": -4.61,
+   "trades": 90,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 35.6,
+   "avg_trade_pct": -0.051,
+   "avg_hold_bars": null,
+   "first_half": 159.95,
+   "second_half": -620.56,
+   "months": {
+    "2026-11": -20.87,
+    "2026-12": -439.74
+   },
+   "best_day": 325.89,
+   "worst_day": -476.57,
+   "max_drawdown": -752.38,
+   "exits": {
+    "slowing": 87,
+    "stop": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 439.39,
+   "return_pct": 4.39,
+   "trades": 90,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 43.3,
+   "avg_trade_pct": 0.049,
+   "avg_hold_bars": null,
+   "first_half": 459.95,
+   "second_half": -20.56,
+   "months": {
+    "2026-11": 439.13,
+    "2026-12": 0.26
+   },
+   "best_day": 415.89,
+   "worst_day": -406.57,
+   "max_drawdown": -491.84,
+   "exits": {
+    "slowing": 87,
+    "stop": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -1184.54,
+   "return_pct": -11.85,
+   "trades": 155,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 31.6,
+   "avg_trade_pct": -0.076,
+   "avg_hold_bars": null,
+   "first_half": -119.3,
+   "second_half": -1065.25,
+   "months": {
+    "2026-11": -333.05,
+    "2026-12": -851.5
+   },
+   "best_day": 218.22,
+   "worst_day": -476.57,
+   "max_drawdown": -1367.99,
+   "exits": {
+    "slowing": 147,
+    "eod": 4,
+    "stop": 4
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": 365.46,
+   "return_pct": 3.65,
+   "trades": 155,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 36.8,
+   "avg_trade_pct": 0.024,
+   "avg_hold_bars": null,
+   "first_half": 290.7,
+   "second_half": 74.75,
+   "months": {
+    "2026-11": 286.95,
+    "2026-12": 78.5
+   },
+   "best_day": 378.22,
+   "worst_day": -406.57,
+   "max_drawdown": -523.54,
+   "exits": {
+    "slowing": 147,
+    "eod": 4,
+    "stop": 4
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -1835.47,
+   "return_pct": -18.35,
+   "trades": 260,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 34.6,
+   "avg_trade_pct": -0.071,
+   "avg_hold_bars": null,
+   "first_half": -1127.34,
+   "second_half": -708.13,
+   "months": {
+    "2026-11": -1254.38,
+    "2026-12": -581.09
+   },
+   "best_day": 406.39,
+   "worst_day": -458.77,
+   "max_drawdown": -2228.15,
+   "exits": {
+    "slowing": 252,
+    "stop": 8
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": 764.53,
+   "return_pct": 7.65,
+   "trades": 260,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 40.0,
+   "avg_trade_pct": 0.029,
+   "avg_hold_bars": null,
+   "first_half": 172.66,
+   "second_half": 591.87,
+   "months": {
+    "2026-11": 345.62,
+    "2026-12": 418.91
+   },
+   "best_day": 526.39,
+   "worst_day": -378.77,
+   "max_drawdown": -1006.8,
+   "exits": {
+    "slowing": 252,
+    "stop": 8
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -701.05,
+   "return_pct": -7.01,
+   "trades": 86,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 36.0,
+   "avg_trade_pct": -0.082,
+   "avg_hold_bars": null,
+   "first_half": 113.6,
+   "second_half": -814.65,
+   "months": {
+    "2026-11": -118.14,
+    "2026-12": -582.9
+   },
+   "best_day": 266.05,
+   "worst_day": -433.83,
+   "max_drawdown": -1024.63,
+   "exits": {
+    "trail": 79,
+    "stop": 7
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 158.95,
+   "return_pct": 1.59,
+   "trades": 86,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 38.4,
+   "avg_trade_pct": 0.018,
+   "avg_hold_bars": null,
+   "first_half": 403.6,
+   "second_half": -244.65,
+   "months": {
+    "2026-11": 311.86,
+    "2026-12": -152.9
+   },
+   "best_day": 356.05,
+   "worst_day": -363.83,
+   "max_drawdown": -436.83,
+   "exits": {
+    "trail": 79,
+    "stop": 7
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -552.31,
+   "return_pct": -5.52,
+   "trades": 121,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 37.2,
+   "avg_trade_pct": -0.046,
+   "avg_hold_bars": null,
+   "first_half": -236.86,
+   "second_half": -315.45,
+   "months": {
+    "2026-11": -415.38,
+    "2026-12": -136.93
+   },
+   "best_day": 412.95,
+   "worst_day": -433.83,
+   "max_drawdown": -645.43,
+   "exits": {
+    "trail": 110,
+    "stop": 7,
+    "eod": 4
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": 657.69,
+   "return_pct": 6.58,
+   "trades": 121,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 39.7,
+   "avg_trade_pct": 0.054,
+   "avg_hold_bars": null,
+   "first_half": 143.14,
+   "second_half": 514.55,
+   "months": {
+    "2026-11": 134.62,
+    "2026-12": 523.07
+   },
+   "best_day": 492.95,
+   "worst_day": -363.83,
+   "max_drawdown": -374.53,
+   "exits": {
+    "trail": 110,
+    "stop": 7,
+    "eod": 4
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -2442.19,
+   "return_pct": -24.42,
+   "trades": 240,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 35.8,
+   "avg_trade_pct": -0.102,
+   "avg_hold_bars": null,
+   "first_half": -1312.58,
+   "second_half": -1129.61,
+   "months": {
+    "2026-11": -1538.71,
+    "2026-12": -903.48
+   },
+   "best_day": 374.92,
+   "worst_day": -572.19,
+   "max_drawdown": -2493.45,
+   "exits": {
+    "trail": 228,
+    "stop": 12
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -42.19,
+   "return_pct": -0.42,
+   "trades": 240,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 37.9,
+   "avg_trade_pct": -0.002,
+   "avg_hold_bars": null,
+   "first_half": -132.58,
+   "second_half": 90.39,
+   "months": {
+    "2026-11": -78.71,
+    "2026-12": 36.52
+   },
+   "best_day": 476.48,
+   "worst_day": -482.19,
+   "max_drawdown": -1206.96,
+   "exits": {
+    "trail": 228,
+    "stop": 12
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -339.53,
+   "return_pct": -3.4,
+   "trades": 69,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 39.1,
+   "avg_trade_pct": -0.049,
+   "avg_hold_bars": null,
+   "first_half": 207.72,
+   "second_half": -547.26,
+   "months": {
+    "2026-11": 186.34,
+    "2026-12": -525.87
+   },
+   "best_day": 444.24,
+   "worst_day": -411.6,
+   "max_drawdown": -836.55,
+   "exits": {
+    "slowing": 67,
+    "stop": 2
+   },
+   "trade_list": [
+    {
+     "day": "2026-11-06",
+     "in": "2026-11-06T14:42:00Z",
+     "out": "2026-11-06T14:55:00Z",
+     "ret": -0.739,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T14:41:00Z",
+     "out": "2026-11-09T14:42:00Z",
+     "ret": 0.095,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T14:43:00Z",
+     "out": "2026-11-09T14:53:00Z",
+     "ret": 3.492,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T14:54:00Z",
+     "out": "2026-11-09T14:55:00Z",
+     "ret": -0.229,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T15:15:00Z",
+     "out": "2026-11-09T15:24:00Z",
+     "ret": -0.118,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T15:52:00Z",
+     "out": "2026-11-09T16:07:00Z",
+     "ret": 0.469,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T16:43:00Z",
+     "out": "2026-11-09T16:55:00Z",
+     "ret": 0.85,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-09",
+     "in": "2026-11-09T16:56:00Z",
+     "out": "2026-11-09T16:57:00Z",
+     "ret": -0.117,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-10",
+     "in": "2026-11-10T14:59:00Z",
+     "out": "2026-11-10T15:07:00Z",
+     "ret": 0.679,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-10",
+     "in": "2026-11-10T15:08:00Z",
+     "out": "2026-11-10T15:09:00Z",
+     "ret": -0.619,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-10",
+     "in": "2026-11-10T15:10:00Z",
+     "out": "2026-11-10T15:11:00Z",
+     "ret": -0.633,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T14:41:00Z",
+     "out": "2026-11-11T14:50:00Z",
+     "ret": -0.573,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T14:52:00Z",
+     "out": "2026-11-11T14:53:00Z",
+     "ret": -0.386,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T14:54:00Z",
+     "out": "2026-11-11T14:55:00Z",
+     "ret": -0.737,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T14:59:00Z",
+     "out": "2026-11-11T15:10:00Z",
+     "ret": 0.67,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T15:21:00Z",
+     "out": "2026-11-11T15:25:00Z",
+     "ret": -0.695,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T15:27:00Z",
+     "out": "2026-11-11T15:33:00Z",
+     "ret": -0.353,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T15:35:00Z",
+     "out": "2026-11-11T15:36:00Z",
+     "ret": 0.203,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T15:43:00Z",
+     "out": "2026-11-11T15:53:00Z",
+     "ret": 0.434,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T15:56:00Z",
+     "out": "2026-11-11T16:05:00Z",
+     "ret": 0.05,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-11",
+     "in": "2026-11-11T16:51:00Z",
+     "out": "2026-11-11T16:55:00Z",
+     "ret": -0.428,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-19",
+     "in": "2026-11-19T15:04:00Z",
+     "out": "2026-11-19T15:10:00Z",
+     "ret": -0.449,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-23",
+     "in": "2026-11-23T15:14:00Z",
+     "out": "2026-11-23T15:28:00Z",
+     "ret": 1.211,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T14:44:00Z",
+     "out": "2026-11-27T14:46:00Z",
+     "ret": -1.107,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T14:51:00Z",
+     "out": "2026-11-27T15:00:00Z",
+     "ret": 0.007,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T15:11:00Z",
+     "out": "2026-11-27T15:17:00Z",
+     "ret": 0.031,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T15:27:00Z",
+     "out": "2026-11-27T15:36:00Z",
+     "ret": 1.277,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T15:37:00Z",
+     "out": "2026-11-27T15:50:00Z",
+     "ret": 1.352,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T16:26:00Z",
+     "out": "2026-11-27T16:29:00Z",
+     "ret": -0.687,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T16:38:00Z",
+     "out": "2026-11-27T16:40:00Z",
+     "ret": -0.339,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-27",
+     "in": "2026-11-27T16:42:00Z",
+     "out": "2026-11-27T16:43:00Z",
+     "ret": -0.169,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-11-30",
+     "in": "2026-11-30T14:41:00Z",
+     "out": "2026-11-30T14:43:00Z",
+     "ret": -0.578,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-01",
+     "in": "2026-12-01T14:46:00Z",
+     "out": "2026-12-01T14:54:00Z",
+     "ret": -0.801,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-01",
+     "in": "2026-12-01T14:55:00Z",
+     "out": "2026-12-01T15:01:00Z",
+     "ret": 0.283,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-01",
+     "in": "2026-12-01T15:45:00Z",
+     "out": "2026-12-01T16:01:00Z",
+     "ret": 0.896,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-01",
+     "in": "2026-12-01T16:35:00Z",
+     "out": "2026-12-01T16:37:00Z",
+     "ret": -0.858,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-01",
+     "in": "2026-12-01T16:47:00Z",
+     "out": "2026-12-01T16:58:00Z",
+     "ret": -0.027,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T14:41:00Z",
+     "out": "2026-12-03T14:42:00Z",
+     "ret": 0.339,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T14:43:00Z",
+     "out": "2026-12-03T14:46:00Z",
+     "ret": -0.649,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T14:56:00Z",
+     "out": "2026-12-03T15:02:00Z",
+     "ret": 0.116,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T15:03:00Z",
+     "out": "2026-12-03T15:04:00Z",
+     "ret": -0.463,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T15:18:00Z",
+     "out": "2026-12-03T15:24:00Z",
+     "ret": 0.047,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T15:55:00Z",
+     "out": "2026-12-03T16:12:00Z",
+     "ret": 1.892,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T16:29:00Z",
+     "out": "2026-12-03T16:35:00Z",
+     "ret": -0.199,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-03",
+     "in": "2026-12-03T16:36:00Z",
+     "out": "2026-12-03T16:43:00Z",
+     "ret": -0.296,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T14:57:00Z",
+     "out": "2026-12-09T15:00:00Z",
+     "ret": -0.183,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T15:02:00Z",
+     "out": "2026-12-09T15:03:00Z",
+     "ret": 0.289,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T15:04:00Z",
+     "out": "2026-12-09T15:15:00Z",
+     "ret": 0.303,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T15:27:00Z",
+     "out": "2026-12-09T15:28:00Z",
+     "ret": -0.073,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T15:29:00Z",
+     "out": "2026-12-09T15:35:00Z",
+     "ret": 0.293,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T15:37:00Z",
+     "out": "2026-12-09T15:49:00Z",
+     "ret": 1.172,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-09",
+     "in": "2026-12-09T15:51:00Z",
+     "out": "2026-12-09T15:52:00Z",
+     "ret": -0.636,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T14:50:00Z",
+     "out": "2026-12-11T14:55:00Z",
+     "ret": -0.158,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T14:56:00Z",
+     "out": "2026-12-11T14:57:00Z",
+     "ret": -1.361,
+     "why": "stop"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T15:13:00Z",
+     "out": "2026-12-11T15:16:00Z",
+     "ret": -1.032,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T15:24:00Z",
+     "out": "2026-12-11T15:29:00Z",
+     "ret": -0.646,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T15:30:00Z",
+     "out": "2026-12-11T15:36:00Z",
+     "ret": -0.141,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T16:10:00Z",
+     "out": "2026-12-11T16:15:00Z",
+     "ret": -0.368,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T16:16:00Z",
+     "out": "2026-12-11T16:26:00Z",
+     "ret": 0.394,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T16:29:00Z",
+     "out": "2026-12-11T16:36:00Z",
+     "ret": -0.491,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-11",
+     "in": "2026-12-11T16:56:00Z",
+     "out": "2026-12-11T17:01:00Z",
+     "ret": -0.315,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-14",
+     "in": "2026-12-14T14:42:00Z",
+     "out": "2026-12-14T14:44:00Z",
+     "ret": -0.878,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-14",
+     "in": "2026-12-14T14:45:00Z",
+     "out": "2026-12-14T14:48:00Z",
+     "ret": -0.1,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-14",
+     "in": "2026-12-14T14:52:00Z",
+     "out": "2026-12-14T14:57:00Z",
+     "ret": -0.942,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-14",
+     "in": "2026-12-14T14:58:00Z",
+     "out": "2026-12-14T14:59:00Z",
+     "ret": -0.799,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-14",
+     "in": "2026-12-14T15:06:00Z",
+     "out": "2026-12-14T15:08:00Z",
+     "ret": -1.134,
+     "why": "stop"
+    },
+    {
+     "day": "2026-12-16",
+     "in": "2026-12-16T14:42:00Z",
+     "out": "2026-12-16T14:45:00Z",
+     "ret": 0.165,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-16",
+     "in": "2026-12-16T15:02:00Z",
+     "out": "2026-12-16T15:14:00Z",
+     "ret": 1.179,
+     "why": "slowing"
+    },
+    {
+     "day": "2026-12-16",
+     "in": "2026-12-16T16:44:00Z",
+     "out": "2026-12-16T16:50:00Z",
+     "ret": -0.078,
+     "why": "slowing"
+    }
+   ]
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 350.47,
+   "return_pct": 3.5,
+   "trades": 69,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 43.5,
+   "avg_trade_pct": 0.051,
+   "avg_hold_bars": null,
+   "first_half": 437.72,
+   "second_half": -87.26,
+   "months": {
+    "2026-11": 506.34,
+    "2026-12": -155.87
+   },
+   "best_day": 514.24,
+   "worst_day": -335.41,
+   "max_drawdown": -657.01,
+   "exits": {
+    "slowing": 67,
+    "stop": 2
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -839.15,
+   "return_pct": -8.39,
+   "trades": 102,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 33.3,
+   "avg_trade_pct": -0.082,
+   "avg_hold_bars": null,
+   "first_half": 68.19,
+   "second_half": -907.34,
+   "months": {
+    "2026-11": -80.38,
+    "2026-12": -758.76
+   },
+   "best_day": 395.13,
+   "worst_day": -436.23,
+   "max_drawdown": -1306.35,
+   "exits": {
+    "slowing": 96,
+    "eod": 3,
+    "stop": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": 180.85,
+   "return_pct": 1.81,
+   "trades": 102,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 39.2,
+   "avg_trade_pct": 0.018,
+   "avg_hold_bars": null,
+   "first_half": 328.19,
+   "second_half": -147.34,
+   "months": {
+    "2026-11": 309.62,
+    "2026-12": -128.76
+   },
+   "best_day": 485.13,
+   "worst_day": -335.41,
+   "max_drawdown": -661.64,
+   "exits": {
+    "slowing": 96,
+    "eod": 3,
+    "stop": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -2079.64,
+   "return_pct": -20.8,
+   "trades": 195,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 31.3,
+   "avg_trade_pct": -0.107,
+   "avg_hold_bars": null,
+   "first_half": -1124.93,
+   "second_half": -954.71,
+   "months": {
+    "2026-11": -1128.34,
+    "2026-12": -951.3
+   },
+   "best_day": 444.24,
+   "worst_day": -423.31,
+   "max_drawdown": -2505.66,
+   "exits": {
+    "slowing": 188,
+    "stop": 7
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -129.64,
+   "return_pct": -1.3,
+   "trades": 195,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 36.4,
+   "avg_trade_pct": -0.007,
+   "avg_hold_bars": null,
+   "first_half": -144.93,
+   "second_half": 15.29,
+   "months": {
+    "2026-11": 41.66,
+    "2026-12": -171.3
+   },
+   "best_day": 514.24,
+   "worst_day": -353.31,
+   "max_drawdown": -976.64,
+   "exits": {
+    "slowing": 188,
+    "stop": 7
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -558.73,
+   "return_pct": -5.59,
+   "trades": 72,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 37.5,
+   "avg_trade_pct": -0.078,
+   "avg_hold_bars": null,
+   "first_half": -56.74,
+   "second_half": -501.99,
+   "months": {
+    "2026-11": -69.69,
+    "2026-12": -489.04
+   },
+   "best_day": 345.84,
+   "worst_day": -301.8,
+   "max_drawdown": -862.85,
+   "exits": {
+    "trail": 64,
+    "stop": 8
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 161.27,
+   "return_pct": 1.61,
+   "trades": 72,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 43.1,
+   "avg_trade_pct": 0.022,
+   "avg_hold_bars": null,
+   "first_half": 193.26,
+   "second_half": -31.99,
+   "months": {
+    "2026-11": 290.31,
+    "2026-12": -129.04
+   },
+   "best_day": 375.84,
+   "worst_day": -251.8,
+   "max_drawdown": -427.34,
+   "exits": {
+    "trail": 64,
+    "stop": 8
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -758.51,
+   "return_pct": -7.59,
+   "trades": 97,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 36.1,
+   "avg_trade_pct": -0.078,
+   "avg_hold_bars": null,
+   "first_half": -173.97,
+   "second_half": -584.54,
+   "months": {
+    "2026-11": -225.89,
+    "2026-12": -532.62
+   },
+   "best_day": 389.2,
+   "worst_day": -301.8,
+   "max_drawdown": -1010.87,
+   "exits": {
+    "trail": 85,
+    "stop": 8,
+    "eod": 4
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": 211.49,
+   "return_pct": 2.11,
+   "trades": 97,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 40.2,
+   "avg_trade_pct": 0.022,
+   "avg_hold_bars": null,
+   "first_half": 106.03,
+   "second_half": 105.46,
+   "months": {
+    "2026-11": 194.11,
+    "2026-12": 17.38
+   },
+   "best_day": 459.2,
+   "worst_day": -251.8,
+   "max_drawdown": -436.79,
+   "exits": {
+    "trail": 85,
+    "stop": 8,
+    "eod": 4
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -3491.9,
+   "return_pct": -34.92,
+   "trades": 198,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 30.3,
+   "avg_trade_pct": -0.176,
+   "avg_hold_bars": null,
+   "first_half": -1860.05,
+   "second_half": -1631.86,
+   "months": {
+    "2026-11": -2130.01,
+    "2026-12": -1361.89
+   },
+   "best_day": 345.84,
+   "worst_day": -473.37,
+   "max_drawdown": -3595.1,
+   "exits": {
+    "trail": 185,
+    "stop": 13
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -1511.9,
+   "return_pct": -15.12,
+   "trades": 198,
+   "days_traded": 30,
+   "sessions": 30,
+   "win_rate_pct": 34.8,
+   "avg_trade_pct": -0.076,
+   "avg_hold_bars": null,
+   "first_half": -890.05,
+   "second_half": -621.86,
+   "months": {
+    "2026-11": -930.01,
+    "2026-12": -581.89
+   },
+   "best_day": 375.84,
+   "worst_day": -402.13,
+   "max_drawdown": -1859.2,
+   "exits": {
+    "trail": 185,
+    "stop": 13
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -678.69,
+   "return_pct": -6.79,
+   "trades": 46,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 30.4,
+   "avg_trade_pct": -0.148,
+   "avg_hold_bars": null,
+   "first_half": -72.95,
+   "second_half": -605.74,
+   "months": {
+    "2026-11": -209.21,
+    "2026-12": -469.48
+   },
+   "best_day": 165.89,
+   "worst_day": -426.1,
+   "max_drawdown": -867.12,
+   "exits": {
+    "slowing": 44,
+    "stop": 2
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -218.69,
+   "return_pct": -2.19,
+   "trades": 46,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 37.0,
+   "avg_trade_pct": -0.048,
+   "avg_hold_bars": null,
+   "first_half": 87.05,
+   "second_half": -305.74,
+   "months": {
+    "2026-11": 10.79,
+    "2026-12": -229.48
+   },
+   "best_day": 225.89,
+   "worst_day": -366.1,
+   "max_drawdown": -517.12,
+   "exits": {
+    "slowing": 44,
+    "stop": 2
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -945.38,
+   "return_pct": -9.45,
+   "trades": 61,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 31.1,
+   "avg_trade_pct": -0.155,
+   "avg_hold_bars": null,
+   "first_half": -224.36,
+   "second_half": -721.02,
+   "months": {
+    "2026-11": -406.17,
+    "2026-12": -539.21
+   },
+   "best_day": 127.98,
+   "worst_day": -473.63,
+   "max_drawdown": -1110.39,
+   "exits": {
+    "slowing": 56,
+    "eod": 2,
+    "stop": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -335.38,
+   "return_pct": -3.35,
+   "trades": 61,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 36.1,
+   "avg_trade_pct": -0.055,
+   "avg_hold_bars": null,
+   "first_half": -44.36,
+   "second_half": -291.02,
+   "months": {
+    "2026-11": -146.17,
+    "2026-12": -189.21
+   },
+   "best_day": 174.89,
+   "worst_day": -403.63,
+   "max_drawdown": -630.39,
+   "exits": {
+    "slowing": 56,
+    "eod": 2,
+    "stop": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -1573.08,
+   "return_pct": -15.73,
+   "trades": 125,
+   "days_traded": 29,
+   "sessions": 30,
+   "win_rate_pct": 28.0,
+   "avg_trade_pct": -0.126,
+   "avg_hold_bars": null,
+   "first_half": -517.78,
+   "second_half": -1055.31,
+   "months": {
+    "2026-11": -565.03,
+    "2026-12": -1008.05
+   },
+   "best_day": 316.97,
+   "worst_day": -356.89,
+   "max_drawdown": -2055.88,
+   "exits": {
+    "slowing": 118,
+    "stop": 7
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -323.08,
+   "return_pct": -3.23,
+   "trades": 125,
+   "days_traded": 29,
+   "sessions": 30,
+   "win_rate_pct": 33.6,
+   "avg_trade_pct": -0.026,
+   "avg_hold_bars": null,
+   "first_half": 132.22,
+   "second_half": -455.31,
+   "months": {
+    "2026-11": 214.97,
+    "2026-12": -538.05
+   },
+   "best_day": 356.97,
+   "worst_day": -296.89,
+   "max_drawdown": -1065.88,
+   "exits": {
+    "slowing": 118,
+    "stop": 7
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -1049.32,
+   "return_pct": -10.49,
+   "trades": 58,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 32.8,
+   "avg_trade_pct": -0.181,
+   "avg_hold_bars": null,
+   "first_half": -363.82,
+   "second_half": -685.5,
+   "months": {
+    "2026-11": -595.46,
+    "2026-12": -453.86
+   },
+   "best_day": 215.7,
+   "worst_day": -380.07,
+   "max_drawdown": -1111.92,
+   "exits": {
+    "trail": 52,
+    "stop": 6
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -469.32,
+   "return_pct": -4.69,
+   "trades": 58,
+   "days_traded": 14,
+   "sessions": 30,
+   "win_rate_pct": 37.9,
+   "avg_trade_pct": -0.081,
+   "avg_hold_bars": null,
+   "first_half": -143.82,
+   "second_half": -325.5,
+   "months": {
+    "2026-11": -285.46,
+    "2026-12": -183.86
+   },
+   "best_day": 245.7,
+   "worst_day": -320.07,
+   "max_drawdown": -648.34,
+   "exits": {
+    "trail": 52,
+    "stop": 6
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -1280.87,
+   "return_pct": -12.81,
+   "trades": 72,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 31.9,
+   "avg_trade_pct": -0.178,
+   "avg_hold_bars": null,
+   "first_half": -488.96,
+   "second_half": -791.91,
+   "months": {
+    "2026-11": -779.37,
+    "2026-12": -501.51
+   },
+   "best_day": 259.31,
+   "worst_day": -431.06,
+   "max_drawdown": -1384.68,
+   "exits": {
+    "trail": 63,
+    "stop": 6,
+    "eod": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -560.87,
+   "return_pct": -5.61,
+   "trades": 72,
+   "days_traded": 15,
+   "sessions": 30,
+   "win_rate_pct": 38.9,
+   "avg_trade_pct": -0.078,
+   "avg_hold_bars": null,
+   "first_half": -248.96,
+   "second_half": -311.91,
+   "months": {
+    "2026-11": -429.37,
+    "2026-12": -131.51
+   },
+   "best_day": 309.31,
+   "worst_day": -361.06,
+   "max_drawdown": -740.1,
+   "exits": {
+    "trail": 63,
+    "stop": 6,
+    "eod": 3
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -2471.3,
+   "return_pct": -24.71,
+   "trades": 143,
+   "days_traded": 29,
+   "sessions": 30,
+   "win_rate_pct": 34.3,
+   "avg_trade_pct": -0.173,
+   "avg_hold_bars": null,
+   "first_half": -1112.96,
+   "second_half": -1358.34,
+   "months": {
+    "2026-11": -1262.06,
+    "2026-12": -1209.24
+   },
+   "best_day": 340.66,
+   "worst_day": -429.06,
+   "max_drawdown": -2530.42,
+   "exits": {
+    "trail": 133,
+    "stop": 10
+   }
+  },
+  {
+   "data": "1min",
+   "window": [
+    "2026-11-04",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -1041.3,
+   "return_pct": -10.41,
+   "trades": 143,
+   "days_traded": 29,
+   "sessions": 30,
+   "win_rate_pct": 38.5,
+   "avg_trade_pct": -0.073,
+   "avg_hold_bars": null,
+   "first_half": -392.96,
+   "second_half": -648.34,
+   "months": {
+    "2026-11": -372.06,
+    "2026-12": -669.24
+   },
+   "best_day": 390.66,
+   "worst_day": -359.06,
+   "max_drawdown": -1400.02,
+   "exits": {
+    "trail": 133,
+    "stop": 10
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -1531.15,
+   "return_pct": -15.31,
+   "trades": 73,
+   "days_traded": 26,
+   "sessions": 65,
+   "win_rate_pct": 24.7,
+   "avg_trade_pct": -0.21,
+   "avg_hold_bars": null,
+   "first_half": -360.94,
+   "second_half": -1170.21,
+   "months": {
+    "2026-09": -125.43,
+    "2026-10": -235.52,
+    "2026-11": -352.89,
+    "2026-12": -817.32
+   },
+   "best_day": 154.9,
+   "worst_day": -358.55,
+   "max_drawdown": -1688.45,
+   "exits": {
+    "slowing": 67,
+    "stop": 6
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -801.15,
+   "return_pct": -8.01,
+   "trades": 73,
+   "days_traded": 26,
+   "sessions": 65,
+   "win_rate_pct": 28.8,
+   "avg_trade_pct": -0.11,
+   "avg_hold_bars": null,
+   "first_half": -140.94,
+   "second_half": -660.21,
+   "months": {
+    "2026-09": -55.43,
+    "2026-10": -85.52,
+    "2026-11": -92.89,
+    "2026-12": -567.32
+   },
+   "best_day": 174.9,
+   "worst_day": -308.55,
+   "max_drawdown": -1018.45,
+   "exits": {
+    "slowing": 67,
+    "stop": 6
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -1715.3,
+   "return_pct": -17.15,
+   "trades": 126,
+   "days_traded": 31,
+   "sessions": 65,
+   "win_rate_pct": 27.0,
+   "avg_trade_pct": -0.136,
+   "avg_hold_bars": null,
+   "first_half": -916.18,
+   "second_half": -799.11,
+   "months": {
+    "2026-09": -362.83,
+    "2026-10": -553.36,
+    "2026-11": -441.57,
+    "2026-12": -357.54
+   },
+   "best_day": 166.6,
+   "worst_day": -258.09,
+   "max_drawdown": -1881.9,
+   "exits": {
+    "slowing": 117,
+    "stop": 7,
+    "eod": 2
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -455.3,
+   "return_pct": -4.55,
+   "trades": 126,
+   "days_traded": 31,
+   "sessions": 65,
+   "win_rate_pct": 31.7,
+   "avg_trade_pct": -0.036,
+   "avg_hold_bars": null,
+   "first_half": -406.18,
+   "second_half": -49.11,
+   "months": {
+    "2026-09": -152.83,
+    "2026-10": -253.36,
+    "2026-11": -121.57,
+    "2026-12": 72.46
+   },
+   "best_day": 234.83,
+   "worst_day": -178.09,
+   "max_drawdown": -681.9,
+   "exits": {
+    "slowing": 117,
+    "stop": 7,
+    "eod": 2
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -2647.39,
+   "return_pct": -26.47,
+   "trades": 190,
+   "days_traded": 61,
+   "sessions": 65,
+   "win_rate_pct": 23.2,
+   "avg_trade_pct": -0.139,
+   "avg_hold_bars": null,
+   "first_half": -428.63,
+   "second_half": -2218.77,
+   "months": {
+    "2026-09": -258.49,
+    "2026-10": -200.01,
+    "2026-11": -721.24,
+    "2026-12": -1467.65
+   },
+   "best_day": 329.51,
+   "worst_day": -548.13,
+   "max_drawdown": -2782.71,
+   "exits": {
+    "slowing": 175,
+    "stop": 15
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -747.39,
+   "return_pct": -7.47,
+   "trades": 190,
+   "days_traded": 61,
+   "sessions": 65,
+   "win_rate_pct": 28.9,
+   "avg_trade_pct": -0.039,
+   "avg_hold_bars": null,
+   "first_half": 111.37,
+   "second_half": -858.77,
+   "months": {
+    "2026-09": -78.49,
+    "2026-10": 179.99,
+    "2026-11": 88.76,
+    "2026-12": -937.65
+   },
+   "best_day": 379.51,
+   "worst_day": -508.13,
+   "max_drawdown": -1516.19,
+   "exits": {
+    "slowing": 175,
+    "stop": 15
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -1733.81,
+   "return_pct": -17.34,
+   "trades": 59,
+   "days_traded": 26,
+   "sessions": 65,
+   "win_rate_pct": 39.0,
+   "avg_trade_pct": -0.294,
+   "avg_hold_bars": null,
+   "first_half": -534.9,
+   "second_half": -1198.91,
+   "months": {
+    "2026-09": -386.87,
+    "2026-10": -148.03,
+    "2026-11": -356.81,
+    "2026-12": -842.11
+   },
+   "best_day": 145.19,
+   "worst_day": -387.96,
+   "max_drawdown": -1766.85,
+   "exits": {
+    "trail": 52,
+    "stop": 7
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -1143.81,
+   "return_pct": -11.44,
+   "trades": 59,
+   "days_traded": 26,
+   "sessions": 65,
+   "win_rate_pct": 39.0,
+   "avg_trade_pct": -0.194,
+   "avg_hold_bars": null,
+   "first_half": -354.9,
+   "second_half": -788.91,
+   "months": {
+    "2026-09": -316.87,
+    "2026-10": -38.03,
+    "2026-11": -166.81,
+    "2026-12": -622.11
+   },
+   "best_day": 185.19,
+   "worst_day": -337.96,
+   "max_drawdown": -1196.85,
+   "exits": {
+    "trail": 52,
+    "stop": 7
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -2191.43,
+   "return_pct": -21.91,
+   "trades": 101,
+   "days_traded": 31,
+   "sessions": 65,
+   "win_rate_pct": 36.6,
+   "avg_trade_pct": -0.217,
+   "avg_hold_bars": null,
+   "first_half": -1374.58,
+   "second_half": -816.85,
+   "months": {
+    "2026-09": -707.55,
+    "2026-10": -667.03,
+    "2026-11": -572.79,
+    "2026-12": -244.06
+   },
+   "best_day": 356.05,
+   "worst_day": -355.68,
+   "max_drawdown": -2411.92,
+   "exits": {
+    "trail": 84,
+    "stop": 11,
+    "eod": 6
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -1181.43,
+   "return_pct": -11.81,
+   "trades": 101,
+   "days_traded": 31,
+   "sessions": 65,
+   "win_rate_pct": 38.6,
+   "avg_trade_pct": -0.117,
+   "avg_hold_bars": null,
+   "first_half": -954.58,
+   "second_half": -226.85,
+   "months": {
+    "2026-09": -517.55,
+    "2026-10": -437.03,
+    "2026-11": -332.79,
+    "2026-12": 105.94
+   },
+   "best_day": 406.05,
+   "worst_day": -299.35,
+   "max_drawdown": -1499.7,
+   "exits": {
+    "trail": 84,
+    "stop": 11,
+    "eod": 6
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -3160.56,
+   "return_pct": -31.61,
+   "trades": 158,
+   "days_traded": 61,
+   "sessions": 65,
+   "win_rate_pct": 33.5,
+   "avg_trade_pct": -0.2,
+   "avg_hold_bars": null,
+   "first_half": -469.95,
+   "second_half": -2690.61,
+   "months": {
+    "2026-09": -293.83,
+    "2026-10": -235.93,
+    "2026-11": -1343.41,
+    "2026-12": -1287.39
+   },
+   "best_day": 256.74,
+   "worst_day": -600.74,
+   "max_drawdown": -3160.56,
+   "exits": {
+    "trail": 139,
+    "stop": 19
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.5,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -1580.56,
+   "return_pct": -15.81,
+   "trades": 158,
+   "days_traded": 61,
+   "sessions": 65,
+   "win_rate_pct": 35.4,
+   "avg_trade_pct": -0.1,
+   "avg_hold_bars": null,
+   "first_half": -59.95,
+   "second_half": -1520.61,
+   "months": {
+    "2026-09": -153.83,
+    "2026-10": 54.07,
+    "2026-11": -663.41,
+    "2026-12": -817.39
+   },
+   "best_day": 276.74,
+   "worst_day": -560.74,
+   "max_drawdown": -1689.73,
+   "exits": {
+    "trail": 139,
+    "stop": 19
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -741.62,
+   "return_pct": -7.42,
+   "trades": 44,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 27.3,
+   "avg_trade_pct": -0.169,
+   "avg_hold_bars": null,
+   "first_half": -240.59,
+   "second_half": -501.03,
+   "months": {
+    "2026-09": -41.46,
+    "2026-10": -199.13,
+    "2026-11": 216.2,
+    "2026-12": -717.23
+   },
+   "best_day": 208.35,
+   "worst_day": -411.44,
+   "max_drawdown": -809.54,
+   "exits": {
+    "slowing": 43,
+    "stop": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -301.62,
+   "return_pct": -3.02,
+   "trades": 44,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 36.4,
+   "avg_trade_pct": -0.069,
+   "avg_hold_bars": null,
+   "first_half": -160.59,
+   "second_half": -141.03,
+   "months": {
+    "2026-09": -21.46,
+    "2026-10": -139.13,
+    "2026-11": 366.2,
+    "2026-12": -507.23
+   },
+   "best_day": 238.35,
+   "worst_day": -361.44,
+   "max_drawdown": -605.15,
+   "exits": {
+    "slowing": 43,
+    "stop": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -1476.79,
+   "return_pct": -14.77,
+   "trades": 77,
+   "days_traded": 25,
+   "sessions": 65,
+   "win_rate_pct": 26.0,
+   "avg_trade_pct": -0.192,
+   "avg_hold_bars": null,
+   "first_half": -952.14,
+   "second_half": -524.64,
+   "months": {
+    "2026-09": -292.62,
+    "2026-10": -659.52,
+    "2026-11": 169.48,
+    "2026-12": -694.12
+   },
+   "best_day": 208.35,
+   "worst_day": -316.72,
+   "max_drawdown": -1505.41,
+   "exits": {
+    "slowing": 74,
+    "stop": 2,
+    "eod": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -706.79,
+   "return_pct": -7.07,
+   "trades": 77,
+   "days_traded": 25,
+   "sessions": 65,
+   "win_rate_pct": 33.8,
+   "avg_trade_pct": -0.092,
+   "avg_hold_bars": null,
+   "first_half": -642.14,
+   "second_half": -64.64,
+   "months": {
+    "2026-09": -162.62,
+    "2026-10": -479.52,
+    "2026-11": 329.48,
+    "2026-12": -394.12
+   },
+   "best_day": 238.35,
+   "worst_day": -236.72,
+   "max_drawdown": -785.41,
+   "exits": {
+    "slowing": 74,
+    "stop": 2,
+    "eod": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -1834.68,
+   "return_pct": -18.35,
+   "trades": 113,
+   "days_traded": 43,
+   "sessions": 65,
+   "win_rate_pct": 23.9,
+   "avg_trade_pct": -0.162,
+   "avg_hold_bars": null,
+   "first_half": -12.36,
+   "second_half": -1822.32,
+   "months": {
+    "2026-09": -75.51,
+    "2026-10": 28.95,
+    "2026-11": -339.54,
+    "2026-12": -1448.58
+   },
+   "best_day": 429.29,
+   "worst_day": -548.13,
+   "max_drawdown": -2270.13,
+   "exits": {
+    "slowing": 106,
+    "stop": 7
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -704.68,
+   "return_pct": -7.05,
+   "trades": 113,
+   "days_traded": 43,
+   "sessions": 65,
+   "win_rate_pct": 30.1,
+   "avg_trade_pct": -0.062,
+   "avg_hold_bars": null,
+   "first_half": 147.64,
+   "second_half": -852.32,
+   "months": {
+    "2026-09": 4.49,
+    "2026-10": 118.95,
+    "2026-11": 200.46,
+    "2026-12": -1028.58
+   },
+   "best_day": 439.29,
+   "worst_day": -508.13,
+   "max_drawdown": -1550.13,
+   "exits": {
+    "slowing": 106,
+    "stop": 7
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -1142.24,
+   "return_pct": -11.42,
+   "trades": 40,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 35.0,
+   "avg_trade_pct": -0.286,
+   "avg_hold_bars": null,
+   "first_half": -284.02,
+   "second_half": -858.21,
+   "months": {
+    "2026-09": -137.34,
+    "2026-10": -146.69,
+    "2026-11": -116.76,
+    "2026-12": -741.46
+   },
+   "best_day": 153.44,
+   "worst_day": -440.85,
+   "max_drawdown": -1142.24,
+   "exits": {
+    "trail": 38,
+    "stop": 2
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -742.24,
+   "return_pct": -7.42,
+   "trades": 40,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 35.0,
+   "avg_trade_pct": -0.186,
+   "avg_hold_bars": null,
+   "first_half": -204.02,
+   "second_half": -538.21,
+   "months": {
+    "2026-09": -117.34,
+    "2026-10": -86.69,
+    "2026-11": 23.24,
+    "2026-12": -561.46
+   },
+   "best_day": 183.44,
+   "worst_day": -390.85,
+   "max_drawdown": -742.24,
+   "exits": {
+    "trail": 38,
+    "stop": 2
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -1966.5,
+   "return_pct": -19.66,
+   "trades": 69,
+   "days_traded": 25,
+   "sessions": 65,
+   "win_rate_pct": 30.4,
+   "avg_trade_pct": -0.285,
+   "avg_hold_bars": null,
+   "first_half": -898.43,
+   "second_half": -1068.06,
+   "months": {
+    "2026-09": -407.19,
+    "2026-10": -491.24,
+    "2026-11": -200.22,
+    "2026-12": -867.84
+   },
+   "best_day": 163.01,
+   "worst_day": -319.79,
+   "max_drawdown": -1966.5,
+   "exits": {
+    "trail": 61,
+    "stop": 4,
+    "eod": 4
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -1276.5,
+   "return_pct": -12.76,
+   "trades": 69,
+   "days_traded": 25,
+   "sessions": 65,
+   "win_rate_pct": 31.9,
+   "avg_trade_pct": -0.185,
+   "avg_hold_bars": null,
+   "first_half": -628.43,
+   "second_half": -648.06,
+   "months": {
+    "2026-09": -297.19,
+    "2026-10": -331.24,
+    "2026-11": -50.22,
+    "2026-12": -597.84
+   },
+   "best_day": 183.44,
+   "worst_day": -239.79,
+   "max_drawdown": -1276.5,
+   "exits": {
+    "trail": 61,
+    "stop": 4,
+    "eod": 4
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -2362.83,
+   "return_pct": -23.63,
+   "trades": 101,
+   "days_traded": 43,
+   "sessions": 65,
+   "win_rate_pct": 31.7,
+   "avg_trade_pct": -0.234,
+   "avg_hold_bars": null,
+   "first_half": 101.1,
+   "second_half": -2463.93,
+   "months": {
+    "2026-09": 56.95,
+    "2026-10": -19.73,
+    "2026-11": -929.84,
+    "2026-12": -1470.21
+   },
+   "best_day": 367.03,
+   "worst_day": -600.74,
+   "max_drawdown": -2650.24,
+   "exits": {
+    "trail": 90,
+    "stop": 11
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 0.8,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -1352.83,
+   "return_pct": -13.53,
+   "trades": 101,
+   "days_traded": 43,
+   "sessions": 65,
+   "win_rate_pct": 32.7,
+   "avg_trade_pct": -0.134,
+   "avg_hold_bars": null,
+   "first_half": 241.1,
+   "second_half": -1593.93,
+   "months": {
+    "2026-09": 116.95,
+    "2026-10": 70.27,
+    "2026-11": -439.84,
+    "2026-12": -1100.21
+   },
+   "best_day": 377.03,
+   "worst_day": -560.74,
+   "max_drawdown": -1710.24,
+   "exits": {
+    "trail": 90,
+    "stop": 11
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -26.88,
+   "return_pct": -0.27,
+   "trades": 27,
+   "days_traded": 14,
+   "sessions": 65,
+   "win_rate_pct": 37.0,
+   "avg_trade_pct": -0.01,
+   "avg_hold_bars": null,
+   "first_half": -32.95,
+   "second_half": 6.06,
+   "months": {
+    "2026-09": -32.95,
+    "2026-10": 0.0,
+    "2026-11": 105.29,
+    "2026-12": -99.23
+   },
+   "best_day": 208.35,
+   "worst_day": -108.39,
+   "max_drawdown": -208.87,
+   "exits": {
+    "slowing": 27
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": 243.12,
+   "return_pct": 2.43,
+   "trades": 27,
+   "days_traded": 14,
+   "sessions": 65,
+   "win_rate_pct": 44.4,
+   "avg_trade_pct": 0.09,
+   "avg_hold_bars": null,
+   "first_half": -22.95,
+   "second_half": 266.06,
+   "months": {
+    "2026-09": -22.95,
+    "2026-10": 0.0,
+    "2026-11": 235.29,
+    "2026-12": 30.77
+   },
+   "best_day": 238.35,
+   "worst_day": -90.48,
+   "max_drawdown": -168.87,
+   "exits": {
+    "slowing": 27
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -421.81,
+   "return_pct": -4.22,
+   "trades": 39,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 30.8,
+   "avg_trade_pct": -0.108,
+   "avg_hold_bars": null,
+   "first_half": -345.88,
+   "second_half": -75.93,
+   "months": {
+    "2026-09": -96.87,
+    "2026-10": -249.01,
+    "2026-11": 105.29,
+    "2026-12": -181.22
+   },
+   "best_day": 208.35,
+   "worst_day": -124.27,
+   "max_drawdown": -480.78,
+   "exits": {
+    "slowing": 38,
+    "eod": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -31.81,
+   "return_pct": -0.32,
+   "trades": 39,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 38.5,
+   "avg_trade_pct": -0.008,
+   "avg_hold_bars": null,
+   "first_half": -245.88,
+   "second_half": 214.07,
+   "months": {
+    "2026-09": -36.87,
+    "2026-10": -209.01,
+    "2026-11": 235.29,
+    "2026-12": -21.22
+   },
+   "best_day": 238.35,
+   "worst_day": -104.27,
+   "max_drawdown": -313.64,
+   "exits": {
+    "slowing": 38,
+    "eod": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -1295.06,
+   "return_pct": -12.95,
+   "trades": 70,
+   "days_traded": 32,
+   "sessions": 65,
+   "win_rate_pct": 27.1,
+   "avg_trade_pct": -0.185,
+   "avg_hold_bars": null,
+   "first_half": 41.22,
+   "second_half": -1336.28,
+   "months": {
+    "2026-09": -32.95,
+    "2026-10": 39.97,
+    "2026-11": -484.42,
+    "2026-12": -817.66
+   },
+   "best_day": 313.21,
+   "worst_day": -548.13,
+   "max_drawdown": -1516.77,
+   "exits": {
+    "slowing": 65,
+    "stop": 5
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "A: climb slows (5-min <= 0)",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -595.06,
+   "return_pct": -5.95,
+   "trades": 70,
+   "days_traded": 32,
+   "sessions": 65,
+   "win_rate_pct": 34.3,
+   "avg_trade_pct": -0.085,
+   "avg_hold_bars": null,
+   "first_half": 71.22,
+   "second_half": -666.28,
+   "months": {
+    "2026-09": -22.95,
+    "2026-10": 69.97,
+    "2026-11": -84.42,
+    "2026-12": -557.66
+   },
+   "best_day": 333.21,
+   "worst_day": -508.13,
+   "max_drawdown": -996.77,
+   "exits": {
+    "slowing": 65,
+    "stop": 5
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 5.0,
+   "total": -515.37,
+   "return_pct": -5.15,
+   "trades": 25,
+   "days_traded": 14,
+   "sessions": 65,
+   "win_rate_pct": 40.0,
+   "avg_trade_pct": -0.206,
+   "avg_hold_bars": null,
+   "first_half": -72.87,
+   "second_half": -442.5,
+   "months": {
+    "2026-09": -72.87,
+    "2026-10": 0.0,
+    "2026-11": 2.67,
+    "2026-12": -445.18
+   },
+   "best_day": 153.44,
+   "worst_day": -395.34,
+   "max_drawdown": -515.37,
+   "exits": {
+    "trail": 24,
+    "stop": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "your setup",
+   "cost_bps": 0.0,
+   "total": -265.37,
+   "return_pct": -2.65,
+   "trades": 25,
+   "days_traded": 14,
+   "sessions": 65,
+   "win_rate_pct": 40.0,
+   "avg_trade_pct": -0.106,
+   "avg_hold_bars": null,
+   "first_half": -62.87,
+   "second_half": -202.5,
+   "months": {
+    "2026-09": -62.87,
+    "2026-10": 0.0,
+    "2026-11": 122.67,
+    "2026-12": -325.18
+   },
+   "best_day": 183.44,
+   "worst_day": -375.34,
+   "max_drawdown": -398.73,
+   "exits": {
+    "trail": 24,
+    "stop": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 5.0,
+   "total": -864.75,
+   "return_pct": -8.65,
+   "trades": 36,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 33.3,
+   "avg_trade_pct": -0.24,
+   "avg_hold_bars": null,
+   "first_half": -270.38,
+   "second_half": -594.36,
+   "months": {
+    "2026-09": -4.56,
+    "2026-10": -265.82,
+    "2026-11": 2.67,
+    "2026-12": -597.03
+   },
+   "best_day": 153.44,
+   "worst_day": -395.34,
+   "max_drawdown": -930.11,
+   "exits": {
+    "trail": 34,
+    "eod": 1,
+    "stop": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "all-day entries",
+   "cost_bps": 0.0,
+   "total": -504.75,
+   "return_pct": -5.05,
+   "trades": 36,
+   "days_traded": 20,
+   "sessions": 65,
+   "win_rate_pct": 33.3,
+   "avg_trade_pct": -0.14,
+   "avg_hold_bars": null,
+   "first_half": -180.38,
+   "second_half": -324.36,
+   "months": {
+    "2026-09": 45.44,
+    "2026-10": -225.82,
+    "2026-11": 122.67,
+    "2026-12": -447.03
+   },
+   "best_day": 183.44,
+   "worst_day": -375.34,
+   "max_drawdown": -610.11,
+   "exits": {
+    "trail": 34,
+    "eod": 1,
+    "stop": 1
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 5.0,
+   "total": -1816.89,
+   "return_pct": -18.17,
+   "trades": 65,
+   "days_traded": 32,
+   "sessions": 65,
+   "win_rate_pct": 33.8,
+   "avg_trade_pct": -0.28,
+   "avg_hold_bars": null,
+   "first_half": -69.75,
+   "second_half": -1747.14,
+   "months": {
+    "2026-09": -72.87,
+    "2026-10": -60.76,
+    "2026-11": -904.24,
+    "2026-12": -779.02
+   },
+   "best_day": 313.21,
+   "worst_day": -600.74,
+   "max_drawdown": -1851.71,
+   "exits": {
+    "trail": 58,
+    "stop": 7
+   }
+  },
+  {
+   "data": "5min",
+   "window": [
+    "2026-09-16",
+    "2026-12-16"
+   ],
+   "T_pct": 1.2,
+   "exit": "B: 0.5% off high",
+   "variant": "no group-up gate",
+   "cost_bps": 0.0,
+   "total": -1166.89,
+   "return_pct": -11.67,
+   "trades": 65,
+   "days_traded": 32,
+   "sessions": 65,
+   "win_rate_pct": 35.4,
+   "avg_trade_pct": -0.18,
+   "avg_hold_bars": null,
+   "first_half": -39.75,
+   "second_half": -1127.14,
+   "months": {
+    "2026-09": -62.87,
+    "2026-10": -30.76,
+    "2026-11": -524.24,
+    "2026-12": -549.02
+   },
+   "best_day": 333.21,
+   "worst_day": -560.74,
+   "max_drawdown": -1301.85,
+   "exits": {
+    "trail": 58,
+    "stop": 7
+   }
+  }
+ ]
+}
