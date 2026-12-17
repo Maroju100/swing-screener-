@@ -1,0 +1,18 @@
+{
+ "id": "semi-xs-mom-gated",
+ "setup": "6 SEMI_XS_MOM_GATED",
+ "hypothesis": "Semis momentum, only while the group is in an uptrend.",
+ "cost_bps": 5.0,
+ "windows": [
+  "rising",
+  "choppy",
+  "falling",
+  "history"
+ ],
+ "pass": {
+  "min_windows_positive": 2,
+  "max_loss_in_any": -5.0,
+  "dsr_min": 0.95
+ },
+ "author": "seeded from the twenty-setups study, 2026-12-17"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "spy-turn-of-month",
+ "setup": "17 SPY_TURN_OF_MONTH",
+ "hypothesis": "Month-end and month-start flows lift SPY.",
+ "cost_bps": 5.0,
+ "windows": [
+  "rising",
+  "choppy",
+  "falling",
+  "history"
+ ],
+ "pass": {
+  "min_windows_positive": 2,
+  "max_loss_in_any": -5.0,
+  "dsr_min": 0.95
+ },
+ "author": "seeded from the twenty-setups study, 2026-12-17"
+}

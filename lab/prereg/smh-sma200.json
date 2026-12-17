@@ -1,0 +1,18 @@
+{
+ "id": "smh-sma200",
+ "setup": "3 SMH_SMA200",
+ "hypothesis": "Same trend filter on the semiconductor ETF.",
+ "cost_bps": 5.0,
+ "windows": [
+  "rising",
+  "choppy",
+  "falling",
+  "history"
+ ],
+ "pass": {
+  "min_windows_positive": 2,
+  "max_loss_in_any": -5.0,
+  "dsr_min": 0.95
+ },
+ "author": "seeded from the twenty-setups study, 2026-12-17"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "spy-sma200",
+ "setup": "1 SPY_SMA200",
+ "hypothesis": "Holding SPY only above its 200-day average avoids long declines.",
+ "cost_bps": 5.0,
+ "windows": [
+  "rising",
+  "choppy",
+  "falling",
+  "history"
+ ],
+ "pass": {
+  "min_windows_positive": 2,
+  "max_loss_in_any": -5.0,
+  "dsr_min": 0.95
+ },
+ "author": "seeded from the twenty-setups study, 2026-12-17"
+}
