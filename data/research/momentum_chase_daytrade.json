@@ -1,0 +1,407 @@
+{
+ "window": [
+  "2026-09-16",
+  "2026-12-16"
+ ],
+ "sessions": 65,
+ "capital": 10000.0,
+ "buy_and_hold": {
+  "total": -2809.88,
+  "per_symbol": {
+   "AMD": -152.49,
+   "MU": -179.04,
+   "WDC": -218.36,
+   "SNDK": -656.67,
+   "TSM": -252.6,
+   "INTC": -589.92,
+   "LRCX": -417.49,
+   "STX": -343.31
+  }
+ },
+ "results": [
+  {
+   "mode": "long_only",
+   "threshold_pct": 0.3,
+   "cost_bps_per_side": 5.0,
+   "trades": 2417,
+   "win_rate_pct": 31.6,
+   "per_symbol": {
+    "AMD": -325.67,
+    "MU": -437.29,
+    "WDC": -450.47,
+    "SNDK": -753.46,
+    "TSM": -353.09,
+    "INTC": -585.29,
+    "LRCX": -650.69,
+    "STX": -614.23
+   },
+   "total": -4170.19,
+   "return_pct": -41.7,
+   "first_half": -873.44,
+   "second_half": -3296.75,
+   "months": {
+    "2026-09": -25.43,
+    "2026-10": -896.35,
+    "2026-11": -2617.13,
+    "2026-12": -631.29
+   },
+   "winning_days": 23,
+   "losing_days": 42,
+   "worst_day": -521.32,
+   "best_day": 239.61,
+   "max_drawdown": -4339.82
+  },
+  {
+   "mode": "long_only",
+   "threshold_pct": 0.3,
+   "cost_bps_per_side": 0.0,
+   "trades": 2417,
+   "win_rate_pct": 35.3,
+   "per_symbol": {
+    "AMD": 50.58,
+    "MU": -66.04,
+    "WDC": -37.97,
+    "SNDK": -318.46,
+    "TSM": -125.59,
+    "INTC": -192.79,
+    "LRCX": -278.19,
+    "STX": -180.48
+   },
+   "total": -1148.94,
+   "return_pct": -11.49,
+   "first_half": 349.06,
+   "second_half": -1498.0,
+   "months": {
+    "2026-09": 369.57,
+    "2026-10": -25.1,
+    "2026-11": -1459.63,
+    "2026-12": -33.79
+   },
+   "winning_days": 30,
+   "losing_days": 35,
+   "worst_day": -448.82,
+   "best_day": 280.86,
+   "max_drawdown": -1889.88
+  },
+  {
+   "mode": "long_only",
+   "threshold_pct": 0.5,
+   "cost_bps_per_side": 5.0,
+   "trades": 1542,
+   "win_rate_pct": 34.1,
+   "per_symbol": {
+    "AMD": -78.56,
+    "MU": -257.33,
+    "WDC": -304.57,
+    "SNDK": -561.26,
+    "TSM": -170.71,
+    "INTC": -378.72,
+    "LRCX": -489.97,
+    "STX": -408.74
+   },
+   "total": -2649.85,
+   "return_pct": -26.5,
+   "first_half": -146.07,
+   "second_half": -2503.78,
+   "months": {
+    "2026-09": 85.68,
+    "2026-10": -310.43,
+    "2026-11": -1943.09,
+    "2026-12": -482.01
+   },
+   "winning_days": 25,
+   "losing_days": 40,
+   "worst_day": -488.76,
+   "best_day": 260.59,
+   "max_drawdown": -2886.28
+  },
+  {
+   "mode": "long_only",
+   "threshold_pct": 0.5,
+   "cost_bps_per_side": 0.0,
+   "trades": 1542,
+   "win_rate_pct": 37.1,
+   "per_symbol": {
+    "AMD": 148.94,
+    "MU": -16.08,
+    "WDC": -29.57,
+    "SNDK": -257.51,
+    "TSM": -58.21,
+    "INTC": -132.47,
+    "LRCX": -252.47,
+    "STX": -124.99
+   },
+   "total": -722.35,
+   "return_pct": -7.22,
+   "first_half": 542.68,
+   "second_half": -1265.03,
+   "months": {
+    "2026-09": 291.93,
+    "2026-10": 204.57,
+    "2026-11": -1131.84,
+    "2026-12": -87.01
+   },
+   "winning_days": 32,
+   "losing_days": 33,
+   "worst_day": -430.01,
+   "best_day": 304.34,
+   "max_drawdown": -1599.05
+  },
+  {
+   "mode": "long_only",
+   "threshold_pct": 1.0,
+   "cost_bps_per_side": 5.0,
+   "trades": 571,
+   "win_rate_pct": 40.1,
+   "per_symbol": {
+    "AMD": -37.32,
+    "MU": -38.39,
+    "WDC": -103.65,
+    "SNDK": -248.35,
+    "TSM": -175.74,
+    "INTC": -54.85,
+    "LRCX": -47.23,
+    "STX": -23.5
+   },
+   "total": -729.04,
+   "return_pct": -7.29,
+   "first_half": 561.49,
+   "second_half": -1290.52,
+   "months": {
+    "2026-09": 370.37,
+    "2026-10": 43.45,
+    "2026-11": -943.33,
+    "2026-12": -199.53
+   },
+   "winning_days": 30,
+   "losing_days": 34,
+   "worst_day": -433.52,
+   "best_day": 393.33,
+   "max_drawdown": -1872.47
+  },
+  {
+   "mode": "long_only",
+   "threshold_pct": 1.0,
+   "cost_bps_per_side": 0.0,
+   "trades": 571,
+   "win_rate_pct": 41.9,
+   "per_symbol": {
+    "AMD": 51.43,
+    "MU": 42.86,
+    "WDC": 5.1,
+    "SNDK": -117.1,
+    "TSM": -150.74,
+    "INTC": 37.65,
+    "LRCX": 32.77,
+    "STX": 82.75
+   },
+   "total": -15.29,
+   "return_pct": -0.15,
+   "first_half": 768.99,
+   "second_half": -784.27,
+   "months": {
+    "2026-09": 430.37,
+    "2026-10": 203.45,
+    "2026-11": -602.08,
+    "2026-12": -47.03
+   },
+   "winning_days": 30,
+   "losing_days": 34,
+   "worst_day": -399.77,
+   "best_day": 417.08,
+   "max_drawdown": -1477.47
+  },
+  {
+   "mode": "long_short",
+   "threshold_pct": 0.3,
+   "cost_bps_per_side": 5.0,
+   "trades": 3876,
+   "win_rate_pct": 31.7,
+   "per_symbol": {
+    "AMD": -341.33,
+    "MU": -495.42,
+    "WDC": -748.66,
+    "SNDK": -858.45,
+    "TSM": -323.27,
+    "INTC": -937.95,
+    "LRCX": -789.44,
+    "STX": -835.39
+   },
+   "total": -5329.91,
+   "return_pct": -53.3,
+   "first_half": -2084.6,
+   "second_half": -3245.31,
+   "months": {
+    "2026-09": -562.08,
+    "2026-10": -1371.73,
+    "2026-11": -2541.83,
+    "2026-12": -854.28
+   },
+   "winning_days": 22,
+   "losing_days": 43,
+   "worst_day": -523.27,
+   "best_day": 384.76,
+   "max_drawdown": -5329.91
+  },
+  {
+   "mode": "long_short",
+   "threshold_pct": 0.3,
+   "cost_bps_per_side": 0.0,
+   "trades": 3876,
+   "win_rate_pct": 35.7,
+   "per_symbol": {
+    "AMD": 256.17,
+    "MU": 100.83,
+    "WDC": -84.91,
+    "SNDK": -149.7,
+    "TSM": 32.98,
+    "INTC": -297.95,
+    "LRCX": -201.94,
+    "STX": -140.39
+   },
+   "total": -484.91,
+   "return_pct": -4.85,
+   "first_half": -143.35,
+   "second_half": -341.56,
+   "months": {
+    "2026-09": 70.42,
+    "2026-10": 5.77,
+    "2026-11": -669.33,
+    "2026-12": 108.22
+   },
+   "winning_days": 28,
+   "losing_days": 37,
+   "worst_day": -424.52,
+   "best_day": 482.26,
+   "max_drawdown": -1292.21
+  },
+  {
+   "mode": "long_short",
+   "threshold_pct": 0.5,
+   "cost_bps_per_side": 5.0,
+   "trades": 2450,
+   "win_rate_pct": 35.7,
+   "per_symbol": {
+    "AMD": -152.06,
+    "MU": -334.31,
+    "WDC": -321.91,
+    "SNDK": -373.22,
+    "TSM": 30.82,
+    "INTC": -514.16,
+    "LRCX": -417.22,
+    "STX": -354.53
+   },
+   "total": -2436.59,
+   "return_pct": -24.37,
+   "first_half": -681.74,
+   "second_half": -1754.86,
+   "months": {
+    "2026-09": -230.12,
+    "2026-10": -408.0,
+    "2026-11": -1342.32,
+    "2026-12": -456.15
+   },
+   "winning_days": 26,
+   "losing_days": 39,
+   "worst_day": -492.13,
+   "best_day": 485.89,
+   "max_drawdown": -2436.59
+  },
+  {
+   "mode": "long_short",
+   "threshold_pct": 0.5,
+   "cost_bps_per_side": 0.0,
+   "trades": 2450,
+   "win_rate_pct": 38.8,
+   "per_symbol": {
+    "AMD": 221.69,
+    "MU": 45.69,
+    "WDC": 105.59,
+    "SNDK": 109.28,
+    "TSM": 208.32,
+    "INTC": -111.66,
+    "LRCX": -38.47,
+    "STX": 85.47
+   },
+   "total": 625.91,
+   "return_pct": 6.26,
+   "first_half": 402.01,
+   "second_half": 223.89,
+   "months": {
+    "2026-09": 97.38,
+    "2026-10": 398.25,
+    "2026-11": -38.57,
+    "2026-12": 168.85
+   },
+   "winning_days": 30,
+   "losing_days": 35,
+   "worst_day": -403.38,
+   "best_day": 565.89,
+   "max_drawdown": -1220.9
+  },
+  {
+   "mode": "long_short",
+   "threshold_pct": 1.0,
+   "cost_bps_per_side": 5.0,
+   "trades": 961,
+   "win_rate_pct": 41.5,
+   "per_symbol": {
+    "AMD": -72.79,
+    "MU": 41.18,
+    "WDC": -206.73,
+    "SNDK": -108.68,
+    "TSM": -130.0,
+    "INTC": -149.69,
+    "LRCX": 140.25,
+    "STX": -129.65
+   },
+   "total": -616.12,
+   "return_pct": -6.16,
+   "first_half": -147.17,
+   "second_half": -468.95,
+   "months": {
+    "2026-09": 130.84,
+    "2026-10": -348.75,
+    "2026-11": -230.85,
+    "2026-12": -167.36
+   },
+   "winning_days": 26,
+   "losing_days": 39,
+   "worst_day": -605.17,
+   "best_day": 567.65,
+   "max_drawdown": -1202.13
+  },
+  {
+   "mode": "long_short",
+   "threshold_pct": 1.0,
+   "cost_bps_per_side": 0.0,
+   "trades": 961,
+   "win_rate_pct": 43.0,
+   "per_symbol": {
+    "AMD": 87.21,
+    "MU": 182.43,
+    "WDC": -32.98,
+    "SNDK": 106.32,
+    "TSM": -76.25,
+    "INTC": 2.81,
+    "LRCX": 275.25,
+    "STX": 40.35
+   },
+   "total": 585.13,
+   "return_pct": 5.85,
+   "first_half": 211.58,
+   "second_half": 373.55,
+   "months": {
+    "2026-09": 233.34,
+    "2026-10": -71.25,
+    "2026-11": 341.65,
+    "2026-12": 81.39
+   },
+   "winning_days": 31,
+   "losing_days": 34,
+   "worst_day": -553.92,
+   "best_day": 618.9,
+   "max_drawdown": -817.92
+  }
+ ]
+}
