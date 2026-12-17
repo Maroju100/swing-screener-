@@ -1,0 +1,1354 @@
+{
+ "trials": [
+  {
+   "id": "dual-momentum",
+   "setup": "4 DUAL_MOMENTUM",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:10Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 68.99,
+     "pnl_15k": 10348.08,
+     "max_dd_pct": -10.69,
+     "sharpe": 4.02
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 1.68,
+     "pnl_15k": 252.2,
+     "max_dd_pct": -24.62,
+     "sharpe": 0.35
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -20.81,
+     "pnl_15k": -3121.64,
+     "max_dd_pct": -36.89,
+     "sharpe": -1.15
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 1384.7,
+     "pnl_15k": 207705.66,
+     "max_dd_pct": -33.62,
+     "sharpe": 0.76
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -20.81% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +13.57%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +1384.7%, Sharpe 0.76, worst drop -33.62%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.754"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.001 (daily SR 0.0480 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "qqq-ibs",
+   "setup": "12 QQQ_IBS",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:10Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 2.71,
+     "pnl_15k": 406.45,
+     "max_dd_pct": -3.25,
+     "sharpe": 0.99
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 7.63,
+     "pnl_15k": 1144.76,
+     "max_dd_pct": -2.4,
+     "sharpe": 1.98
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": 2.31,
+     "pnl_15k": 346.1,
+     "max_dd_pct": -6.55,
+     "sharpe": 0.57
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 260.44,
+     "pnl_15k": 39065.89,
+     "max_dd_pct": -18.6,
+     "sharpe": 0.67
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "3/5",
+    "checks": {
+     "regimes": {
+      "pass": true,
+      "detail": "3/3 positive, worst +2.31% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +4.31%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +260.4%, Sharpe 0.67, worst drop -18.6%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.904"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0422 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "qqq-rsi2",
+   "setup": "9 QQQ_RSI2",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:10Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 0.06,
+     "pnl_15k": 9.66,
+     "max_dd_pct": -3.75,
+     "sharpe": 0.07
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": -0.3,
+     "pnl_15k": -45.12,
+     "max_dd_pct": -5.15,
+     "sharpe": -0.02
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -3.81,
+     "pnl_15k": -571.25,
+     "max_dd_pct": -8.87,
+     "sharpe": -0.75
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 70.95,
+     "pnl_15k": 10641.91,
+     "max_dd_pct": -13.99,
+     "sharpe": 0.42
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "1/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "1/3 positive, worst -3.81% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": false,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: -5.01%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +71.0%, Sharpe 0.42, worst drop -13.99%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.184"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0262 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "qqq-sma200",
+   "setup": "2 QQQ_SMA200",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:10Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 20.04,
+     "pnl_15k": 3006.28,
+     "max_dd_pct": -7.03,
+     "sharpe": 3.0
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 0.2,
+     "pnl_15k": 29.66,
+     "max_dd_pct": -11.32,
+     "sharpe": 0.14
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -9.54,
+     "pnl_15k": -1430.48,
+     "max_dd_pct": -14.82,
+     "sharpe": -1.71
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 666.6,
+     "pnl_15k": 99989.37,
+     "max_dd_pct": -24.54,
+     "sharpe": 0.82
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -9.54% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +5.44%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +666.6%, Sharpe 0.82, worst drop -24.54%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.713"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.002 (daily SR 0.0515 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "semi-overnight",
+   "setup": "16 SEMI_OVERNIGHT",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:10Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 63.44,
+     "pnl_15k": 9516.31,
+     "max_dd_pct": -9.11,
+     "sharpe": 3.7
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 16.87,
+     "pnl_15k": 2529.76,
+     "max_dd_pct": -17.16,
+     "sharpe": 1.11
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -19.31,
+     "pnl_15k": -2896.55,
+     "max_dd_pct": -31.77,
+     "sharpe": -1.03
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": -73.41,
+     "pnl_15k": -11010.91,
+     "max_dd_pct": -86.02,
+     "sharpe": -0.28
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "1/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -19.31% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +10.47%"
+     },
+     "history_2008_2025": {
+      "pass": false,
+      "detail": "2008-2025: -73.4%, Sharpe -0.28, worst drop -86.02%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.850"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR -0.0176 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "semi-rsi2",
+   "setup": "10 SEMI_RSI2",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:11Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 7.38,
+     "pnl_15k": 1106.41,
+     "max_dd_pct": -4.98,
+     "sharpe": 1.47
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 27.09,
+     "pnl_15k": 4062.77,
+     "max_dd_pct": -8.98,
+     "sharpe": 2.35
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -8.68,
+     "pnl_15k": -1301.8,
+     "max_dd_pct": -20.05,
+     "sharpe": -1.22
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 78.99,
+     "pnl_15k": 11848.62,
+     "max_dd_pct": -11.53,
+     "sharpe": 0.49
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -8.68% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +15.60%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +79.0%, Sharpe 0.49, worst drop -11.53%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.817"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0308 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "semi-xs-mom-gated",
+   "setup": "6 SEMI_XS_MOM_GATED",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:11Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 146.4,
+     "pnl_15k": 21959.93,
+     "max_dd_pct": -21.64,
+     "sharpe": 4.68
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 5.89,
+     "pnl_15k": 883.13,
+     "max_dd_pct": -33.59,
+     "sharpe": 0.6
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -19.56,
+     "pnl_15k": -2934.66,
+     "max_dd_pct": -28.47,
+     "sharpe": -1.64
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 6282.73,
+     "pnl_15k": 942409.23,
+     "max_dd_pct": -48.76,
+     "sharpe": 0.96
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -19.56% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +60.14%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +6282.7%, Sharpe 0.96, worst drop -48.76%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.855"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.008 (daily SR 0.0606 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "semi-xs-momentum",
+   "setup": "5 SEMI_XS_MOMENTUM",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:11Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 146.4,
+     "pnl_15k": 21959.93,
+     "max_dd_pct": -21.64,
+     "sharpe": 4.68
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 5.89,
+     "pnl_15k": 883.13,
+     "max_dd_pct": -33.59,
+     "sharpe": 0.6
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -26.34,
+     "pnl_15k": -3950.35,
+     "max_dd_pct": -40.92,
+     "sharpe": -1.09
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 6012.61,
+     "pnl_15k": 901891.83,
+     "max_dd_pct": -58.36,
+     "sharpe": 0.81
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -26.34% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +46.69%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +6012.6%, Sharpe 0.81, worst drop -58.36%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.817"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.001 (daily SR 0.0511 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "smh-3down",
+   "setup": "13 SMH_3DOWN",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:11Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 6.66,
+     "pnl_15k": 998.86,
+     "max_dd_pct": -0.69,
+     "sharpe": 2.61
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 5.13,
+     "pnl_15k": 768.8,
+     "max_dd_pct": -7.32,
+     "sharpe": 0.91
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -13.76,
+     "pnl_15k": -2063.69,
+     "max_dd_pct": -13.76,
+     "sharpe": -4.3
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 199.5,
+     "pnl_15k": 29924.46,
+     "max_dd_pct": -10.03,
+     "sharpe": 0.72
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "1/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -13.76% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": false,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: -3.88%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +199.5%, Sharpe 0.72, worst drop -10.03%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.419"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0451 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "smh-overnight",
+   "setup": "15 SMH_OVERNIGHT",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:11Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 30.38,
+     "pnl_15k": 4556.89,
+     "max_dd_pct": -7.53,
+     "sharpe": 2.83
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 11.94,
+     "pnl_15k": 1791.15,
+     "max_dd_pct": -13.76,
+     "sharpe": 1.08
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -10.72,
+     "pnl_15k": -1608.16,
+     "max_dd_pct": -18.97,
+     "sharpe": -0.6
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": -88.71,
+     "pnl_15k": -13306.79,
+     "max_dd_pct": -93.23,
+     "sharpe": -0.59
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "1/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -10.72% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +1.75%"
+     },
+     "history_2008_2025": {
+      "pass": false,
+      "detail": "2008-2025: -88.7%, Sharpe -0.59, worst drop -93.23%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.883"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR -0.0371 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "smh-sma200",
+   "setup": "3 SMH_SMA200",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 68.99,
+     "pnl_15k": 10348.08,
+     "max_dd_pct": -10.69,
+     "sharpe": 4.02
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 1.68,
+     "pnl_15k": 252.2,
+     "max_dd_pct": -24.62,
+     "sharpe": 0.35
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -6.5,
+     "pnl_15k": -975.63,
+     "max_dd_pct": -19.81,
+     "sharpe": -0.66
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 1055.23,
+     "pnl_15k": 158285.08,
+     "max_dd_pct": -34.78,
+     "sharpe": 0.73
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -6.50% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +34.02%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +1055.2%, Sharpe 0.73, worst drop -34.78%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.852"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0460 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "smh-vol-target",
+   "setup": "7 SMH_VOL_TARGET",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 44.34,
+     "pnl_15k": 6650.84,
+     "max_dd_pct": -6.8,
+     "sharpe": 4.32
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 4.75,
+     "pnl_15k": 712.47,
+     "max_dd_pct": -11.94,
+     "sharpe": 0.66
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -13.45,
+     "pnl_15k": -2016.75,
+     "max_dd_pct": -25.35,
+     "sharpe": -1.4
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 1981.04,
+     "pnl_15k": 297156.12,
+     "max_dd_pct": -36.34,
+     "sharpe": 0.85
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -13.45% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +16.75%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +1981.0%, Sharpe 0.85, worst drop -36.34%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.770"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.002 (daily SR 0.0533 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "spy-ibs",
+   "setup": "11 SPY_IBS",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": -2.61,
+     "pnl_15k": -391.99,
+     "max_dd_pct": -3.0,
+     "sharpe": -1.29
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 0.18,
+     "pnl_15k": 26.58,
+     "max_dd_pct": -2.22,
+     "sharpe": 0.12
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": 1.95,
+     "pnl_15k": 293.05,
+     "max_dd_pct": -4.81,
+     "sharpe": 0.64
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 102.17,
+     "pnl_15k": 15325.52,
+     "max_dd_pct": -21.04,
+     "sharpe": 0.43
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": true,
+      "detail": "2/3 positive, worst -2.61% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": false,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: -1.83%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +102.2%, Sharpe 0.43, worst drop -21.04%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.664"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0271 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "spy-overnight-trend",
+   "setup": "18 SPY_OVERNIGHT_TREND",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 0.41,
+     "pnl_15k": 61.32,
+     "max_dd_pct": -3.69,
+     "sharpe": 0.23
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": -2.19,
+     "pnl_15k": -328.67,
+     "max_dd_pct": -3.99,
+     "sharpe": -0.78
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -6.34,
+     "pnl_15k": -950.5,
+     "max_dd_pct": -6.34,
+     "sharpe": -3.16
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": -91.12,
+     "pnl_15k": -13668.1,
+     "max_dd_pct": -91.22,
+     "sharpe": -1.98
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "0/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "1/3 positive, worst -6.34% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": false,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: -20.84%"
+     },
+     "history_2008_2025": {
+      "pass": false,
+      "detail": "2008-2025: -91.1%, Sharpe -1.98, worst drop -91.22%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.111"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR -0.1249 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "spy-overnight",
+   "setup": "14 SPY_OVERNIGHT",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 2.65,
+     "pnl_15k": 397.06,
+     "max_dd_pct": -3.69,
+     "sharpe": 0.93
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": -2.19,
+     "pnl_15k": -328.67,
+     "max_dd_pct": -3.99,
+     "sharpe": -0.78
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -2.83,
+     "pnl_15k": -424.88,
+     "max_dd_pct": -5.07,
+     "sharpe": -0.73
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": -97.49,
+     "pnl_15k": -14623.1,
+     "max_dd_pct": -97.53,
+     "sharpe": -1.63
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "0/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "1/3 positive, worst -2.83% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": false,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: -17.79%"
+     },
+     "history_2008_2025": {
+      "pass": false,
+      "detail": "2008-2025: -97.5%, Sharpe -1.63, worst drop -97.53%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.381"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR -0.1025 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "spy-rsi2",
+   "setup": "8 SPY_RSI2",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 0.38,
+     "pnl_15k": 57.48,
+     "max_dd_pct": -2.86,
+     "sharpe": 0.28
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 1.4,
+     "pnl_15k": 210.46,
+     "max_dd_pct": -2.46,
+     "sharpe": 0.83
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -1.76,
+     "pnl_15k": -263.87,
+     "max_dd_pct": -6.84,
+     "sharpe": -0.43
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 55.63,
+     "pnl_15k": 8344.84,
+     "max_dd_pct": -15.02,
+     "sharpe": 0.42
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": true,
+      "detail": "2/3 positive, worst -1.76% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": false,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: -1.32%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +55.6%, Sharpe 0.42, worst drop -15.02%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.709"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0264 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "spy-sma200",
+   "setup": "1 SPY_SMA200",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 8.96,
+     "pnl_15k": 1344.49,
+     "max_dd_pct": -4.49,
+     "sharpe": 2.42
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 0.81,
+     "pnl_15k": 121.95,
+     "max_dd_pct": -4.49,
+     "sharpe": 0.25
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": -5.24,
+     "pnl_15k": -785.68,
+     "max_dd_pct": -6.7,
+     "sharpe": -1.29
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 240.07,
+     "pnl_15k": 36010.08,
+     "max_dd_pct": -22.77,
+     "sharpe": 0.65
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "2/5",
+    "checks": {
+     "regimes": {
+      "pass": false,
+      "detail": "2/3 positive, worst -5.24% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +5.85%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +240.1%, Sharpe 0.65, worst drop -22.77%"
+     },
+     "bootstrap_2026": {
+      "pass": false,
+      "detail": "P(mean daily return > 0) = 0.887"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0410 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  },
+  {
+   "id": "spy-turn-of-month",
+   "setup": "17 SPY_TURN_OF_MONTH",
+   "prereg_commit": "4f5bb47 2026-12-17T22:29:09+00:00",
+   "ran_at": "2026-12-17T22:29:12Z",
+   "results": {
+    "rising": {
+     "window": "rising",
+     "from": "2026-03-13",
+     "to": "2026-06-30",
+     "days": 75,
+     "return_pct": 5.27,
+     "pnl_15k": 790.46,
+     "max_dd_pct": -2.08,
+     "sharpe": 2.19
+    },
+    "choppy": {
+     "window": "choppy",
+     "from": "2026-06-01",
+     "to": "2026-09-30",
+     "days": 85,
+     "return_pct": 5.34,
+     "pnl_15k": 801.13,
+     "max_dd_pct": -1.64,
+     "sharpe": 2.09
+    },
+    "falling": {
+     "window": "falling",
+     "from": "2026-09-01",
+     "to": "2026-12-04",
+     "days": 67,
+     "return_pct": 1.88,
+     "pnl_15k": 281.46,
+     "max_dd_pct": -2.62,
+     "sharpe": 0.94
+    },
+    "history": {
+     "window": "history",
+     "from": "2008-01-02",
+     "to": "2025-12-31",
+     "days": 4528,
+     "return_pct": 79.56,
+     "pnl_15k": 11934.05,
+     "max_dd_pct": -17.31,
+     "sharpe": 0.38
+    }
+   },
+   "skeptic": {
+    "passed": false,
+    "score": "4/5",
+    "checks": {
+     "regimes": {
+      "pass": true,
+      "detail": "3/3 positive, worst +1.88% (floor -5.0%)"
+     },
+     "double_costs": {
+      "pass": true,
+      "detail": "Mar 13 - Dec 4 at 10 bps/side: +11.07%"
+     },
+     "history_2008_2025": {
+      "pass": true,
+      "detail": "2008-2025: +79.6%, Sharpe 0.38, worst drop -17.31%"
+     },
+     "bootstrap_2026": {
+      "pass": true,
+      "detail": "P(mean daily return > 0) = 0.999"
+     },
+     "deflated_sharpe": {
+      "pass": false,
+      "detail": "DSR 0.000 (daily SR 0.0238 vs noise bar 0.0962, 18 trials counted)"
+     }
+    }
+   },
+   "outcome": "rejected"
+  }
+ ]
+}

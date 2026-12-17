@@ -1,0 +1,92 @@
+{
+ "dual-momentum": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:10Z"
+ },
+ "qqq-ibs": {
+  "state": "rejected",
+  "skeptic": "3/5",
+  "updated": "2026-12-17T22:29:10Z"
+ },
+ "qqq-rsi2": {
+  "state": "rejected",
+  "skeptic": "1/5",
+  "updated": "2026-12-17T22:29:10Z"
+ },
+ "qqq-sma200": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:10Z"
+ },
+ "semi-overnight": {
+  "state": "rejected",
+  "skeptic": "1/5",
+  "updated": "2026-12-17T22:29:10Z"
+ },
+ "semi-rsi2": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:11Z"
+ },
+ "semi-xs-mom-gated": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:11Z"
+ },
+ "semi-xs-momentum": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:11Z"
+ },
+ "smh-3down": {
+  "state": "rejected",
+  "skeptic": "1/5",
+  "updated": "2026-12-17T22:29:11Z"
+ },
+ "smh-overnight": {
+  "state": "rejected",
+  "skeptic": "1/5",
+  "updated": "2026-12-17T22:29:11Z"
+ },
+ "smh-sma200": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "smh-vol-target": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "spy-ibs": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "spy-overnight-trend": {
+  "state": "rejected",
+  "skeptic": "0/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "spy-overnight": {
+  "state": "rejected",
+  "skeptic": "0/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "spy-rsi2": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "spy-sma200": {
+  "state": "rejected",
+  "skeptic": "2/5",
+  "updated": "2026-12-17T22:29:12Z"
+ },
+ "spy-turn-of-month": {
+  "state": "rejected",
+  "skeptic": "4/5",
+  "updated": "2026-12-17T22:29:12Z"
+ }
+}
