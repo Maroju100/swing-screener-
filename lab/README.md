@@ -14,3 +14,10 @@ Deterministic core, model at the edges, human gates. Nothing here can place an o
 python3 lab/run_lab.py            # one tick
 python3 lab/run_lab.py --status   # ladder and ledger
 ```
+
+## Practice exercises (do these by hand)
+
+1. `exercises/01_survivorship.md`: implement `survivorship.py`; 8 tests in `tests/test_survivorship.py` (all fail until you do).
+2. `exercises/02_break_the_skeptic.md`: write tests that try to fool the skeptic.
+
+`python3 -m unittest discover -s lab/tests -t . -v`
